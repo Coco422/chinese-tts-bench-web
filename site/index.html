@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chinese TTS Bench — 面向中文场景的开源语音模型横评站：同题试听、单维比较、来源分列、逐题可复核。" />
+  <title>Chinese TTS Bench — 中文开源语音模型横评</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='10' width='2.4' height='4' rx='1.2' fill='%230066FF' opacity='.55'/%3E%3Crect x='6.4' y='6' width='2.4' height='12' rx='1.2' fill='%230066FF' opacity='.85'/%3E%3Crect x='10.8' y='3' width='2.4' height='18' rx='1.2' fill='%230066FF'/%3E%3Crect x='15.2' y='7' width='2.4' height='10' rx='1.2' fill='%230066FF' opacity='.82'/%3E%3Crect x='19.6' y='10' width='2.4' height='4' rx='1.2' fill='%230066FF' opacity='.55'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#/" class="brand" aria-label="TTS BENCH 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="10" width="2.4" height="4" rx="1.2" fill="#0066FF" opacity="0.55" />
+            <rect x="6.4" y="6" width="2.4" height="12" rx="1.2" fill="#0066FF" opacity="0.85" />
+            <rect x="10.8" y="3" width="2.4" height="18" rx="1.2" fill="#0066FF" />
+            <rect x="15.2" y="7" width="2.4" height="10" rx="1.2" fill="#0066FF" opacity="0.82" />
+            <rect x="19.6" y="10" width="2.4" height="4" rx="1.2" fill="#0066FF" opacity="0.55" />
+          </svg>
+        </span>
+        <span>TTS BENCH</span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links" id="primary-nav-list">
+          <li><a href="#/" class="nav-link" data-route="home">探索</a></li>
+          <li><a href="#/models" class="nav-link" data-route="models">模型</a></li>
+          <li><a href="#/leaderboard" class="nav-link" data-route="leaderboard">试听</a></li>
+          <li><a href="#/methodology" class="nav-link" data-route="methodology">评测方法</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://github.com/Coco422/chinese-tts-bench-web"
+          class="nav-ext"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#/leaderboard" class="btn-outline-pill">开始比较</a>
+        <button
+          type="button"
+          class="nav-mobile-toggle"
+          id="nav-mobile-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav-list"
+          aria-label="展开或收起导航菜单"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Chinese TTS Bench · 同题试听、单维比较、来源分列、零演示假分。</span>
+      <span>当前状态：无克隆官方音色基础测试准备中（音频尚未生成） · <a href="#/methodology" style="color: var(--accent);">查看协议与边界</a></span>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

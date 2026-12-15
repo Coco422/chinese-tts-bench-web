@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "fetched_at": "2026-12-15",
+  "source_note": "仓库元信息（Stars、最近推送时间、代码仓库 SPDX 许可）与官方预设音色/无克隆能力矩阵均于 2026-12-15 实查自官方上游仓库；权重许可与输出条款单独核验。本轮基础测试聚焦无克隆官方预设音色与原生无参考生成，仅克隆模型明确标「不支持」，工具/在线接口不入模型质量榜。",
+  "models": [
+    {
+      "slug": "qwen3-tts",
+      "name": "Qwen3-TTS",
+      "monogram": "Q",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave1",
+      "tier_label": "无克隆首批",
+      "status_tag": "官方音色",
+      "repo": "QwenLM/Qwen3-TTS",
+      "repo_url": "https://github.com/QwenLM/Qwen3-TTS",
+      "weights_url": "https://huggingface.co/Qwen",
+      "stars": 15113,
+      "pushed_at": "2026-03-17",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed",
+        "lightweight"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合",
+        "0.6B 轻量 / 1.7B"
+      ],
+      "summary": "通义千问开源语音生成与声音克隆家族，提供 0.6B 与 1.7B Base 两个开放权重规格。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/QwenLM/Qwen3-TTS",
+        "weights": "Apache-2.0（以具体 checkpoint 模型卡与固定 revision 核验为准）",
+        "output": "遵循上游模型权重条款；展示站 MIT 许可不覆盖第三方生成音频"
+      },
+      "variants": [
+        {
+          "id": "qwen3-tts-0.6b-customvoice",
+          "label": "0.6B CustomVoice",
+          "full_name": "Qwen3-TTS 0.6B CustomVoice",
+          "mode": "official_preset",
+          "streaming": false
+        },
+        {
+          "id": "qwen3-tts-1.7b-customvoice",
+          "label": "1.7B CustomVoice",
+          "full_name": "Qwen3-TTS 1.7B CustomVoice",
+          "mode": "official_preset",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "official_preset",
+      "non_clone_label": "官方预设音色",
+      "non_clone_checkpoint": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice & 1.7B-CustomVoice",
+      "non_clone_note": "支持 9 个官方命名预设音色（5 中文含京腔/川渝 + 4 外语），另提供 VoiceDesign 无参考音色设计。"
+    },
+    {
+      "slug": "indextts",
+      "name": "IndexTTS",
+      "monogram": "I",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave1",
+      "tier_label": "仅克隆参考",
+      "status_tag": "仅克隆",
+      "repo": "index-tts/index-tts",
+      "repo_url": "https://github.com/index-tts/index-tts",
+      "weights_url": "https://huggingface.co/IndexTeam",
+      "stars": 25569,
+      "pushed_at": "2026-09-29",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "面向中文口播与情感表达的开源语音克隆系统（当前适配 IndexTTS-2.5），权重使用自定义许可。",
+      "licenses": {
+        "code": "自定义许可（GitHub SPDX: NOASSERTION，以仓库 LICENSE 文件固定 revision 为准）",
+        "code_url": "https://github.com/index-tts/index-tts",
+        "weights": "bilibili Model Use License（自定义，含商业规模门槛）",
+        "output": "权重条款将模型输出纳入衍生范围，公开试听须保留对应许可与声明"
+      },
+      "variants": [
+        {
+          "id": "indextts-2.5",
+          "label": "2.5",
+          "full_name": "IndexTTS-2.5",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "仅克隆（本轮不支持）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "官方推理接口需提供 spk_audio_prompt 参考音频；本轮无克隆基础测试标「不支持」，不以官方示例录音伪装非克隆。"
+    },
+    {
+      "slug": "voxcpm2",
+      "name": "VoxCPM2",
+      "monogram": "V",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave1",
+      "tier_label": "无克隆候选",
+      "status_tag": "音色设计",
+      "repo": "OpenBMB/VoxCPM",
+      "repo_url": "https://github.com/OpenBMB/VoxCPM",
+      "weights_url": "https://huggingface.co/openbmb",
+      "stars": 44142,
+      "pushed_at": "2026-11-09",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "OpenBMB 开源端到端语音合成与克隆模型，支持中文连续叙述与参考音色复刻。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/OpenBMB/VoxCPM",
+        "weights": "Apache-2.0（以固定 revision 模型卡核验为准）",
+        "output": "遵循上游权重条款（无克隆官方音色测试不涉及外部参考录音）"
+      },
+      "variants": [
+        {
+          "id": "voxcpm2-voicedesign",
+          "label": "Voice Design",
+          "full_name": "VoxCPM2（无参考音色设计）",
+          "mode": "reference_free_design",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_design",
+      "non_clone_label": "无参考音色设计",
+      "non_clone_checkpoint": "openbmb/VoxCPM2",
+      "non_clone_note": "官方支持 Voice Design（仅凭自然语言音色描述生成，无参考音），无固定命名音色表，单独标注说明。"
+    },
+    {
+      "slug": "cosyvoice",
+      "name": "CosyVoice",
+      "monogram": "C",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "无克隆首批",
+      "status_tag": "官方音色",
+      "repo": "QwenAudio/CosyVoice",
+      "repo_url": "https://github.com/QwenAudio/CosyVoice",
+      "weights_url": "https://huggingface.co/FunAudioLLM",
+      "stars": 24757,
+      "pushed_at": "2026-12-11",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "通义语音团队开源的多语言语音合成与零样本克隆项目（原 FunAudioLLM/CosyVoice，现跳转 QwenAudio/CosyVoice）。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/QwenAudio/CosyVoice",
+        "weights": "各代 checkpoint 许可存在差异，接入正式批次时按具体版本核验",
+        "output": "以接入版本权重条款为准"
+      },
+      "variants": [
+        {
+          "id": "cosyvoice-300m-sft",
+          "label": "300M-SFT 预设",
+          "full_name": "CosyVoice-300M-SFT（官方预设）",
+          "mode": "official_preset",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "official_preset",
+      "non_clone_label": "官方预设音色 (SFT)",
+      "non_clone_checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
+      "non_clone_note": "CosyVoice-300M-SFT 支持 inference_sft 官方预训练音色（已核实「中文女」「中文男」）；CosyVoice2/3 为零样本克隆/指令模式。"
+    },
+    {
+      "slug": "f5-tts",
+      "name": "F5-TTS",
+      "monogram": "F",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "仅克隆参考",
+      "status_tag": "仅克隆",
+      "repo": "SWivid/F5-TTS",
+      "repo_url": "https://github.com/SWivid/F5-TTS",
+      "weights_url": "https://huggingface.co/SWivid/F5-TTS",
+      "stars": 15757,
+      "pushed_at": "2026-12-08",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "lightweight"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "轻量部署"
+      ],
+      "summary": "基于 Flow Matching 的非自回归语音克隆项目；代码与权重许可不同，展示时严格区分。",
+      "licenses": {
+        "code": "MIT（GitHub API 2026-12-15 实查，仅覆盖代码）",
+        "code_url": "https://github.com/SWivid/F5-TTS",
+        "weights": "CC-BY-NC-4.0（非商用；不可简写为“MIT 全开源”）",
+        "output": "遵循 CC-BY-NC-4.0 非商用限制"
+      },
+      "variants": [
+        {
+          "id": "f5-tts",
+          "label": "v1 Base 候选",
+          "full_name": "F5-TTS（候选）",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "仅克隆（本轮不支持）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "Flow Matching 零样本语音克隆模型，依赖参考音频输入；本轮无克隆基础测试标「不支持」。"
+    },
+    {
+      "slug": "fish-speech",
+      "name": "Fish Speech",
+      "monogram": "S",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "待核验",
+      "status_tag": "克隆为主",
+      "repo": "fishaudio/fish-speech",
+      "repo_url": "https://github.com/fishaudio/fish-speech",
+      "weights_url": "https://huggingface.co/fishaudio",
+      "stars": 34171,
+      "pushed_at": "2026-12-07",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "多语言零样本语音合成与克隆项目；社区代码许可与不同权重研究许可分开记录。",
+      "licenses": {
+        "code": "自定义（GitHub SPDX: NOASSERTION，见仓库 LICENSE）",
+        "code_url": "https://github.com/fishaudio/fish-speech",
+        "weights": "S2-Pro 等权重为 Fish Audio Research License（待接入时钉定具体版本）",
+        "output": "须按具体 checkpoint 许可声明"
+      },
+      "variants": [
+        {
+          "id": "fish-speech-s2-pro",
+          "label": "S2-Pro 候选",
+          "full_name": "Fish Speech S2-Pro（候选）",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "克隆为主（待核无参考）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "主打零样本克隆与多角色控制，无固定官方命名中文预设音色表；待核验无参考随机声线前不混入预设榜。"
+    },
+    {
+      "slug": "moss-tts",
+      "name": "MOSS-TTS",
+      "monogram": "M",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "无克隆候选",
+      "status_tag": "音色设计",
+      "repo": "OpenMOSS/MOSS-TTS",
+      "repo_url": "https://github.com/OpenMOSS/MOSS-TTS",
+      "weights_url": "https://huggingface.co/OpenMOSS-Team",
+      "stars": 4459,
+      "pushed_at": "2026-11-28",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "OpenMOSS 开源语音合成模型系列（含 Local Transformer 1.5 等规格），支持克隆与预设音色。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/OpenMOSS/MOSS-TTS",
+        "weights": "待接入时按具体 Hugging Face checkpoint 模型卡核验",
+        "output": "以具体 checkpoint 条款为准"
+      },
+      "variants": [
+        {
+          "id": "moss-voicegenerator",
+          "label": "VoiceGenerator",
+          "full_name": "MOSS-VoiceGenerator（无参考音色设计）",
+          "mode": "reference_free_design",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_design",
+      "non_clone_label": "无参考音色设计",
+      "non_clone_checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "non_clone_note": "家族提供 MOSS-VoiceGenerator（纯文本描述生成多样音色，无需参考音），无固定命名音色表，单独分组说明。"
+    },
+    {
+      "slug": "glm-tts",
+      "name": "GLM-TTS",
+      "monogram": "G",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "仅克隆参考",
+      "status_tag": "仅克隆",
+      "repo": "zai-org/GLM-TTS",
+      "repo_url": "https://github.com/zai-org/GLM-TTS",
+      "weights_url": "https://huggingface.co/zai-org",
+      "stars": 1076,
+      "pushed_at": "2026-04-10",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "智谱团队开源的中文零样本语音合成与克隆项目，面向中文口语与多场景朗读。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/zai-org/GLM-TTS",
+        "weights": "待接入时按具体发布权重卡片与 revision 核验",
+        "output": "以具体权重许可声明为准"
+      },
+      "variants": [
+        {
+          "id": "glm-tts",
+          "label": "Base 候选",
+          "full_name": "GLM-TTS（候选）",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "仅克隆（本轮不支持）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "官方定位零样本语音克隆（需 3–10 秒参考音频）；本轮无克隆基础测试标「不支持」。"
+    },
+    {
+      "slug": "gpt-sovits",
+      "name": "GPT-SoVITS",
+      "monogram": "G",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "仅克隆参考",
+      "status_tag": "仅克隆",
+      "repo": "RVC-Boss/GPT-SoVITS",
+      "repo_url": "https://github.com/RVC-Boss/GPT-SoVITS",
+      "weights_url": "https://huggingface.co/lj1995/GPT-SoVITS",
+      "stars": 224,
+      "pushed_at": "2026-11-11",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "小样本微调",
+        "中英混合"
+      ],
+      "summary": "少样本中文声音克隆与微调项目（注：该仓库 2026-11-23 重建后当前星标按实查记录）。",
+      "licenses": {
+        "code": "MIT（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/RVC-Boss/GPT-SoVITS",
+        "weights": "预训练底模含多方语料与独立许可，接入时逐项核验",
+        "output": "须核验底模与参考音授权，不以代码 MIT 概括权重条款"
+      },
+      "variants": [
+        {
+          "id": "gpt-sovits",
+          "label": "v2/v4 候选",
+          "full_name": "GPT-SoVITS（候选）",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "仅克隆（本轮不支持）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "少样本/零样本声音克隆项目（需 5 秒参考音频或微调模型）；本轮无克隆基础测试标「不支持」。"
+    },
+    {
+      "slug": "spark-tts",
+      "name": "Spark-TTS",
+      "monogram": "K",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "无克隆候选",
+      "status_tag": "参数声线",
+      "repo": "SparkAudio/Spark-TTS",
+      "repo_url": "https://github.com/SparkAudio/Spark-TTS",
+      "weights_url": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B",
+      "stars": 10968,
+      "pushed_at": "2025-04-09",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "lightweight"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "0.5B 轻量"
+      ],
+      "summary": "基于单流语音编码器的 0.5B 轻量化零样本语音克隆模型，支持可控说话人属性。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/SparkAudio/Spark-TTS",
+        "weights": "CC-BY-NC-SA-4.0（非商用且含相同方式共享约束）",
+        "output": "遵循 CC-BY-NC-SA-4.0 非商用及 SA 条款"
+      },
+      "variants": [
+        {
+          "id": "spark-tts-0.5b-creation",
+          "label": "0.5B 参数声线",
+          "full_name": "Spark-TTS-0.5B（无参考参数声线）",
+          "mode": "reference_free_design",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_design",
+      "non_clone_label": "参数虚拟声线",
+      "non_clone_checkpoint": "SparkAudio/Spark-TTS-0.5B",
+      "non_clone_note": "支持无需参考音频、按性别/音高/语速参数创建虚拟说话人；与官方命名预设音色分开标注。"
+    },
+    {
+      "slug": "kokoro",
+      "name": "Kokoro-82M",
+      "monogram": "K",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave2",
+      "tier_label": "无克隆首批",
+      "status_tag": "官方音色",
+      "repo": "hexgrad/kokoro",
+      "repo_url": "https://github.com/hexgrad/kokoro",
+      "weights_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "stars": 10812,
+      "pushed_at": "2025-08-06",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "lightweight",
+        "mixed"
+      ],
+      "capability_labels": [
+        "82M 端侧轻量",
+        "预设声线",
+        "不支持克隆"
+      ],
+      "summary": "82M 超轻量端侧语音合成模型，仅支持预设音色，作为轻量部署与速度对照标尺单独分组。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/hexgrad/kokoro",
+        "weights": "Apache-2.0（模型卡核验）",
+        "output": "遵循 Apache-2.0；不与克隆模型混排"
+      },
+      "variants": [
+        {
+          "id": "kokoro-82m",
+          "label": "82M 预设",
+          "full_name": "Kokoro-82M（官方预设）",
+          "mode": "official_preset",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "official_preset",
+      "non_clone_label": "官方预设音色 (8 中文)",
+      "non_clone_checkpoint": "hexgrad/Kokoro-82M",
+      "non_clone_note": "原生纯预设音色模型（不支持克隆），官方 VOICES.md 列出 8 个普通话预设（zf_* 4 女 + zm_* 4 男）。"
+    },
+    {
+      "slug": "chattts",
+      "name": "ChatTTS",
+      "monogram": "T",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "catalog",
+      "tier_label": "无克隆候选",
+      "status_tag": "随机声线",
+      "repo": "2noise/ChatTTS",
+      "repo_url": "https://github.com/2noise/ChatTTS",
+      "weights_url": "https://huggingface.co/2Noise/ChatTTS",
+      "stars": 40064,
+      "pushed_at": "2026-04-10",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "对话韵律",
+        "中英混合",
+        "口语停顿控制"
+      ],
+      "summary": "面向对话场景优化的中文/英文语音生成模型，支持笑声与停顿等细粒度韵律标记。",
+      "licenses": {
+        "code": "AGPL-3.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/2noise/ChatTTS",
+        "weights": "CC-BY-NC-4.0（学术/非商用，以模型卡为准）",
+        "output": "遵循非商用条款与 AGPL 代码约束"
+      },
+      "variants": [
+        {
+          "id": "chattts-random-seed",
+          "label": "随机声线(固定Seed)",
+          "full_name": "ChatTTS（无参考随机声线）",
+          "mode": "reference_free_random",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_random",
+      "non_clone_label": "无参考随机声线",
+      "non_clone_checkpoint": "2Noise/ChatTTS",
+      "non_clone_note": "通过高斯分布随机采样说话人向量（sample_random_speaker），无固定命名官方音色；冻结 seed 单列。"
+    },
+    {
+      "slug": "megatts3",
+      "name": "MegaTTS3",
+      "monogram": "M",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "catalog",
+      "tier_label": "仅克隆参考",
+      "status_tag": "仅克隆",
+      "repo": "bytedance/MegaTTS3",
+      "repo_url": "https://github.com/bytedance/MegaTTS3",
+      "weights_url": "https://huggingface.co/ByteDance/MegaTTS3",
+      "stars": 6113,
+      "pushed_at": "2026-06-15",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "字节跳动开源的稀疏对齐语音合成与克隆模型，主打中英混读与口音强度控制。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/bytedance/MegaTTS3",
+        "weights": "待接入时逐项核验官方 Hugging Face 权重许可与限制组件",
+        "output": "接入前先核验权重许可与克隆编码器开放范围"
+      },
+      "variants": [
+        {
+          "id": "megatts3",
+          "label": "跟踪中",
+          "full_name": "MegaTTS3（目录跟踪）",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "仅克隆（本轮不支持）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "零样本声音克隆模型，依赖参考音编码器；本轮无克隆基础测试标「不支持」。"
+    },
+    {
+      "slug": "fireredtts2",
+      "name": "FireRedTTS2",
+      "monogram": "R",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "catalog",
+      "tier_label": "无克隆候选",
+      "status_tag": "随机声线",
+      "repo": "FireRedTeam/FireRedTTS2",
+      "repo_url": "https://github.com/FireRedTeam/FireRedTTS2",
+      "weights_url": "https://huggingface.co/FireRedTeam",
+      "stars": 1437,
+      "pushed_at": "2025-10-26",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "长对话合成",
+        "声音克隆",
+        "中英混合"
+      ],
+      "summary": "小红书 FireRed 团队开源的长对话语音生成模型，聚焦多轮播客与上下文连贯表达。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/FireRedTeam/FireRedTTS2",
+        "weights": "待接入时按具体模型卡核验权重许可",
+        "output": "以具体发布 checkpoint 条款为准"
+      },
+      "variants": [
+        {
+          "id": "fireredtts2-random",
+          "label": "随机声线",
+          "full_name": "FireRedTTS2（无参考随机声线）",
+          "mode": "reference_free_random",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_random",
+      "non_clone_label": "无参考随机声线",
+      "non_clone_checkpoint": "FireRedTeam/FireRedTTS2",
+      "non_clone_note": "官方支持 Random Timbre Generation（无参考随机声线生成），无固定命名音色表，单独列出。"
+    },
+    {
+      "slug": "sherpa-onnx",
+      "name": "Sherpa-ONNX",
+      "monogram": "O",
+      "kind": "inference_framework",
+      "kind_label": "推理框架 / 工具（不入模型榜）",
+      "tier": "tool",
+      "tier_label": "推理部署框架",
+      "status_tag": "工具参考",
+      "repo": "k2-fsa/sherpa-onnx",
+      "repo_url": "https://github.com/k2-fsa/sherpa-onnx",
+      "weights_url": "https://github.com/k2-fsa/sherpa-onnx/releases",
+      "stars": 16629,
+      "pushed_at": "2026-12-15",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "lightweight"
+      ],
+      "capability_labels": [
+        "ONNX 端侧推理框架",
+        "跨平台部署",
+        "非独立权重模型"
+      ],
+      "summary": "次世代 Kaldi 开源跨平台语音推理框架，支持将多种开源 TTS 导出为离线 ONNX 运行；仅作工程参考，不参与开放权重模型质量排行。",
+      "licenses": {
+        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code_url": "https://github.com/k2-fsa/sherpa-onnx",
+        "weights": "框架本身不含统一模型权重；具体导出模型分别遵循其上游许可",
+        "output": "仅列目录作部署工具参考，不混入模型实测榜"
+      },
+      "variants": [
+        {
+          "id": "sherpa-onnx",
+          "label": "推理框架",
+          "full_name": "Sherpa-ONNX（工具参考）",
+          "mode": "tool",
+          "streaming": true
+        }
+      ],
+      "non_clone_mode": "tool_excluded",
+      "non_clone_label": "推理框架（不入模型榜）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "跨平台离线推理框架，可运行多种导出模型，本身非单一权重模型，仅作工程对照。"
+    },
+    {
+      "slug": "edge-tts",
+      "name": "Edge-TTS",
+      "monogram": "E",
+      "kind": "online_api_tool",
+      "kind_label": "在线接口工具（非开放权重）",
+      "tier": "tool",
+      "tier_label": "在线接口对照",
+      "status_tag": "工具参考",
+      "repo": "rany2/edge-tts",
+      "repo_url": "https://github.com/rany2/edge-tts",
+      "weights_url": "https://github.com/rany2/edge-tts",
+      "stars": 12827,
+      "pushed_at": "2026-12-08",
+      "fetched_at": "2026-12-15",
+      "capabilities": [
+        "lightweight"
+      ],
+      "capability_labels": [
+        "在线闭源接口封装",
+        "非开放权重",
+        "不入实测榜"
+      ],
+      "summary": "调用微软 Edge 在线朗读服务的开源客户端封装；非开放权重模型，仅在目录中标注作工程对照，不进入开放权重模型实测榜。",
+      "licenses": {
+        "code": "LGPL-3.0 / 自定义封装（GitHub SPDX: NOASSERTION，见仓库 LICENSE）",
+        "code_url": "https://github.com/rany2/edge-tts",
+        "weights": "无开放权重（闭源云端服务）",
+        "output": "受上游在线服务条款约束，不参与开放权重模型评测排序"
+      },
+      "variants": [
+        {
+          "id": "edge-tts",
+          "label": "在线接口",
+          "full_name": "Edge-TTS（非开放权重工具）",
+          "mode": "tool",
+          "streaming": true
+        }
+      ],
+      "non_clone_mode": "tool_excluded",
+      "non_clone_label": "在线接口（非开放权重）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "闭源在线朗读接口客户端封装，不进入开放权重模型质量榜。"
+    }
+  ]
+}
