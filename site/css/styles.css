@@ -719,6 +719,92 @@ select {
   text-align: center;
 }
 
+.truncation-alert {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.truncation-alert strong {
+  color: #92400e;
+}
+
+.truncation-alert--info {
+  background: #f8fafd;
+  border-color: #93c5fd;
+  border-left-color: var(--accent);
+  color: #1e3a8a;
+}
+
+.truncation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill--partial {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+}
+
+.voice-play-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lb-audio-playable--compact {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+.rtf-caveat-inline {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #92400e;
+}
+
+.audio-playable-bar {
+  border-color: var(--accent-border);
+  background: #ffffff;
+}
+
+.audio-playable-bar .audio-bars-wide {
+  opacity: 0.82;
+}
+
+.findings-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.findings-list li + li {
+  margin-top: 4px;
+}
+
 /* Historical Archive Separation Section */
 .history-archive-section {
   background: #ffffff;

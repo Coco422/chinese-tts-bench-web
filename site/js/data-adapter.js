@@ -5,7 +5,9 @@
  *  1. v1-mini prompt bank (`benchmarks/v1-mini/cases.jsonl`) — active round uses 25 non-clone items;
  *     4 legacy `clone` items are preserved for protocol traceability and excluded from non-clone scoring.
  *  2. Verified 16-project Chinese TTS catalog & non-clone capability matrix (`data/catalog/models.json`)
- *  3. Verified official preset voice registry (`data/catalog/official-voices.json`, audio currently not_generated)
+ *  3. Verified official preset voice registry (`data/catalog/official-voices.json`)
+ *  4. Public non-clone run manifests (`data/runs/nonclone-kokoro-82m.json`) — CPU single-seed, un-scored,
+ *     explicitly marked `partial` / unranked with verified completeness & truncation findings.
  *
  * Relative asset resolution works identically when hosted from:
  *  - Subpath deployment at `https://bench.fxjzai.com/tts/` (assets live at `./data/`, `./benchmarks/`)
@@ -40,28 +42,28 @@ export const HOME_SCENES = Object.freeze([
     label: '清晰度与口播',
     categories: ['clarity', 'narration'],
     defaultCaseId: 'clarity-01',
-    description: '标准中文朗读、多音字与长短口播连续性（官方预设音色，音频待生成）。',
+    description: '标准中文朗读、多音字与长短口播连续性（Kokoro-82M 官方中文预设已可试听，其余模型待测）。',
   },
   {
     id: 'prosody',
     label: '断句与情绪',
     categories: ['prosody'],
     defaultCaseId: 'prosody-01',
-    description: '自然停顿、语气转折与口语节奏表现（无参考音基础测试）。',
+    description: '自然停顿、语气转折与口语节奏表现（Kokoro-82M 8 个官方中文预设支持同题对听）。',
   },
   {
     id: 'number-math',
     label: '数字与数学',
     categories: ['number', 'math'],
     defaultCaseId: 'number-01',
-    description: '日期金额、小数百分比、分数与公式符号读法（25 题无克隆基础集）。',
+    description: '日期金额、小数百分比、分数与公式符号读法（25 题无克隆基础集，未经过 ASR 评分）。',
   },
   {
     id: 'mixed',
     label: '中英混合',
     categories: ['mixed'],
     defaultCaseId: 'mixed-01',
-    description: '中文语境下的技术词汇与英文缩写切换表现（官方预设音色）。',
+    description: '中文语境下的技术词汇与英文缩写切换表现（官方预设音色，保留默认 pipeline 原始结果）。',
   },
 ]);
 
@@ -100,7 +102,9 @@ export const BENCHMARK_VIEWS = Object.freeze({
 });
 
 export const PROTOCOL_CONDITIONS = Object.freeze([
+  { id: 'all', label: '全部硬件条件（分列展示 · 不混排）' },
   { id: 'rtx3090-official-preset-nonstream', label: 'RTX 3090 24GB · 官方预设音色（无克隆）· 非流式' },
+  { id: 'cpu-x86-8t-official-preset-nonstream', label: 'CPU (32核 x86_64 · 8 线程) · 官方预设音色 · 单 seed 部分实测' },
 ]);
 
 export const SUITE_VERSIONS = Object.freeze([
@@ -110,7 +114,7 @@ export const SUITE_VERSIONS = Object.freeze([
 export const STATUS_META = Object.freeze({
   not_run: { label: '待测', tone: 'neutral', description: '尚未完成无克隆官方音色基础测试' },
   measured: { label: '已实测', tone: 'success', description: '覆盖率 100% 且已完成必要核验与复核' },
-  partial: { label: '部分通过', tone: 'warn', description: '存在缺失、受扰或未完成复核，不参与正式排序' },
+  partial: { label: '部分实测（不排名）', tone: 'warn', description: 'CPU 单 seed / 未完成双 ASR 与人工复核 / 含截断备注，不参与正式排序' },
   unsupported: { label: '不支持', tone: 'muted', description: '该模型仅支持克隆或无对应预设模式，不按零分处理' },
   failed: { label: '运行失败', tone: 'danger', description: '推理异常、超时或显存不足，计入失败统计' },
   refused: { label: '拒答', tone: 'danger', description: '模型明确拒绝生成，计入失败统计' },
@@ -127,6 +131,7 @@ export const LEADERBOARD_CONFIGS = Object.freeze([
     revision: null,
     status: 'not_run',
     conditionId: 'rtx3090-official-preset-nonstream',
+    conditionLabel: 'RTX 3090 24GB（待测）',
     suiteVersion: 'v1-mini-base',
     licenseShort: '代码 Apache-2.0 / 权重 Apache-2.0',
     metrics: {},
@@ -141,6 +146,7 @@ export const LEADERBOARD_CONFIGS = Object.freeze([
     revision: null,
     status: 'not_run',
     conditionId: 'rtx3090-official-preset-nonstream',
+    conditionLabel: 'RTX 3090 24GB（待测）',
     suiteVersion: 'v1-mini-base',
     licenseShort: '代码 Apache-2.0 / 权重 Apache-2.0',
     metrics: {},
@@ -155,6 +161,7 @@ export const LEADERBOARD_CONFIGS = Object.freeze([
     revision: null,
     status: 'not_run',
     conditionId: 'rtx3090-official-preset-nonstream',
+    conditionLabel: 'RTX 3090 24GB（待测）',
     suiteVersion: 'v1-mini-base',
     licenseShort: '代码 Apache-2.0 / 权重待核验',
     metrics: {},
@@ -169,6 +176,7 @@ export const LEADERBOARD_CONFIGS = Object.freeze([
     revision: null,
     status: 'not_run',
     conditionId: 'rtx3090-official-preset-nonstream',
+    conditionLabel: 'RTX 3090 24GB（待测）',
     suiteVersion: 'v1-mini-base',
     licenseShort: '代码 Apache-2.0 / 权重 Apache-2.0',
     metrics: {},
@@ -180,6 +188,11 @@ let assetPrefix = './';
 let cachedCases = null;
 let cachedCatalog = null;
 let cachedVoices = null;
+let cachedRuns = null;
+
+const PUBLIC_NONCLONE_MANIFESTS = Object.freeze([
+  'data/runs/nonclone-kokoro-82m.json',
+]);
 
 async function fetchFirstAvailable(relPath) {
   const isSiteSubpath = /\/site(?:\/|$)/.test(window.location.pathname || '');
@@ -249,18 +262,122 @@ export async function loadOfficialVoices() {
   return cachedVoices;
 }
 
-export async function loadPublishedRunSnapshot() {
+export async function loadNonCloneRuns() {
+  if (cachedRuns) return cachedRuns;
+  const batches = [];
+  for (const relPath of PUBLIC_NONCLONE_MANIFESTS) {
+    const hit = await fetchFirstAvailable(relPath);
+    if (!hit) continue;
+    try {
+      const data = await hit.resp.json();
+      if (data && data.non_clone_verified === true && data.reference_audio === null && data.clone_mode === false) {
+        batches.push(data);
+      }
+    } catch {
+      // ignore malformed manifest
+    }
+  }
+
+  const samples = [];
+  const byModelVoiceCase = new Map();
+  const byModelDefaultCase = new Map();
+  const batchByModelSlug = new Map();
+  const voicesByModel = new Map();
+  const caseVoiceCountsByModel = new Map();
+
+  for (const batch of batches) {
+    if (batch.model_slug) batchByModelSlug.set(batch.model_slug, batch);
+    for (const s of batch.samples || []) {
+      if (!s || s.reference_audio !== null || s.clone_mode !== false || !s.mp3_rel_path) continue;
+      samples.push(s);
+      byModelVoiceCase.set(`${s.model_slug}|${s.voice_id}|${s.case_id}`, s);
+      if (s.suite_role === 'base25_default_voice') {
+        byModelDefaultCase.set(`${s.model_slug}|${s.case_id}`, s);
+      }
+      if (!voicesByModel.has(s.model_slug)) voicesByModel.set(s.model_slug, new Set());
+      voicesByModel.get(s.model_slug).add(s.voice_id);
+
+      if (!caseVoiceCountsByModel.has(s.model_slug)) caseVoiceCountsByModel.set(s.model_slug, new Map());
+      const cMap = caseVoiceCountsByModel.get(s.model_slug);
+      if (!cMap.has(s.case_id)) cMap.set(s.case_id, new Set());
+      cMap.get(s.case_id).add(s.voice_id);
+    }
+  }
+
+  const sharedVoiceCasesByModel = new Map();
+  for (const [slug, cMap] of caseVoiceCountsByModel.entries()) {
+    const shared = [];
+    for (const [caseId, vSet] of cMap.entries()) {
+      if (vSet.size >= 2) shared.push({ caseId, voiceCount: vSet.size });
+    }
+    shared.sort((a, b) => b.voiceCount - a.voiceCount || a.caseId.localeCompare(b.caseId));
+    sharedVoiceCasesByModel.set(slug, shared.map((x) => x.caseId));
+  }
+
+  cachedRuns = {
+    loaded: batches.length > 0,
+    batches,
+    samples,
+    byModelVoiceCase,
+    byModelDefaultCase,
+    batchByModelSlug,
+    voicesByModel,
+    sharedVoiceCasesByModel,
+  };
+  return cachedRuns;
+}
+
+export async function loadPublishedRunSnapshot(runsData = null) {
+  const runs = runsData || (await loadNonCloneRuns());
+  const configs = LEADERBOARD_CONFIGS.map((baseCfg) => {
+    const batch = runs.batchByModelSlug && runs.batchByModelSlug.get(baseCfg.modelSlug);
+    if (!batch || batch.model_id !== baseCfg.id) {
+      return { ...baseCfg, metrics: { ...(baseCfg.metrics || {}) } };
+    }
+    const rtf = batch.summary && typeof batch.summary.base25_rtf_median_cpu === 'number'
+      ? batch.summary.base25_rtf_median_cpu
+      : null;
+    const isCpu = (batch.device || 'cpu') === 'cpu';
+    return {
+      ...baseCfg,
+      status: batch.batch_status || 'partial',
+      conditionId: isCpu ? 'cpu-x86-8t-official-preset-nonstream' : baseCfg.conditionId,
+      conditionLabel: isCpu ? 'CPU 8 线程 · 单 seed 部分实测' : baseCfg.conditionLabel,
+      scored: Boolean(batch.scored),
+      ranked: Boolean(batch.ranked),
+      device: batch.device || 'cpu',
+      hardwareLabel: batch.hardware_label || 'CPU',
+      seed: batch.seed || null,
+      seedCount: batch.seed_count || 1,
+      updatedAt: batch.generated_at || null,
+      resourceCaveat: batch.resource_caveat || '',
+      scoringNote: batch.scoring_note || '',
+      completenessFindings: batch.completeness_findings || [],
+      batchSummary: batch.summary || null,
+      licenseInfo: batch.license_info || null,
+      metrics: {
+        resources: rtf !== null ? { rtf_median: rtf } : {},
+      },
+    };
+  });
+
+  const hasFormalData = configs.some((c) => c.status === 'measured');
+  const snapshotDate = configs.find((c) => c.updatedAt)?.updatedAt || null;
+
   return {
-    hasFormalData: false,
-    snapshotDate: null,
+    hasFormalData,
+    hasPartialAudio: runs.samples.length > 0,
+    snapshotDate,
     suiteVersion: SUITE_VERSION,
-    configs: LEADERBOARD_CONFIGS,
+    configs,
   };
 }
 
-export function getComparableCount(configs, viewId, metricId) {
+export function getComparableCount(configs, viewId, metricId, conditionId = null) {
+  if (conditionId === 'all') return 0;
   return configs.filter((cfg) => {
     if (cfg.status !== 'measured') return false;
+    if (conditionId && cfg.conditionId !== conditionId) return false;
     const val = cfg.metrics && cfg.metrics[viewId] && cfg.metrics[viewId][metricId];
     return val !== null && val !== undefined;
   }).length;

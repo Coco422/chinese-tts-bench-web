@@ -53,4 +53,4 @@ python3 scripts/build_dist.py --verify-dist dist
 python3 scripts/cf_pages_deploy.py --dist-dir dist/public --dry-run
 ```
 
-> 注：在未配置真实 `CLOUDFLARE_API_TOKEN` 前，以上验证均为**本地离线构建、门禁与 REST Mock 测试通过**；首次真实远端发布需由仓库管理员配置 Secret 后在 GitHub Actions 中实跑确认。
+> 注：首个真实 GitHub Actions 发布（P0 零音频清理版）已于 `main` (`de10c80`) 跑通并上线至 `https://bench.fxjzai.com/tts/`。当前工作区已接入首批 Kokoro-82M 官方中文预设 39 条 MP3（由 `data/runs/nonclone-kokoro-82m.json` 声明，通过全量非克隆/音色归属/SHA256 门禁）；任何向 `main` 的 push 均会自动触发生产发布，请务必经审查后再合并推送。

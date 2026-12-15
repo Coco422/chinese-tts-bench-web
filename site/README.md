@@ -19,7 +19,9 @@ site/
 - **已撤下历史作者克隆音频**：本站公开目录、数据文件与部署包不包含任何作者个人声音或旧 2026-09-16 历史试听样本。
 - **无克隆基础测试集（25 题）**：从 `benchmarks/v1-mini/cases.jsonl` 动态加载 25 条无需参考音的基础题（`clarity` 5、`prosody` 5、`narration` 3、`number` 4、`math` 4、`mixed` 4）；题库中的 4 条 `clone` 题仅作旧方案保留，本轮暂不评分。
 - **16 项中文开源语音目录与无克隆能力矩阵**：从 `data/catalog/models.json` 加载（2026-12-15 GitHub API 实查 Stars、最近推送与分列代码/权重/输出许可），明确区分官方预设音色、无参考设计/随机声线、仅克隆（本轮不支持）与工程/接口工具参考（不入模型榜）。
-- **已核实官方预设音色清单**：从 `data/catalog/official-voices.json` 加载（Qwen3-TTS CustomVoice 9 音色、Kokoro-82M 8 普通话音色、CosyVoice-300M-SFT 已核实中文 SFT 音色），支持按语言筛选，实跑完成前统一诚实标注「未生成」。
+- **已核实官方预设音色清单**：从 `data/catalog/official-voices.json` 加载（共 65 个已核实音色：Qwen3-TTS CustomVoice 9 音色、Kokoro-82M 官方 `VOICES.md` 全部 54 个表格行含 8 普通话与 46 其他语言、CosyVoice-300M-SFT 2 已核实中文 SFT 音色），支持按语言筛选。
+- **首批无克隆官方音色实跑样本（Kokoro-82M · CPU 部分实测）**：从 `data/runs/nonclone-kokoro-82m.json` 加载 39 条公开 MP3（默认中文音色 `zf_xiaoxiao` 覆盖全部 25 题基础集 + 8 个官方中文预设在 `clarity-01`、`prosody-01` 同题对听），全站使用单个 `<audio>` 实例互斥播放。横评榜显式区分硬件条件筛选（`全部硬件条件（分列展示 · 不混排）` / `RTX 3090 24GB` / `CPU 8 线程`），CPU 配置不归入 RTX 3090 条件；本批为 CPU 单 seed `20261215` 实跑，**尚未经过双 ASR 与人工盲听评分**，保持 `partial`（不排名），单维海报按钮维持禁用（`< 3` 同条件有效配置）。
+- **默认 pipeline 截断诚实披露**：本次默认中文前端分块在长段上超过 510 音素，发生输入截断（核查 `kokoro==0.9.4` `kokoro/pipeline.py` L385–432：存在基于 ASCII `[.!?]` 与约 400 字符的非英语分块逻辑，但本题中文标点未触发有效切分，L427–429 执行 `ps = ps[:510]`）：`narration-02`（`764→510`，丢 254 音素字符）与 `narration-03` 第 2/4 段（`598→510`、`569→510`）；本站保留原始默认 pipeline 音频并在逐题复核位与 RTF 数值旁醒目标注，不将 25 文件生成等同于 25 题质量通过。
 
 ## 蓝银光学玻璃声波视觉（`soundwave-webgl.js`）
 

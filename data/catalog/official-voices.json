@@ -1,7 +1,14 @@
 {
   "schema_version": 2,
   "fetched_at": "2026-12-15",
-  "enumeration_note": "当前共收录 58 个官方命名预设音色：Qwen3-TTS CustomVoice 完整 9 个（5 中文 + 4 外语）、Kokoro-82M 官方 VOICES.md 完整 47 个（8 普通话 + 39 其他语言）、CosyVoice-300M-SFT 已核实示例 2 个（其余 SFT 音色待加载 checkpoint 实查 list_available_spks() 补齐）。此列表为已核实官方命名音色清单，不代表所有开源项目全部音色总数；无固定命名音色的随机/设计模式（VoxCPM2、MOSS-VoiceGenerator、Spark-TTS、ChatTTS、FireRedTTS2）另行单列。",
+  "enumeration_note": "当前共收录 65 个官方命名预设音色：Qwen3-TTS CustomVoice 完整 9 个（5 中文 + 4 外语）、Kokoro-82M 官方 VOICES.md（revision f3ff3571791e39611d31c381e3a41a3af07b4987, SHA256 ec7e4941ad7e194af61e3455928528a9ff5360c7c505e412efab27d6a69ea106）全部 54 个表格行（8 普通话 + 46 其他语言，含 af_heart 及西班牙语/巴西葡萄牙语三列表行 6 项）、CosyVoice-300M-SFT 已核实示例 2 个（其余 SFT 音色待加载 checkpoint 实查 list_available_spks() 补齐）。当前仅 Kokoro-82M 8 个中文预设已完成 CPU 单 seed 试听生成，其余 57 个音色保持未生成；无固定命名音色的随机/设计模式（VoxCPM2、MOSS-VoiceGenerator、Spark-TTS、ChatTTS、FireRedTTS2）另行单列。",
+  "source_note": "来源均为各项目官方仓库或 HuggingFace VOICES.md（revision f3ff3571791e39611d31c381e3a41a3af07b4987）原文实查；当前 Kokoro-82M 8 个中文预设已生成 CPU 单 seed 样本，其余 57 个官方音色未生成。",
+  "kokoro_voices_source": {
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md",
+    "voices_md_sha256": "ec7e4941ad7e194af61e3455928528a9ff5360c7c505e412efab27d6a69ea106",
+    "official_row_count": 54
+  },
   "voices": [
     {
       "id": "qwen3-customvoice-vivian",
@@ -17,7 +24,9 @@
       "description": "Bright, slightly edgy young female voice（官方默认中文女声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-serena",
@@ -33,7 +42,9 @@
       "description": "Warm, gentle young female voice（温和中文女声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-uncle-fu",
@@ -49,7 +60,9 @@
       "description": "Seasoned male voice with a low, mellow timbre（低沉醇厚中文男声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-dylan",
@@ -65,7 +78,9 @@
       "description": "Youthful Beijing male voice with a clear, natural timbre（北京方言男声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-eric",
@@ -81,7 +96,9 @@
       "description": "Lively Chengdu male voice with a slightly husky brightness（四川成都方言男声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-ryan",
@@ -97,7 +114,9 @@
       "description": "Dynamic male voice with strong rhythmic drive（官方建议英文使用）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-aiden",
@@ -113,7 +132,9 @@
       "description": "Sunny American male voice with a clear midrange（官方建议英文使用）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-ono-anna",
@@ -129,7 +150,9 @@
       "description": "Playful Japanese female voice with a light, nimble timbre（日语女声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "qwen3-customvoice-sohee",
@@ -145,7 +168,27 @@
       "description": "Warm Korean female voice with rich emotion（韩语女声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "kokoro-af-heart",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='a', voice='af_heart', reference_audio=null)",
+      "voice_id": "af_heart",
+      "language": "American English",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 American English 女声预设（VOICES.md grade=A, hash 0ab5709b）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-alloy",
@@ -161,7 +204,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=C, hash 6d877149）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-aoede",
@@ -177,7 +222,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=C+, hash c03bd1a4）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-bella",
@@ -193,7 +240,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=**A-**, hash 8cb64e02）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-jessica",
@@ -209,7 +258,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=D, hash cdfdccb8）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-kore",
@@ -225,7 +276,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=C+, hash 8bfbc512）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-nicole",
@@ -241,7 +294,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=B-, hash c5561808）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-nova",
@@ -257,7 +312,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=C, hash e0233676）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-river",
@@ -273,7 +330,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=D, hash e149459b）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-sarah",
@@ -289,7 +348,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=C+, hash 49bd364e）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-af-sky",
@@ -305,7 +366,9 @@
       "description": "官方 American English 女声预设（VOICES.md grade=C-, hash c799548a）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-adam",
@@ -321,7 +384,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=F+, hash ced7e284）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-echo",
@@ -337,7 +402,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=D, hash 8bcfdc85）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-eric",
@@ -353,7 +420,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=D, hash ada66f0e）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-fenrir",
@@ -369,7 +438,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=C+, hash 98e507ec）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-liam",
@@ -385,7 +456,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=D, hash c8255075）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-michael",
@@ -401,7 +474,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=C+, hash 9a443b79）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-onyx",
@@ -417,7 +492,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=D, hash e8452be1）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-puck",
@@ -433,7 +510,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=C+, hash dd1d8973）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-am-santa",
@@ -449,7 +528,9 @@
       "description": "官方 American English 男声预设（VOICES.md grade=D-, hash 7f2f7582）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bf-alice",
@@ -465,7 +546,9 @@
       "description": "官方 British English 女声预设（VOICES.md grade=D, hash d292651b）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bf-emma",
@@ -481,7 +564,9 @@
       "description": "官方 British English 女声预设（VOICES.md grade=B-, hash d0a423de）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bf-isabella",
@@ -497,7 +582,9 @@
       "description": "官方 British English 女声预设（VOICES.md grade=C, hash cdd4c370）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bf-lily",
@@ -513,7 +600,9 @@
       "description": "官方 British English 女声预设（VOICES.md grade=D, hash 6e09c2e4）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bm-daniel",
@@ -529,7 +618,9 @@
       "description": "官方 British English 男声预设（VOICES.md grade=D, hash fc3fce4e）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bm-fable",
@@ -545,7 +636,9 @@
       "description": "官方 British English 男声预设（VOICES.md grade=C, hash d44935f3）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bm-george",
@@ -561,7 +654,9 @@
       "description": "官方 British English 男声预设（VOICES.md grade=C, hash f1bc8122）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-bm-lewis",
@@ -577,7 +672,9 @@
       "description": "官方 British English 男声预设（VOICES.md grade=D+, hash b5204750）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-jf-alpha",
@@ -593,7 +690,9 @@
       "description": "官方 Japanese 女声预设（VOICES.md grade=C+, hash 1bf4c9dc）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-jf-gongitsune",
@@ -609,7 +708,9 @@
       "description": "官方 Japanese 女声预设（VOICES.md grade=C, hash 1b171917）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-jf-nezumi",
@@ -625,7 +726,9 @@
       "description": "官方 Japanese 女声预设（VOICES.md grade=C-, hash d83f007a）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-jf-tebukuro",
@@ -641,7 +744,9 @@
       "description": "官方 Japanese 女声预设（VOICES.md grade=C, hash 0d691790）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-jm-kumo",
@@ -657,7 +762,9 @@
       "description": "官方 Japanese 男声预设（VOICES.md grade=C-, hash 98340afd）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-zf-xiaobei",
@@ -672,8 +779,14 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 女声预设（VOICES.md grade=D, hash 9b76be63）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zf-xiaoni",
@@ -688,8 +801,14 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 女声预设（VOICES.md grade=D, hash 95b49f16）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zf-xiaoxiao",
@@ -704,8 +823,37 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 女声预设（VOICES.md grade=D, hash cfaf6f2d）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 25,
+      "generated_cases": [
+        "clarity-01",
+        "clarity-02",
+        "clarity-03",
+        "clarity-04",
+        "clarity-05",
+        "prosody-01",
+        "prosody-02",
+        "prosody-03",
+        "prosody-04",
+        "prosody-05",
+        "narration-01",
+        "narration-02",
+        "narration-03",
+        "number-01",
+        "number-02",
+        "number-03",
+        "number-04",
+        "math-01",
+        "math-02",
+        "math-03",
+        "math-04",
+        "mixed-01",
+        "mixed-02",
+        "mixed-03",
+        "mixed-04"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zf-xiaoyi",
@@ -720,8 +868,14 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 女声预设（VOICES.md grade=D, hash b5235dba）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zm-yunjian",
@@ -736,8 +890,14 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 男声预设（VOICES.md grade=D, hash 76cbf8ba）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zm-yunxi",
@@ -752,8 +912,14 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 男声预设（VOICES.md grade=D, hash dbe6e1ce）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zm-yunxia",
@@ -768,8 +934,14 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 男声预设（VOICES.md grade=D, hash bb2b03b0）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
-      "audio_status": "not_generated",
-      "samples": []
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
     },
     {
       "id": "kokoro-zm-yunyang",
@@ -784,8 +956,68 @@
       "availability": "official_hf_public",
       "description": "官方 Mandarin Chinese 男声预设（VOICES.md grade=D, hash 5238ac22）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ],
+      "batch_id": "nonclone-2026-12-15-kokoro-82m-cpu"
+    },
+    {
+      "id": "kokoro-ef-dora",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='e', voice='ef_dora', reference_audio=null)",
+      "voice_id": "ef_dora",
+      "language": "Spanish",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 Spanish 女声预设（VOICES.md hash d9d69b0f）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "kokoro-em-alex",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='e', voice='em_alex', reference_audio=null)",
+      "voice_id": "em_alex",
+      "language": "Spanish",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 Spanish 男声预设（VOICES.md hash 5eac53f7）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "kokoro-em-santa",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='e', voice='em_santa', reference_audio=null)",
+      "voice_id": "em_santa",
+      "language": "Spanish",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 Spanish 男声预设（VOICES.md hash aa8620cb）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-ff-siwis",
@@ -801,7 +1033,9 @@
       "description": "官方 French 女声预设（VOICES.md grade=B-, hash 8073bf2d）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-hf-alpha",
@@ -817,7 +1051,9 @@
       "description": "官方 Hindi 女声预设（VOICES.md grade=C, hash 06906fe0）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-hf-beta",
@@ -833,7 +1069,9 @@
       "description": "官方 Hindi 女声预设（VOICES.md grade=C, hash 63c0a1a6）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-hm-omega",
@@ -849,7 +1087,9 @@
       "description": "官方 Hindi 男声预设（VOICES.md grade=C, hash b55f02a8）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-hm-psi",
@@ -865,7 +1105,9 @@
       "description": "官方 Hindi 男声预设（VOICES.md grade=C, hash 2f0f055c）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-if-sara",
@@ -881,7 +1123,9 @@
       "description": "官方 Italian 女声预设（VOICES.md grade=C, hash 6c0b253b）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "kokoro-im-nicola",
@@ -897,7 +1141,63 @@
       "description": "官方 Italian 男声预设（VOICES.md grade=C, hash 234ed066）",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "kokoro-pf-dora",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='p', voice='pf_dora', reference_audio=null)",
+      "voice_id": "pf_dora",
+      "language": "Brazilian Portuguese",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 Brazilian Portuguese 女声预设（VOICES.md hash 07e4ff98）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "kokoro-pm-alex",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='p', voice='pm_alex', reference_audio=null)",
+      "voice_id": "pm_alex",
+      "language": "Brazilian Portuguese",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 Brazilian Portuguese 男声预设（VOICES.md hash cf0ba8c5）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "kokoro-pm-santa",
+      "model_slug": "kokoro",
+      "model_name": "Kokoro-82M",
+      "checkpoint": "hexgrad/Kokoro-82M",
+      "backend_mode": "KPipeline(lang_code='p', voice='pm_santa', reference_audio=null)",
+      "voice_id": "pm_santa",
+      "language": "Brazilian Portuguese",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_hf_public",
+      "description": "官方 Brazilian Portuguese 男声预设（VOICES.md hash d4210316）",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "cosyvoice-sft-zh-female",
@@ -913,7 +1213,9 @@
       "description": "CosyVoice-300M-SFT 官方示例预训练中文女声（完整 SFT 列表待下载 checkpoint 后实查 list_available_spks()）",
       "source_url": "https://github.com/QwenAudio/CosyVoice/blob/main/example.py",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     },
     {
       "id": "cosyvoice-sft-zh-male",
@@ -929,7 +1231,9 @@
       "description": "CosyVoice-300M-SFT 官方示例预训练中文男声（完整 SFT 列表待实查补全）",
       "source_url": "https://github.com/QwenAudio/CosyVoice/blob/main/example.py",
       "audio_status": "not_generated",
-      "samples": []
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
     }
   ]
 }

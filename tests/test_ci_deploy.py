@@ -175,23 +175,39 @@ class OutputBoundarySafetyTests(unittest.TestCase):
 
 
 class BuildAndGateTests(unittest.TestCase):
-    def test_real_repo_builds_p0_cleanly_and_verifies_standalone_artifact(self) -> None:
+    def test_real_repo_builds_with_kokoro_p1_audio_and_verifies_standalone_artifact(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dist = Path(tmp) / "dist"
             manifest = bd.build_dist(REPO_ROOT, dist)
             self.assertTrue(manifest["gate_audit"]["passed"])
-            self.assertEqual(manifest["audio_files_count"], 0)
+            self.assertEqual(manifest["audio_files_count"], 39)
             self.assertEqual(manifest["active_nonclone_cases"], 25)
             self.assertTrue((dist / "public/index.html").is_file())
             self.assertTrue((dist / "public/tts/index.html").is_file())
+            self.assertTrue((dist / "public/tts/data/runs/nonclone-kokoro-82m.json").is_file())
 
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
+            self.assertEqual(res["official_voices_verified_pairs"], 65)
 
             # Tampering with a built file without updating checksums fails
             (dist / "public/index.html").write_text("tampered", encoding="utf-8")
             with self.assertRaises(bd.BuildGateError):
                 bd.verify_dist_artifact(dist)
+
+    def test_synthetic_p0_zero_audio_repo_still_builds_and_verifies(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "p0-repo"
+            dist = Path(tmp) / "dist"
+            _copy_minimal_repo(repo)
+            manifest = bd.build_dist(repo, dist)
+            self.assertTrue(manifest["gate_audit"]["passed"])
+            self.assertEqual(manifest["audio_files_count"], 0)
+            self.assertEqual(manifest["active_nonclone_cases"], 25)
+            shutil.rmtree(repo)
+            res = bd.verify_dist_artifact(dist)
+            self.assertEqual(res["status"], "artifact_verified")
+            self.assertEqual(res["official_voices_verified_pairs"], 65)
 
     def test_authorized_official_preset_and_design_batches_and_standalone_verify_dist(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -226,6 +242,7 @@ class BuildAndGateTests(unittest.TestCase):
             shutil.rmtree(repo)
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
+            self.assertEqual(res["official_voices_verified_pairs"], 65)
 
     def test_verify_dist_rejects_tampered_manifest_even_when_checksums_are_recomputed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
