@@ -77,6 +77,27 @@ export const MODEL_WAVE_PROFILES = Object.freeze({
   'edge-tts': Object.freeze({
     form: 'orbit', freqScale: 0.96, phaseOffset: 4.75, crestBias: -0.05, widthScale: 0.84, twistScale: 0.82, ampScale: 0.88, paletteBias: 0.05,
   }),
+  'libra-tts': Object.freeze({
+    form: 'crest', freqScale: 1.26, phaseOffset: 1.55, crestBias: 0.08, widthScale: 0.88, twistScale: 1.08, ampScale: 0.96, paletteBias: 0.14,
+  }),
+  vibevoice: Object.freeze({
+    form: 'orbit', freqScale: 1.08, phaseOffset: 2.85, crestBias: -0.09, widthScale: 1.02, twistScale: 1.16, ampScale: 1.02, paletteBias: -0.15,
+  }),
+  omnivoice: Object.freeze({
+    form: 'flow', freqScale: 1.12, phaseOffset: 4.10, crestBias: 0.10, widthScale: 0.96, twistScale: 1.10, ampScale: 0.98, paletteBias: 0.08,
+  }),
+  'm5-tts': Object.freeze({
+    form: 'crest', freqScale: 1.38, phaseOffset: 0.45, crestBias: -0.04, widthScale: 0.80, twistScale: 0.94, ampScale: 0.88, paletteBias: 0.18,
+  }),
+  'ming-3.0-tts': Object.freeze({
+    form: 'flow', freqScale: 0.86, phaseOffset: 5.15, crestBias: -0.11, widthScale: 1.06, twistScale: 1.24, ampScale: 1.04, paletteBias: -0.08,
+  }),
+  'bluemagpie-tts-v2': Object.freeze({
+    form: 'orbit', freqScale: 1.34, phaseOffset: 0.92, crestBias: 0.07, widthScale: 0.92, twistScale: 1.02, ampScale: 0.94, paletteBias: 0.22,
+  }),
+  'step-audio-tts-3b': Object.freeze({
+    form: 'crest', freqScale: 0.98, phaseOffset: 3.30, crestBias: 0.14, widthScale: 1.08, twistScale: 1.18, ampScale: 1.06, paletteBias: -0.12,
+  }),
 });
 
 export const DEFAULT_WAVE_PROFILE = Object.freeze({

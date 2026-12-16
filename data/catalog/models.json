@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-15",
-  "source_note": "仓库元信息（Stars、最近推送时间、代码仓库 SPDX 许可）与官方预设音色/无克隆能力矩阵均于 2026-12-15 实查自官方上游仓库；权重许可与输出条款单独核验。本轮基础测试聚焦无克隆官方预设音色与原生无参考生成，仅克隆模型明确标「不支持」，工具/在线接口不入模型质量榜。",
+  "fetched_at": "2026-12-16",
+  "source_note": "仓库元信息与官方音色/无克隆能力矩阵实查自官方上游仓库与 Hugging Face 固定 revision；代码许可、权重许可与内置 codec 许可分列标注，本站不为第三方生成音频附加统一再授权许可。本轮已接入 7 个 RTX 3090 GPU 配置（12 批次，223 个去重 MP3，对应 233 条批次样本）与既有 Kokoro CPU 批（39 MP3），全部未完成双 ASR 与人工盲听评分、不参与质量排名；MOSS-TTS Local v1.5 因 runner 双声道拼接缺陷隔离，OmniVoice 因内置 codec 社区许可条款暂缓公开音频。",
   "models": [
     {
       "slug": "qwen3-tts",
@@ -28,12 +28,12 @@
         "中英混合",
         "0.6B 轻量 / 1.7B"
       ],
-      "summary": "通义千问开源语音生成与声音克隆家族，提供 0.6B 与 1.7B Base 两个开放权重规格。",
+      "summary": "通义千问开源语音生成家族，提供 0.6B 与 1.7B CustomVoice 两个无克隆官方预设规格（9 个官方命名音色，其中 5 个中文适用）。",
       "licenses": {
-        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code": "Apache-2.0",
         "code_url": "https://github.com/QwenLM/Qwen3-TTS",
-        "weights": "Apache-2.0（以具体 checkpoint 模型卡与固定 revision 核验为准）",
-        "output": "遵循上游模型权重条款；展示站 MIT 许可不覆盖第三方生成音频"
+        "weights": "Apache-2.0（Qwen3-TTS-12Hz-0.6B/1.7B-CustomVoice 与内置 speech_tokenizer）",
+        "output": "遵循上游 Apache-2.0；本站不附加再授权"
       },
       "variants": [
         {
@@ -54,7 +54,19 @@
       "non_clone_mode": "official_preset",
       "non_clone_label": "官方预设音色",
       "non_clone_checkpoint": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice & 1.7B-CustomVoice",
-      "non_clone_note": "支持 9 个官方命名预设音色（5 中文含京腔/川渝 + 4 外语），另提供 VoiceDesign 无参考音色设计。"
+      "non_clone_note": "支持 9 个官方命名预设音色（5 中文含京腔/川渝 + 4 外语），另提供 VoiceDesign 无参考音色设计。",
+      "provenance": {
+        "code_repo": "https://github.com/QwenLM/Qwen3-TTS",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice (model.safetensors sha256 bc3c7e785eb9...)",
+          "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (model.safetensors sha256 38b1d5971bdb...)"
+        ],
+        "weights_license": "Apache-2.0",
+        "codec_license": "内置 speech_tokenizer/model.safetensors (836b7b357f5e..., Apache-2.0)",
+        "derived_audio_note": "遵循上游 Apache-2.0 权重条款；本站不附加统一再授权许可。"
+      },
+      "batch_status_summary": "RTX 3090 (GPU0) 0.6B 与 1.7B 均已完成 base25 (25/25) + 5 中文音色 (10/10)；未 ASR/人工评分，不排名。"
     },
     {
       "slug": "indextts",
@@ -125,10 +137,10 @@
       ],
       "summary": "OpenBMB 开源端到端语音合成与克隆模型，支持中文连续叙述与参考音色复刻。",
       "licenses": {
-        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code": "Apache-2.0",
         "code_url": "https://github.com/OpenBMB/VoxCPM",
-        "weights": "Apache-2.0（以固定 revision 模型卡核验为准）",
-        "output": "遵循上游权重条款（无克隆官方音色测试不涉及外部参考录音）"
+        "weights": "Apache-2.0（openbmb/VoxCPM2 与内置 AudioVAE）",
+        "output": "遵循上游 Apache-2.0；本站不附加再授权"
       },
       "variants": [
         {
@@ -142,7 +154,17 @@
       "non_clone_mode": "reference_free_design",
       "non_clone_label": "无参考音色设计",
       "non_clone_checkpoint": "openbmb/VoxCPM2",
-      "non_clone_note": "官方支持 Voice Design（仅凭自然语言音色描述生成，无参考音），无固定命名音色表，单独标注说明。"
+      "non_clone_note": "官方支持 Voice Design（仅凭自然语言音色描述生成，无参考音），无固定命名官方音色表；RTX 3090 (GPU3) 已以固定描述 design-zh-female-neutral + 冻结 seed=20261215 完成 base25 (25/25)，与官方预设模式严格分列。",
+      "provenance": {
+        "code_repo": "https://github.com/OpenBMB/VoxCPM",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "openbmb/VoxCPM2 (model.safetensors f7f964cfa9da..., config.json 405f0dcd92f7...)"
+        ],
+        "weights_license": "Apache-2.0",
+        "codec_license": "内置 audiovae.pth (94b5d51e107e..., Apache-2.0, 48 kHz)",
+        "derived_audio_note": "遵循上游 Apache-2.0 权重条款；无参考设计模式不编造官方命名 speaker。"
+      }
     },
     {
       "slug": "cosyvoice",
@@ -169,10 +191,10 @@
       ],
       "summary": "通义语音团队开源的多语言语音合成与零样本克隆项目（原 FunAudioLLM/CosyVoice，现跳转 QwenAudio/CosyVoice）。",
       "licenses": {
-        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code": "Apache-2.0",
         "code_url": "https://github.com/QwenAudio/CosyVoice",
-        "weights": "各代 checkpoint 许可存在差异，接入正式批次时按具体版本核验",
-        "output": "以接入版本权重条款为准"
+        "weights": "Apache-2.0（FunAudioLLM/CosyVoice-300M-SFT 及内置 ONNX 组件）",
+        "output": "遵循上游 Apache-2.0；本站不附加再授权"
       },
       "variants": [
         {
@@ -186,7 +208,29 @@
       "non_clone_mode": "official_preset",
       "non_clone_label": "官方预设音色 (SFT)",
       "non_clone_checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
-      "non_clone_note": "CosyVoice-300M-SFT 支持 inference_sft 官方预训练音色（已核实「中文女」「中文男」）；CosyVoice2/3 为零样本克隆/指令模式。"
+      "non_clone_note": "CosyVoice-300M-SFT 实查 list_available_spks() 共 7 个官方预设（中文女/中文男/粤语女 + 日/英女/英男/韩 4 外语）；GPU2 已完成 base25 (25/25) + 3 中文相关音色 (6/6，粤语女单标 yue 不纳入普通话横排)；另保留 CPU 8 线程实跑记录（23/25 + 2 超时）。",
+      "provenance": {
+        "code_repo": "https://github.com/QwenAudio/CosyVoice",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "FunAudioLLM/CosyVoice-300M-SFT (llm.pt d198ce56..., flow.pt 21eae78c..., hift.pt 91e679b6...)"
+        ],
+        "weights_license": "Apache-2.0",
+        "codec_license": "speech_tokenizer_v1.onnx (23b5a723...) + campplus.onnx (a6ac6a63...), Apache-2.0",
+        "derived_audio_note": "遵循上游 Apache-2.0 权重条款；保留历史 CPU 23/25 + 2 超时失败记录，不以 GPU 批次覆盖。"
+      },
+      "preserved_cpu_status": {
+        "batch_id": "cosyvoice-300m-sft-cpu-p2",
+        "hardware_label": "CPU (32-core x86_64 · 8 线程)",
+        "base25_completed": 23,
+        "base25_expected": 25,
+        "timeout_cases": [
+          "narration-02 (600s 超时)",
+          "narration-03 (2400s 超时)"
+        ],
+        "zh3voices_completed": 6,
+        "note": "CPU 实跑 23/25 成功 + 2 篇长文超时记录完整保留，不因 GPU2 25/25 成功而抹掉失败记录。"
+      }
     },
     {
       "slug": "f5-tts",
@@ -260,7 +304,7 @@
         "code": "自定义（GitHub SPDX: NOASSERTION，见仓库 LICENSE）",
         "code_url": "https://github.com/fishaudio/fish-speech",
         "weights": "S2-Pro 等权重为 Fish Audio Research License（待接入时钉定具体版本）",
-        "output": "须按具体 checkpoint 许可声明"
+        "output": "待核（按具体 checkpoint 研究许可）"
       },
       "variants": [
         {
@@ -284,7 +328,7 @@
       "kind_label": "开放权重模型",
       "tier": "wave2",
       "tier_label": "无克隆候选",
-      "status_tag": "音色设计",
+      "status_tag": "缺陷隔离 / 待核",
       "repo": "OpenMOSS/MOSS-TTS",
       "repo_url": "https://github.com/OpenMOSS/MOSS-TTS",
       "weights_url": "https://huggingface.co/OpenMOSS-Team",
@@ -299,18 +343,25 @@
         "声音克隆",
         "中英混合"
       ],
-      "summary": "OpenMOSS 开源语音合成模型系列（含 Local Transformer 1.5 等规格），支持克隆与预设音色。",
+      "summary": "OpenMOSS 开源语音合成家族：含 MOSS-TTS Local v1.5（原生无参考）与 MOSS-VoiceGenerator（无参考音色设计）。当前 Local v1.5 GPU2 批次因 runner 双声道拼接缺陷隔离，VoiceGenerator 因共享 codec 缓存版本不一致暂缓执行。",
       "licenses": {
-        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code": "Apache-2.0（GitHub API 实查）",
         "code_url": "https://github.com/OpenMOSS/MOSS-TTS",
-        "weights": "待接入时按具体 Hugging Face checkpoint 模型卡核验",
-        "output": "以具体 checkpoint 条款为准"
+        "weights": "Apache-2.0（MOSS-TTS-Local-Transformer-v1.5 & MOSS-VoiceGenerator @ 702ec467）",
+        "output": "遵循上游 Apache-2.0；当前 Local v1.5 GPU2 批次因 runner 缺陷隔离，不公开缺陷音频"
       },
       "variants": [
         {
+          "id": "moss-tts-local-v1.5-native",
+          "label": "Local v1.5 (缺陷隔离)",
+          "full_name": "MOSS-TTS Local v1.5（原生无参考 · runner 缺陷隔离）",
+          "mode": "reference_free_random",
+          "streaming": false
+        },
+        {
           "id": "moss-voicegenerator",
-          "label": "VoiceGenerator",
-          "full_name": "MOSS-VoiceGenerator（无参考音色设计）",
+          "label": "VoiceGenerator (Codec 阻断)",
+          "full_name": "MOSS-VoiceGenerator（无参考音色设计 · 未运行）",
           "mode": "reference_free_design",
           "streaming": false
         }
@@ -318,7 +369,29 @@
       "non_clone_mode": "reference_free_design",
       "non_clone_label": "无参考音色设计",
       "non_clone_checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
-      "non_clone_note": "家族提供 MOSS-VoiceGenerator（纯文本描述生成多样音色，无需参考音），无固定命名音色表，单独分组说明。"
+      "non_clone_note": "MOSS-TTS Local v1.5 已证实纯文本模式无隐藏参考音（processing_moss_tts.py L126-127, L280-301），GPU3 首次 smoke 因参数报错失败（rc=1，base25 跳过，记录保留），GPU2 修正后生成 25/25；但 Model Judge 实听与原 WAV 核验发现 runner 将模型输出的 (2, N) 双声道张量 reshape(-1) 首尾拼接导致 2× 重复（非模型自身重复生成），故整批隔离、不公开音频、不计资源排名。声道均值下混修复已完成离线回归测试（待真实 GPU 验证）。同家族 MOSS-VoiceGenerator 模型权重 15/15 匹配，但宿主机共享 codec 缓存与官方固定 revision 3cd226ba 不一致（1/7），按门禁未执行。",
+      "quarantine_record": {
+        "status": "quarantined_runner_bug_stereo_channel_flatten",
+        "batch_id": "moss-tts-local-v1.5-native-base25-gpu2",
+        "checkpoint": "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+        "generated_count": "25/25 (GPU2 retry；另保留 GPU3 首次 smoke rc=1 / base25 skipped_dependency_failed)",
+        "root_cause": "runner 错误将 48 kHz 双声道 (2, N) 输出调用 arr.reshape(-1) 首尾拼接成 2 倍时长单声道（clarity-01 6.72s = 3.36s×2，两半 max PCM16 差 128、RMS 6.446），使标称 RTF 0.7543× 人为减半；并非模型自身重复生成。",
+        "fix_status": "runner 已修复为声道均值下混并补充 6 项离线回归测试（覆盖 (2,N)/(N,2)/mono/歧义 shape 拒绝与 raw_audio_channels 保留），状态为「离线回归测试通过，待真实 GPU 验证」。",
+        "audio_public": false,
+        "ranking_eligible": false,
+        "secondary_model_note": "另：MOSS-VoiceGenerator (revision 702ec467) 模型权重 15/15 SHA256 精确匹配，因宿主机旧缓存共享 codec 与官方 OpenMOSS-Team/MOSS-Audio-Tokenizer @ 3cd226ba 仅 1/7 匹配而被门禁阻断，未执行。"
+      },
+      "provenance": {
+        "code_repo": "https://github.com/OpenMOSS/MOSS-TTS",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5 (model.safetensors 608f1ff64bc6...)",
+          "OpenMOSS-Team/MOSS-VoiceGenerator @ 702ec467e43d4eb8c1ab48acc1de2f4c6455305c (未运行)"
+        ],
+        "weights_license": "Apache-2.0",
+        "codec_license": "OpenMOSS-Team/MOSS-Audio-Tokenizer @ 3cd226ba (Apache-2.0；本地缓存版本不一致已阻断 VoiceGenerator)",
+        "derived_audio_note": "Local v1.5 批次已隔离，零公开音频；待后续授权在真实 GPU 重跑验收。"
+      }
     },
     {
       "slug": "glm-tts",
@@ -347,8 +420,8 @@
       "licenses": {
         "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
         "code_url": "https://github.com/zai-org/GLM-TTS",
-        "weights": "待接入时按具体发布权重卡片与 revision 核验",
-        "output": "以具体权重许可声明为准"
+        "weights": "待核（接入前按具体权重卡片核验）",
+        "output": "待核"
       },
       "variants": [
         {
@@ -479,10 +552,10 @@
       ],
       "summary": "82M 超轻量端侧语音合成模型，仅支持预设音色，作为轻量部署与速度对照标尺单独分组。",
       "licenses": {
-        "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
+        "code": "Apache-2.0",
         "code_url": "https://github.com/hexgrad/kokoro",
-        "weights": "Apache-2.0（模型卡核验）",
-        "output": "遵循 Apache-2.0；不与克隆模型混排"
+        "weights": "Apache-2.0（hexgrad/Kokoro-82M @ f3ff3571 与内置声码器）",
+        "output": "遵循上游 Apache-2.0；本站不附加再授权"
       },
       "variants": [
         {
@@ -496,7 +569,17 @@
       "non_clone_mode": "official_preset",
       "non_clone_label": "官方预设音色 (8 中文)",
       "non_clone_checkpoint": "hexgrad/Kokoro-82M",
-      "non_clone_note": "原生纯预设音色模型（不支持克隆），官方 VOICES.md 列出 8 个普通话预设（zf_* 4 女 + zm_* 4 男）。"
+      "non_clone_note": "原生纯预设音色模型（不支持克隆），官方 VOICES.md（revision f3ff3571）共 54 行（8 普通话 + 46 其他语言）。已接入 CPU 8 线程（39 MP3）与 RTX 3090 GPU2（39 去重 MP3 / 41 样本）双硬件对照批次；narration-02/03 存在默认 510 音素硬截断。",
+      "provenance": {
+        "code_repo": "https://github.com/hexgrad/kokoro",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "hexgrad/Kokoro-82M @ f3ff3571791e39611d31c381e3a41a3af07b4987 (kokoro-v1_0.pth 496dba118d1a...)"
+        ],
+        "weights_license": "Apache-2.0",
+        "codec_license": "内置 ISTFTNet 声码器（Apache-2.0）",
+        "derived_audio_note": "遵循上游 Apache-2.0 权重条款；保留默认 pipeline 原始输出（含 510 音素硬截断），CPU 与 GPU2 批次独立保留。"
+      }
     },
     {
       "slug": "chattts",
@@ -569,8 +652,8 @@
       "licenses": {
         "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
         "code_url": "https://github.com/bytedance/MegaTTS3",
-        "weights": "待接入时逐项核验官方 Hugging Face 权重许可与限制组件",
-        "output": "接入前先核验权重许可与克隆编码器开放范围"
+        "weights": "待核（接入前按权重与编码器许可核验）",
+        "output": "待核"
       },
       "variants": [
         {
@@ -614,8 +697,8 @@
       "licenses": {
         "code": "Apache-2.0（GitHub API 2026-12-15 实查）",
         "code_url": "https://github.com/FireRedTeam/FireRedTTS2",
-        "weights": "待接入时按具体模型卡核验权重许可",
-        "output": "以具体发布 checkpoint 条款为准"
+        "weights": "待核",
+        "output": "待核"
       },
       "variants": [
         {
@@ -630,6 +713,367 @@
       "non_clone_label": "无参考随机声线",
       "non_clone_checkpoint": "FireRedTeam/FireRedTTS2",
       "non_clone_note": "官方支持 Random Timbre Generation（无参考随机声线生成），无固定命名音色表，单独列出。"
+    },
+    {
+      "slug": "libra-tts",
+      "name": "Libra-TTS 0.3B",
+      "monogram": "L",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "tier": "wave1",
+      "tier_label": "无克隆已试听",
+      "status_tag": "官方音色",
+      "repo": "ekambrar100/Libra-TTS",
+      "repo_url": "https://github.com/ekambrar100/Libra-TTS",
+      "weights_url": "https://huggingface.co/Ekam/Libra-TTS",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "lightweight",
+        "mixed"
+      ],
+      "capability_labels": [
+        "0.3B 轻量",
+        "8 官方预设",
+        "多语种自动路由"
+      ],
+      "summary": "0.3B 轻量级开源多语种语音合成模型，内置 8 个官方命名预设音色（aliya 等）与 Apache-2.0 内置声学编解码器。",
+      "licenses": {
+        "code": "Apache-2.0（commit 700cd13010f71a99f0ae8e84910351fcafff9fe7 实查）",
+        "code_url": "https://github.com/ekambrar100/Libra-TTS",
+        "weights": "Apache-2.0（Ekam/Libra-TTS @ a29b9e64155bffd08966f180502ca412cb358c92）",
+        "output": "遵循上游 Apache-2.0 权重条款；内置 codec.safetensors 同为 Apache-2.0；本站不附加统一再授权许可"
+      },
+      "provenance": {
+        "code_repo": "https://github.com/ekambrar100/Libra-TTS",
+        "code_revision": "700cd13010f71a99f0ae8e84910351fcafff9fe7",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "Ekam/Libra-TTS @ a29b9e64155bffd08966f180502ca412cb358c92 (model.safetensors f57fbe7cf62a...)"
+        ],
+        "weights_license": "Apache-2.0",
+        "codec_license": "内置 codec.safetensors (6e943a7e31d7..., Apache-2.0)",
+        "derived_audio_note": "遵循上游 Apache-2.0 权重条款；本站不为第三方生成音频附加统一再授权许可。"
+      },
+      "variants": [
+        {
+          "id": "libra-tts-0.3b-gpu2",
+          "label": "0.3B 官方预设",
+          "full_name": "Libra-TTS 0.3B（8 个官方预设）",
+          "mode": "official_preset",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "official_preset",
+      "non_clone_label": "官方预设音色 (8 音色)",
+      "non_clone_checkpoint": "Ekam/Libra-TTS",
+      "non_clone_note": "RTX 3090 (GPU2) 已完成默认音色 aliya base25 (25/25) 与全部 8 个官方预设同题短句 (16/16)；默认 lang='auto' 下纯中文快且清晰，但 math-01/mixed-01 抽检出现语种误路由。"
+    },
+    {
+      "slug": "vibevoice",
+      "name": "VibeVoice-1.5B (HF Converted)",
+      "monogram": "V",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型（转换版）",
+      "tier": "wave2",
+      "tier_label": "无参考随机实测",
+      "status_tag": "HF 转换版",
+      "repo": "vibevoice/VibeVoice-1.5B-hf",
+      "repo_url": "https://huggingface.co/vibevoice/VibeVoice-1.5B-hf",
+      "weights_url": "https://huggingface.co/vibevoice/VibeVoice-1.5B-hf",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "HF 转换版 Checkpoint",
+        "原生无参考随机",
+        "MIT 许可"
+      ],
+      "summary": "实测权重为 Hugging Face 社区 Transformers 转换版 vibevoice/VibeVoice-1.5B-hf（MIT，研究向），采用纯文本原生无参考模式；不代表上游原作者官方中文能力宣称。",
+      "licenses": {
+        "code": "MIT（Transformers VibeVoice 实现）",
+        "code_url": "https://huggingface.co/vibevoice/VibeVoice-1.5B-hf",
+        "weights": "MIT（Transformers 转换版 checkpoint @ edc39f80f5cae656da37baf8faa8f5502bf7081f；研究向来源）",
+        "output": "仅反映该转换版在无参考随机声线下的实跑输出，不代表上游官方中文能力；本站不附加统一再授权许可"
+      },
+      "provenance": {
+        "code_repo": "https://huggingface.co/vibevoice/VibeVoice-1.5B-hf",
+        "code_license": "MIT",
+        "weights_checkpoints": [
+          "vibevoice/VibeVoice-1.5B-hf @ edc39f80f5cae656da37baf8faa8f5502bf7081f (3 分片 safetensors: a3b37bff... / 6c560af4... / eeb34983...)"
+        ],
+        "weights_license": "MIT（社区转换版 HF Checkpoint，非上游原作者官方正式中文版本）",
+        "codec_license": "内置声学 tokenizer（随该 MIT checkpoint 打包）",
+        "derived_audio_note": "已源码核实纯文本 chat template 推理下 input_values=None、无隐藏参考音；仅记录转换版实测事实。"
+      },
+      "variants": [
+        {
+          "id": "vibevoice-1.5b-native-gpu3",
+          "label": "1.5B-hf 原生无参考",
+          "full_name": "VibeVoice-1.5B (vibevoice/VibeVoice-1.5B-hf · 无参考随机)",
+          "mode": "reference_free_random",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_random",
+      "non_clone_label": "无参考随机声线 (HF 转换版)",
+      "non_clone_checkpoint": "vibevoice/VibeVoice-1.5B-hf",
+      "non_clone_note": "重要来源说明：当前实测为社区 Transformers 转换版 vibevoice/VibeVoice-1.5B-hf（revision edc39f80），纯文本输入（input_values=None），冻结 seed=20261215 单列，无固定官方音色名。Model Judge 5 题抽检发现 4 条短句伴随明显背景钢琴配乐幻觉及数字/数学错误。"
+    },
+    {
+      "slug": "omnivoice",
+      "name": "OmniVoice",
+      "monogram": "O",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型（音频暂缓）",
+      "tier": "wave2",
+      "tier_label": "许可复核暂缓",
+      "status_tag": "许可暂缓",
+      "repo": "k2-fsa/OmniVoice",
+      "repo_url": "https://github.com/k2-fsa/OmniVoice",
+      "weights_url": "https://huggingface.co/k2-fsa/OmniVoice",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "无参考音色设计",
+        "Codec 社区许可待核"
+      ],
+      "summary": "k2-fsa 开源多语种语音合成与无参考音色设计模型（Qwen3-0.6B 主干 Apache-2.0），但内置 audio_tokenizer 采用 Boson Higgs Audio 2 Community License，公开音频暂缓。",
+      "licenses": {
+        "code": "Apache-2.0（k2-fsa/OmniVoice）",
+        "code_url": "https://github.com/k2-fsa/OmniVoice",
+        "weights": "双许可边界：主干权重 Apache-2.0（@ 3fc979d1），但内置 audio_tokenizer 为 bosonai/higgs-audio-v2-tokenizer（Boson Higgs Audio 2 Community License / Meta Llama 3 衍生）",
+        "output": "音频公开暂缓（hold_codec_community_license_review）：完成 codec 社区条款审核前不公开生成音频"
+      },
+      "provenance": {
+        "code_repo": "https://github.com/k2-fsa/OmniVoice",
+        "code_license": "Apache-2.0",
+        "weights_checkpoints": [
+          "k2-fsa/OmniVoice @ 3fc979d1cd72492cd679c5ac2611e0d7ac047ba1 (model.safetensors 73083931...)"
+        ],
+        "weights_license": "Apache-2.0（主干）",
+        "codec_license": "Boson Higgs Audio 2 Community License（内置 audio_tokenizer/model.safetensors fe7c5e87...，Meta Llama 3 衍生；待核）",
+        "derived_audio_note": "因内置 codec 使用社区条款，虽已完成 GPU2 25/25 + 4/4 私有跑测（RTF 0.3319×），暂不公开音频文件。"
+      },
+      "hold_record": {
+        "status": "hold_codec_community_license_review",
+        "batch_id": "omnivoice-voicedesign-base25-gpu2 (+ 2profiles)",
+        "generated_count": "25/25 base25 + 4/4 2profiles (RTX 3090 GPU2, clean RTF 0.3319×, peak allocated 2.18 GB)",
+        "reason": "主模型与代码为 Apache-2.0，但内置 audio_tokenizer 来自 bosonai/higgs-audio-v2-tokenizer（Boson Higgs Audio 2 Community License / Meta Llama 3 衍生），公开发布音频前须单独完成条款合规复核。",
+        "audio_public": false,
+        "ranking_eligible": false
+      },
+      "variants": [
+        {
+          "id": "omnivoice-voicedesign-gpu2",
+          "label": "VoiceDesign (音频暂缓)",
+          "full_name": "OmniVoice（无参考音色设计 · 音频暂缓公开）",
+          "mode": "reference_free_design",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_design",
+      "non_clone_label": "无参考音色设计（许可暂缓）",
+      "non_clone_checkpoint": "k2-fsa/OmniVoice",
+      "non_clone_note": "已完成 GPU2 私有生成（25/25 + 4/4，ref_audio=None），因内置 audio_tokenizer 使用 Boson Higgs Audio 2 Community License，公开音频暂缓，不入公开试听与排名。"
+    },
+    {
+      "slug": "m5-tts",
+      "name": "M5-TTS 50M CustomVoice",
+      "monogram": "M",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型（待测）",
+      "tier": "catalog",
+      "tier_label": "待测队列",
+      "status_tag": "待测",
+      "repo": "ASLP-lab/M5-TTS",
+      "repo_url": "https://github.com/ASLP-lab/M5-TTS",
+      "weights_url": "https://huggingface.co/ASLP-lab/M5-TTS-50M-CustomVoice",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "lightweight"
+      ],
+      "capability_labels": [
+        "50M 轻量",
+        "独立 CustomVoice 权重"
+      ],
+      "summary": "ASLP-lab 开源超轻量语音合成项目，显式分离 VoiceClone 与 CustomVoice 权重；当前 CustomVoice 与配套 codec 权重已校验完备，因夜间断网窗口未及执行。",
+      "licenses": {
+        "code": "Apache-2.0（ASLP-lab/M5-TTS @ 7b82cece1421）",
+        "code_url": "https://github.com/ASLP-lab/M5-TTS",
+        "weights": "Apache-2.0（ASLP-lab/M5-TTS-50M-CustomVoice @ e871c4f8 + M5-TTS-Audio-Tokenizer @ 14668603）",
+        "output": "待实跑后遵循上游 Apache-2.0 条款；不混用 VoiceClone 权重"
+      },
+      "pending_record": {
+        "status": "pending_not_run_vpn_outage",
+        "reason": "CustomVoice（6/6 文件）与 Audio-Tokenizer（3/3 文件）均已通过官方固定 HF SHA256 精确核验且运行环境导入通过，因 01:49 VPN 断连未能在 08:00 截止前入队执行。"
+      },
+      "variants": [
+        {
+          "id": "m5-tts-50m-customvoice",
+          "label": "50M CustomVoice (待测)",
+          "full_name": "M5-TTS 50M CustomVoice（待测）",
+          "mode": "official_preset",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "official_preset",
+      "non_clone_label": "官方预设音色（待测）",
+      "non_clone_checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "non_clone_note": "权重与 codec 均已校验就绪，因夜间 VPN 中断尚未启动实跑（待下一轮授权执行）。"
+    },
+    {
+      "slug": "ming-3.0-tts",
+      "name": "Ming-3.0-tts 0.5B",
+      "monogram": "M",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型（环境阻断）",
+      "tier": "catalog",
+      "tier_label": "待测队列",
+      "status_tag": "环境阻断",
+      "repo": "inclusionAI/Ming-3.0-tts",
+      "repo_url": "https://github.com/inclusionAI/Ming-3.0-tts",
+      "weights_url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5b",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "内置 IP 音色",
+        "MIT 许可",
+        "隔离环境待配"
+      ],
+      "summary": "inclusionAI 开源语音合成模型（0.5B 规格，内置中英文 IP 音色与 VoiceDesign）；权重已通过 9/9 SHA256 核验，因隔离环境依赖拉取超时未运行。",
+      "licenses": {
+        "code": "MIT（inclusionAI/Ming-3.0-tts @ c88c023ea6cc）",
+        "code_url": "https://github.com/inclusionAI/Ming-3.0-tts",
+        "weights": "MIT（inclusionAI/Ming-3.0-tts-0.5b @ ffd36ab5764c39c7e5565dfed66a3aeeced58ab9）",
+        "output": "待环境就绪实跑后遵循上游 MIT 条款"
+      },
+      "pending_record": {
+        "status": "blocked_env_pytorch_cu124_timeout",
+        "reason": "9/9 权重文件已通过官方固定 HF SHA256 精确核验，但隔离环境安装依赖时访问 PyTorch cu124 源超时失败，尚未运行。"
+      },
+      "variants": [
+        {
+          "id": "ming-3.0-tts-0.5b",
+          "label": "0.5B IP 预设 (环境阻断)",
+          "full_name": "Ming-3.0-tts 0.5B（内置 IP 音色 · 待测）",
+          "mode": "official_preset",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "official_preset",
+      "non_clone_label": "官方内置 IP 音色（环境阻断）",
+      "non_clone_checkpoint": "inclusionAI/Ming-3.0-tts-0.5b",
+      "non_clone_note": "权重 9/9 校验匹配，因隔离 venv 安装 PyTorch cu124 依赖超时尚未实跑。"
+    },
+    {
+      "slug": "bluemagpie-tts-v2",
+      "name": "BlueMagpie-TTS-v2",
+      "monogram": "B",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型（访问受限）",
+      "tier": "catalog",
+      "tier_label": "访问受限",
+      "status_tag": "HF 受限",
+      "repo": "Hugging Face Gated Repo",
+      "repo_url": "https://huggingface.co",
+      "weights_url": "https://huggingface.co",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "no_reference=prior 候选",
+        "HF Gated 未绕过"
+      ],
+      "summary": "支持 no_reference=prior 的中文候选模型，但上游 Hugging Face 权重仓库设有登录审批门槛，按项目规则不自动同意条款或绕过 gate，记为访问受限。",
+      "licenses": {
+        "code": "待人工审阅上游仓库授权条款",
+        "code_url": "https://huggingface.co",
+        "weights": "HF Gated（需登录申请并接受条款，未下载）",
+        "output": "未授权下载与实跑"
+      },
+      "pending_record": {
+        "status": "access_blocked",
+        "reason": "Hugging Face 仓库启用访问门禁（gated），按规则不自动点选协议或绕过权限检查，亦不退回 v1 名人向量。"
+      },
+      "variants": [
+        {
+          "id": "bluemagpie-tts-v2-prior",
+          "label": "v2 prior (受限未测)",
+          "full_name": "BlueMagpie-TTS-v2（访问受限）",
+          "mode": "reference_free_random",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_random",
+      "non_clone_label": "无参考先验（HF 受限未测）",
+      "non_clone_checkpoint": null,
+      "non_clone_note": "HF gated 仓库需人工审批接受条款，当前按规则记为 access_blocked。"
+    },
+    {
+      "slug": "step-audio-tts-3b",
+      "name": "Step-Audio-TTS-3B",
+      "monogram": "S",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型（独立协议）",
+      "tier": "catalog",
+      "tier_label": "独立协议分组",
+      "status_tag": "内部参考预设",
+      "repo": "stepfun-ai/Step-Audio",
+      "repo_url": "https://github.com/stepfun-ai/Step-Audio",
+      "weights_url": "https://huggingface.co/stepfun-ai/Step-Audio-TTS-3B",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "clone",
+        "mixed"
+      ],
+      "capability_labels": [
+        "内置参考音预设",
+        "需独立协议分组"
+      ],
+      "summary": "阶跃星辰开源 3B 语音合成模型；其内置 Tingting 等预设音色内部加载 speakers/*_prompt.wav，属于官方参考条件预设，不混入严格 reference_audio=null 主批。",
+      "licenses": {
+        "code": "Apache-2.0（stepfun-ai/Step-Audio）",
+        "code_url": "https://github.com/stepfun-ai/Step-Audio",
+        "weights": "Apache-2.0（具体版本待独立协议分组核验）",
+        "output": "因内置预设内部使用参考提示音频，待单列 official_preset_reference_conditioned 协议后再测"
+      },
+      "pending_record": {
+        "status": "deferred_separate_protocol",
+        "reason": "内置音色内部加载 speakers/*_prompt.wav，属官方参考条件模式，不冒充严格 reference_audio=null 无参考批次。"
+      },
+      "variants": [
+        {
+          "id": "step-audio-tts-3b-ref-preset",
+          "label": "3B 官方参考预设",
+          "full_name": "Step-Audio-TTS-3B（官方参考条件预设 · 独立协议）",
+          "mode": "clone",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "clone_only",
+      "non_clone_label": "官方参考条件预设（独立协议）",
+      "non_clone_checkpoint": "stepfun-ai/Step-Audio-TTS-3B",
+      "non_clone_note": "内置 Tingting 等官方音色在推理内部加载 speakers/*_prompt.wav，属于 official_preset_reference_conditioned，与严格 reference_audio=null 主批严格分列，待独立协议核验。"
     },
     {
       "slug": "sherpa-onnx",

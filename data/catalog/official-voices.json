@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-15",
-  "enumeration_note": "当前共收录 65 个官方命名预设音色：Qwen3-TTS CustomVoice 完整 9 个（5 中文 + 4 外语）、Kokoro-82M 官方 VOICES.md（revision f3ff3571791e39611d31c381e3a41a3af07b4987, SHA256 ec7e4941ad7e194af61e3455928528a9ff5360c7c505e412efab27d6a69ea106）全部 54 个表格行（8 普通话 + 46 其他语言，含 af_heart 及西班牙语/巴西葡萄牙语三列表行 6 项）、CosyVoice-300M-SFT 已核实示例 2 个（其余 SFT 音色待加载 checkpoint 实查 list_available_spks() 补齐）。当前仅 Kokoro-82M 8 个中文预设已完成 CPU 单 seed 试听生成，其余 57 个音色保持未生成；无固定命名音色的随机/设计模式（VoxCPM2、MOSS-VoiceGenerator、Spark-TTS、ChatTTS、FireRedTTS2）另行单列。",
-  "source_note": "来源均为各项目官方仓库或 HuggingFace VOICES.md（revision f3ff3571791e39611d31c381e3a41a3af07b4987）原文实查；当前 Kokoro-82M 8 个中文预设已生成 CPU 单 seed 样本，其余 57 个官方音色未生成。",
+  "fetched_at": "2026-12-16",
+  "enumeration_note": "当前共收录 78 个已核实官方命名预设音色：Qwen3-TTS CustomVoice 完整 9 个（5 中文已在 RTX 3090 0.6B/1.7B 实跑可听 + 4 外语未生成）、Kokoro-82M 官方 VOICES.md（revision f3ff3571791e39611d31c381e3a41a3af07b4987, SHA256 ec7e4941...）全部 54 个表格行（8 普通话已在 CPU 与 GPU2 实跑可听 + 46 其他语言未生成）、CosyVoice-300M-SFT 实查 list_available_spks() 完整 7 个（中文女/中文男/粤语女 3 项已在 GPU2 实跑可听，粤语女单标 yue 不纳入普通话横排；日语男/英文女/英文男/韩语女 4 项未生成）、Libra-TTS 0.3B 实查 tts.voices 完整 8 个（aliya 等全部 8 个预设已在 GPU2 实跑可听）。无固定官方命名音色的无参考设计/随机模式（VoxCPM2 VoiceDesign、VibeVoice-1.5B HF 转换版 Native、OmniVoice 等）另行单列，不冒充官方命名 speaker。",
+  "source_note": "来源均为各项目官方仓库、Hugging Face 固定 revision VOICES.md 或加载官方权重后实查的 list_available_spks()/tts.voices 清单；当前 24 个官方音色已有可听样本（Qwen3 5 中文 + Kokoro 8 普通话 + CosyVoice 3 中文/粤语 + Libra-TTS 8 预设），其余 54 个外语预设如实标注未生成。",
   "kokoro_voices_source": {
     "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
     "url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md",
@@ -20,13 +20,17 @@
       "language": "Chinese",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "weights_cached_on_host",
+      "availability": "tested_gpu0_0.6b_and_1.7b",
       "description": "Bright, slightly edgy young female voice（官方默认中文女声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
-      "audio_status": "not_generated",
+      "audio_status": "generated",
       "samples": [],
-      "sample_count": 0,
-      "generated_cases": []
+      "sample_count": 25,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01",
+        "base25 (25题)"
+      ]
     },
     {
       "id": "qwen3-customvoice-serena",
@@ -38,13 +42,16 @@
       "language": "Chinese",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "weights_cached_on_host",
+      "availability": "tested_gpu0_0.6b_and_1.7b",
       "description": "Warm, gentle young female voice（温和中文女声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
-      "audio_status": "not_generated",
+      "audio_status": "generated",
       "samples": [],
-      "sample_count": 0,
-      "generated_cases": []
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
     },
     {
       "id": "qwen3-customvoice-uncle-fu",
@@ -56,13 +63,16 @@
       "language": "Chinese",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "weights_cached_on_host",
+      "availability": "tested_gpu0_0.6b_and_1.7b",
       "description": "Seasoned male voice with a low, mellow timbre（低沉醇厚中文男声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
-      "audio_status": "not_generated",
+      "audio_status": "generated",
       "samples": [],
-      "sample_count": 0,
-      "generated_cases": []
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
     },
     {
       "id": "qwen3-customvoice-dylan",
@@ -74,13 +84,16 @@
       "language": "Chinese (Beijing Dialect)",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "weights_cached_on_host",
+      "availability": "tested_gpu0_0.6b_and_1.7b",
       "description": "Youthful Beijing male voice with a clear, natural timbre（北京方言男声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
-      "audio_status": "not_generated",
+      "audio_status": "generated",
       "samples": [],
-      "sample_count": 0,
-      "generated_cases": []
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
     },
     {
       "id": "qwen3-customvoice-eric",
@@ -92,13 +105,16 @@
       "language": "Chinese (Sichuan Dialect)",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "weights_cached_on_host",
+      "availability": "tested_gpu0_0.6b_and_1.7b",
       "description": "Lively Chengdu male voice with a slightly husky brightness（四川成都方言男声）",
       "source_url": "https://github.com/QwenLM/Qwen3-TTS",
-      "audio_status": "not_generated",
+      "audio_status": "generated",
       "samples": [],
-      "sample_count": 0,
-      "generated_cases": []
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
     },
     {
       "id": "qwen3-customvoice-ryan",
@@ -1209,13 +1225,17 @@
       "language": "Chinese",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "needs_checkpoint_download",
+      "availability": "tested_gpu2_and_cpu_partial",
       "description": "CosyVoice-300M-SFT 官方示例预训练中文女声（完整 SFT 列表待下载 checkpoint 后实查 list_available_spks()）",
       "source_url": "https://github.com/QwenAudio/CosyVoice/blob/main/example.py",
-      "audio_status": "not_generated",
+      "audio_status": "generated",
       "samples": [],
-      "sample_count": 0,
-      "generated_cases": []
+      "sample_count": 25,
+      "generated_cases": [
+        "base25 (25题)",
+        "clarity-01",
+        "prosody-01"
+      ]
     },
     {
       "id": "cosyvoice-sft-zh-male",
@@ -1227,13 +1247,279 @@
       "language": "Chinese",
       "language_group": "zh",
       "zh_applicable": true,
-      "availability": "needs_checkpoint_download",
+      "availability": "tested_gpu2",
       "description": "CosyVoice-300M-SFT 官方示例预训练中文男声（完整 SFT 列表待实查补全）",
       "source_url": "https://github.com/QwenAudio/CosyVoice/blob/main/example.py",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "cosyvoice-300m-sft-yue-female",
+      "model_slug": "cosyvoice",
+      "model_name": "CosyVoice-300M-SFT",
+      "checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
+      "backend_mode": "inference_sft(spk_id='粤语女', reference_audio=null)",
+      "voice_id": "粤语女",
+      "language": "Cantonese (zh-yue · 单标不入普通话排)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "dialect_excluded_from_mandarin": true,
+      "availability": "tested_gpu2",
+      "description": "CosyVoice-300M-SFT 官方 SFT 粤语女声（list_available_spks() 实查；单标粤语 yue，不纳入普通话质量横排）",
+      "source_url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "cosyvoice-300m-sft-ja-male",
+      "model_slug": "cosyvoice",
+      "model_name": "CosyVoice-300M-SFT",
+      "checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
+      "backend_mode": "inference_sft(spk_id='日语男', reference_audio=null)",
+      "voice_id": "日语男",
+      "language": "Japanese",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_spk_list_verified",
+      "description": "CosyVoice-300M-SFT 官方 SFT 日语男声（list_available_spks() 实查，外语未跑中文题）",
+      "source_url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT",
       "audio_status": "not_generated",
       "samples": [],
       "sample_count": 0,
       "generated_cases": []
+    },
+    {
+      "id": "cosyvoice-300m-sft-en-female",
+      "model_slug": "cosyvoice",
+      "model_name": "CosyVoice-300M-SFT",
+      "checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
+      "backend_mode": "inference_sft(spk_id='英文女', reference_audio=null)",
+      "voice_id": "英文女",
+      "language": "English",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_spk_list_verified",
+      "description": "CosyVoice-300M-SFT 官方 SFT 英文女声（list_available_spks() 实查，外语未跑中文题）",
+      "source_url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "cosyvoice-300m-sft-en-male",
+      "model_slug": "cosyvoice",
+      "model_name": "CosyVoice-300M-SFT",
+      "checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
+      "backend_mode": "inference_sft(spk_id='英文男', reference_audio=null)",
+      "voice_id": "英文男",
+      "language": "English",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_spk_list_verified",
+      "description": "CosyVoice-300M-SFT 官方 SFT 英文男声（list_available_spks() 实查，外语未跑中文题）",
+      "source_url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "cosyvoice-300m-sft-ko-female",
+      "model_slug": "cosyvoice",
+      "model_name": "CosyVoice-300M-SFT",
+      "checkpoint": "FunAudioLLM/CosyVoice-300M-SFT",
+      "backend_mode": "inference_sft(spk_id='韩语女', reference_audio=null)",
+      "voice_id": "韩语女",
+      "language": "Korean",
+      "language_group": "other",
+      "zh_applicable": false,
+      "availability": "official_spk_list_verified",
+      "description": "CosyVoice-300M-SFT 官方 SFT 韩语女声（list_available_spks() 实查，外语未跑中文题）",
+      "source_url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT",
+      "audio_status": "not_generated",
+      "samples": [],
+      "sample_count": 0,
+      "generated_cases": []
+    },
+    {
+      "id": "libra-tts-0.3b-aliya",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='aliya', lang='auto', reference_audio=null)",
+      "voice_id": "aliya",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方默认中文示例女声预设（base25 25/25 + 同题短句）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 25,
+      "generated_cases": [
+        "base25 (25题)",
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-nina",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='nina', lang='auto', reference_audio=null)",
+      "voice_id": "nina",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种女声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-sofia",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='sofia', lang='auto', reference_audio=null)",
+      "voice_id": "sofia",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种女声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-maya",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='maya', lang='auto', reference_audio=null)",
+      "voice_id": "maya",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种女声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-omar",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='omar', lang='auto', reference_audio=null)",
+      "voice_id": "omar",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种男声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-jon",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='jon', lang='auto', reference_audio=null)",
+      "voice_id": "jon",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种男声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-bob",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='bob', lang='auto', reference_audio=null)",
+      "voice_id": "bob",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种男声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
+    },
+    {
+      "id": "libra-tts-0.3b-sam",
+      "model_slug": "libra-tts",
+      "model_name": "Libra-TTS 0.3B",
+      "checkpoint": "Ekam/Libra-TTS",
+      "backend_mode": "LibraTTS.synthesize(voice='sam', lang='auto', reference_audio=null)",
+      "voice_id": "sam",
+      "language": "Multilingual (incl. Chinese)",
+      "language_group": "zh",
+      "zh_applicable": true,
+      "availability": "tested_gpu2",
+      "description": "Libra-TTS 0.3B 官方多语种男声预设（clarity-01 / prosody-01 已生成）（Ekam/Libra-TTS @ a29b9e64 tts.voices 实查）",
+      "source_url": "https://huggingface.co/Ekam/Libra-TTS/blob/a29b9e64155bffd08966f180502ca412cb358c92/config.json",
+      "audio_status": "generated",
+      "samples": [],
+      "sample_count": 2,
+      "generated_cases": [
+        "clarity-01",
+        "prosody-01"
+      ]
     }
   ]
 }

@@ -1,19 +1,19 @@
 /**
- * Chinese TTS Bench — v3 Static SPA Application (Non-Clone Official Voice Ready State)
+ * Chinese TTS Bench — v3 Static SPA Application (Non-Clone Multi-Batch Edition · seq147/seq150 Refined)
  *
  * Pure native ES Modules (zero npm runtime dependencies; subpath-safe relative paths
- * for `https://bench.fxjzai.com/tts/` as well as local `/site/` repository preview).
+ * for `https://bench.fxjzai.com/tts/` as well as local preview).
  *
- * Routes:
- *   #/                -> Home (探索): Autonomous 3D blue-silver optical-glass wave,
- *                        25-item non-clone 同题 A/B bar, 4 non-clone scene tabs
- *   #/models          -> Model Catalog (模型): 16 verified Chinese TTS projects & tools,
- *                        real GitHub Stars, non-clone capability matrix, deterministic waves
- *   #/models/<slug>   -> Model Profile (模型详情): Variants, 3-col licenses,
- *                        verified official preset voice list (honest not_generated) + 25-item review panel
- *   #/leaderboard     -> Leaderboard & Compare (试听): Honest empty non-clone v1-mini-base board +
- *                        filterable official preset voice registry (language filter, honest not_generated)
- *   #/methodology     -> Methodology (评测方法): 25-item non-clone protocol + legacy 4-clone boundary + prompt bank
+ * Visual & Interaction Contract:
+ *  - Keeps the accepted v3 autonomous blue-silver optical-glass soundwave & deterministic
+ *    per-model SVG silhouettes with ZERO pointer/mouse wave interaction and NO visible
+ *    wave pause/info buttons (prefers-reduced-motion & background tab pause stay automatic).
+ *  - Reuses existing single-`<audio>` mutual-exclusion controller (`playExclusiveTrack`)
+ *    and existing `models` / `voices` A/B comparison states with explicit visible field
+ *    labels, Chinese category + prompt snippets, and always-visible scrollable prompt text.
+ *  - Clearly attributes all 5-case diagnostic audits to AI model `gemini-4-neon`, placing
+ *    full transcripts, original diffs, licenses, revisions, hashes, and legacy CPU timeout
+ *    records into compact secondary `<details>` layers so visitors focus on listening first.
  */
 
 import { OpticalSoundwaveEngine, renderModelCardWaveSvg } from './soundwave-webgl.js';
@@ -26,6 +26,9 @@ import {
   PROTOCOL_CONDITIONS,
   STATUS_META,
   SUITE_VERSIONS,
+  V1_MINI_CASES_SHA256,
+  VOICE_MODE_FILTERS,
+  VOICE_MODE_META,
   formatStars,
   getComparableCount,
   loadCatalog,
@@ -36,8 +39,6 @@ import {
   resolveAssetUrl,
 } from './data-adapter.js';
 
-const V1_MINI_CASES_SHA256 = '59b49e5b8262d6b2f097026e5629835dc6b6283b742fdace62db98e894330421';
-const STATIC_BAR_HEIGHTS = [7, 12, 18, 10, 22, 15, 9, 20, 14, 24, 12, 17, 9, 19, 13, 8, 16, 11];
 const WIDE_BAR_HEIGHTS = [
   6, 10, 16, 9, 21, 14, 8, 24, 17, 11, 26, 19, 12, 22, 15, 9, 18, 25, 13, 10,
   20, 14, 8, 16, 23, 12, 9, 18, 13, 7, 15, 20, 11, 8, 14, 10, 6, 9, 7, 5,
@@ -48,10 +49,41 @@ const PLAY_SVG =
 const PAUSE_SVG =
   '<svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2.2" width="3" height="9.6" rx="0.8" /><rect x="8" y="2.2" width="3" height="9.6" rx="0.8" /></svg>';
 
+const SEVERITY_LABEL = Object.freeze({
+  accurate_clear: { label: '抽检准确清晰', cls: 'tag-chip--green' },
+  accurate_minor_prosody: { label: '准确·轻微韵律/气口', cls: 'tag-chip--green' },
+  accurate_minor_accent: { label: '准确·轻微口音', cls: 'tag-chip--green' },
+  accurate_heavy_breathing: { label: '准确·吸气声偏重', cls: 'tag-chip--warn' },
+  complete_heavy_breathing: { label: '完整·吸气声偏重', cls: 'tag-chip--warn' },
+  complete_minor_polyphone_error: { label: '完整·个别多音字偏差', cls: 'tag-chip--warn' },
+  clean_complete: { label: '抽检完整清晰', cls: 'tag-chip--green' },
+  complete_no_truncation: { label: '完整无截断', cls: 'tag-chip--green' },
+  complete_minor_slips: { label: '完整·偶发含糊', cls: 'tag-chip--warn' },
+  complete_minor_slip: { label: '完整·轻微瑕疵', cls: 'tag-chip--warn' },
+  complete_minor_breath_noise: { label: '完整·吸气声偏重', cls: 'tag-chip--warn' },
+  complete_minor_bgm: { label: '完整·轻度背景配乐', cls: 'tag-chip--warn' },
+  accurate_with_bgm_hallucination: { label: '字词准·背景钢琴配乐幻觉', cls: 'tag-chip--danger' },
+  slot_error_and_bgm_hallucination: { label: '数字错读 + 配乐幻觉', cls: 'tag-chip--danger' },
+  pronunciation_error: { label: '错读缺陷', cls: 'tag-chip--danger' },
+  opening_omission: { label: '开头漏读', cls: 'tag-chip--danger' },
+  symbol_omission: { label: '符号/负号漏读', cls: 'tag-chip--danger' },
+  slot_error_detected: { label: '数字位值错读', cls: 'tag-chip--danger' },
+  severe_unintelligible_formula: { label: '公式严重失真', cls: 'tag-chip--danger' },
+  severe_english_failure: { label: '英文严重错读', cls: 'tag-chip--danger' },
+  confirmed_hard_truncation: { label: '确认 510 音素硬截断', cls: 'tag-chip--danger' },
+  severe_language_routing_failure: { label: '语种自动路由严重失效', cls: 'tag-chip--danger' },
+  severe_mixed_language_routing_error: { label: '中英混合路由劣化', cls: 'tag-chip--warn' },
+  language_routing_failure: { label: '语种自动路由失效', cls: 'tag-chip--danger' },
+  mixed_accent_degradation: { label: '中英混合口音劣化', cls: 'tag-chip--warn' },
+  bgm_hallucination: { label: '背景钢琴配乐幻觉', cls: 'tag-chip--danger' },
+  bgm_and_slot_error: { label: '配乐幻觉 + 数字错读', cls: 'tag-chip--danger' },
+  severe_hallucination_and_bgm: { label: '严重英文幻觉 + 配乐', cls: 'tag-chip--danger' },
+});
+
 const state = {
   route: { name: 'home', param: null },
-  cases: [], // all 29 cases in cases.jsonl
-  nonCloneCases: [], // 25 active non-clone foundation cases
+  cases: [],
+  nonCloneCases: [],
   casesLoaded: false,
   casesError: null,
   catalog: { fetched_at: null, source_note: '', models: [], loaded: false },
@@ -59,29 +91,25 @@ const state = {
   runs: {
     loaded: false,
     batches: [],
+    batchByConfigId: new Map(),
+    batchesByModelSlug: new Map(),
     samples: [],
+    byConfigVoiceCase: new Map(),
+    byConfigDefaultCase: new Map(),
     byModelVoiceCase: new Map(),
-    byModelDefaultCase: new Map(),
-    batchByModelSlug: new Map(),
-    voicesByModel: new Map(),
-    sharedVoiceCasesByModel: new Map(),
+    voicesByConfigId: new Map(),
   },
   snapshot: null,
 
-  // Autonomous decorative soundwave state (strictly independent of audio)
-  wavePaused: null, // null -> follows prefers-reduced-motion until user toggles
-  waveInfoOpen: false,
-
-  // 25-item non-clone comparison state
-  abMode: 'voices', // 'voices' (same-case official voice A/B on Kokoro) | 'models' (25-case cross-model)
+  // Same-case A/B comparison state (reuses existing models / voices modes)
+  abMode: 'models', // 'models' (跨模型对比) | 'voices' (同模型多音色)
   selectedCaseId: 'clarity-01',
+  compareModelA: 'qwen3-tts-1.7b-customvoice-gpu0',
+  compareModelB: 'voxcpm2-voicedesign-gpu3',
+  compareVoiceConfigId: 'qwen3-tts-1.7b-customvoice-gpu0',
   compareVoiceCaseId: 'clarity-01',
-  compareVoiceA: 'zf_xiaoxiao',
-  compareVoiceB: 'zm_yunxi',
-  compareModelA: 'kokoro-82m',
-  compareModelB: 'qwen3-tts-0.6b-customvoice',
-  caseTextExpanded: false,
-  homePreviewOpen: false,
+  compareVoiceA: 'Vivian',
+  compareVoiceB: 'Uncle_Fu',
 
   // Home scene tab
   homeSceneId: 'clarity-narration',
@@ -91,18 +119,19 @@ const state = {
   catalogFilter: 'all',
 
   // Model detail state
-  detailVariantBySlug: {},
+  detailConfigBySlug: {},
   detailCategory: 'clarity',
   detailCaseId: 'clarity-01',
-  detailEvidenceTab: 'prompt',
   detailVoiceLangBySlug: {},
 
   // Leaderboard & official voice directory state
-  lbView: 'objective',
-  lbMetric: 'clarity_cer',
-  lbCondition: PROTOCOL_CONDITIONS[0].id,
+  lbView: 'resources',
+  lbMetric: 'rtf_median',
+  lbCondition: 'all',
+  lbVoiceMode: 'all',
   lbSuite: SUITE_VERSIONS[0].id,
   voiceLangFilter: 'zh',
+  voiceModelFilter: 'all',
   voiceDirCaseId: 'clarity-01',
 
   // Methodology prompt bank filter
@@ -111,7 +140,7 @@ const state = {
 
 let activeWaveEngine = null;
 
-/** Mutual-exclusion HTML5 audio controller (ready for future official-voice audio; never fakes playback) */
+/** Single mutual-exclusion HTML5 audio controller */
 const audioCtrl = {
   el: null,
   trackId: null,
@@ -155,6 +184,42 @@ function formatClock(seconds) {
 function formatDurationShort(seconds) {
   if (typeof seconds !== 'number' || !Number.isFinite(seconds)) return '';
   return `${seconds.toFixed(1)}s`;
+}
+
+function getCategoryShortLabel(categoryId) {
+  const cat = CATEGORIES.find((c) => c.id === categoryId);
+  return cat ? cat.shortLabel : categoryId || '文本';
+}
+
+function summarizePromptText(text, maxChars = 18) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  return `${clean.slice(0, maxChars)}…`;
+}
+
+/** Visitor-friendly text label: "中文分类 · 原句摘要" (case_id stays secondary evidence) */
+function formatCaseOptionLabel(caseObj, maxChars = 18) {
+  if (!caseObj) return '选择测试文本';
+  return `${getCategoryShortLabel(caseObj.category)} · ${summarizePromptText(caseObj.text, maxChars)}`;
+}
+
+function formatShortVoiceCaseLabel(caseId) {
+  const c = getNonCloneCaseById(caseId);
+  if (!c) return caseId;
+  return `${getCategoryShortLabel(c.category)} · ${summarizePromptText(c.text, 8)}`;
+}
+
+function getSeverityMeta(severity) {
+  return SEVERITY_LABEL[severity] || { label: severity || '已抽检', cls: 'tag-chip--blue' };
+}
+
+function getStatusPillClass(status) {
+  const meta = STATUS_META[status];
+  if (!meta) return '';
+  if (meta.tone === 'partial') return 'status-pill--partial';
+  if (meta.tone === 'warn') return 'status-pill--warn';
+  if (meta.tone === 'danger') return 'status-pill--danger';
+  return '';
 }
 
 function ensureAudioElement() {
@@ -308,52 +373,68 @@ function getVoicesForSlug(slug) {
   return getAllOfficialVoices().filter((v) => v.model_slug === slug);
 }
 
-function getRunBatch(modelSlug) {
-  return (state.runs && state.runs.batchByModelSlug && state.runs.batchByModelSlug.get(modelSlug)) || null;
+function getBatchesForSlug(slug) {
+  return (state.runs && state.runs.batchesByModelSlug && state.runs.batchesByModelSlug.get(slug)) || [];
 }
 
-function getDefaultSample(modelSlug, caseId) {
-  return (state.runs && state.runs.byModelDefaultCase && state.runs.byModelDefaultCase.get(`${modelSlug}|${caseId}`)) || null;
+function getBatchByConfigId(configId) {
+  return (state.runs && state.runs.batchByConfigId && state.runs.batchByConfigId.get(configId)) || null;
 }
 
-function getVoiceSample(modelSlug, voiceId, caseId) {
+function getConfigDefaultSample(configId, caseId) {
+  return (state.runs && state.runs.byConfigDefaultCase && state.runs.byConfigDefaultCase.get(`${configId}|${caseId}`)) || null;
+}
+
+function getConfigVoiceSample(configId, voiceId, caseId) {
+  return (state.runs && state.runs.byConfigVoiceCase && state.runs.byConfigVoiceCase.get(`${configId}|${voiceId}|${caseId}`)) || null;
+}
+
+function getModelVoiceSample(modelSlug, voiceId, caseId) {
   return (state.runs && state.runs.byModelVoiceCase && state.runs.byModelVoiceCase.get(`${modelSlug}|${voiceId}|${caseId}`)) || null;
 }
 
-function getSharedVoiceCases(modelSlug = 'kokoro') {
-  const list = state.runs && state.runs.sharedVoiceCasesByModel && state.runs.sharedVoiceCasesByModel.get(modelSlug);
-  return list && list.length ? list : ['clarity-01', 'prosody-01'];
+function getPlayableConfigs() {
+  return (state.snapshot ? state.snapshot.configs : []).filter((c) => c.hasAudio);
 }
 
-function getPlayableVoicesForModel(modelSlug = 'kokoro') {
-  const playableSet = state.runs && state.runs.voicesByModel && state.runs.voicesByModel.get(modelSlug);
-  if (!playableSet || playableSet.size === 0) return [];
-  return getVoicesForSlug(modelSlug).filter((v) => playableSet.has(v.voice_id));
+function getMultiVoiceBatches() {
+  return (state.runs ? state.runs.batches : []).filter((b) => {
+    const vset = state.runs.voicesByConfigId.get(b.config_id);
+    return b.voice_mode === 'official_preset' && vset && vset.size >= 2;
+  });
 }
 
-function getModelGeneratedCount(modelSlug) {
-  const batch = getRunBatch(modelSlug);
-  if (!batch || !batch.summary) return 0;
-  return batch.summary.unique_mp3_count || (batch.samples ? batch.samples.length : 0);
-}
-
-function renderCompletenessAlert(sample) {
-  if (!sample || !sample.completeness_flag) return '';
-  if (sample.completeness_flag === 'hard_truncated_510_phonemes') {
-    return `
-      <div class="truncation-alert" role="note">
-        <strong>⚠ 已核实默认 pipeline 510 音素硬截断（非完整读完）：</strong>
-        ${escapeHtml(sample.completeness_detail || 'kokoro/pipeline.py L429 在 len(ps) > 510 时截断音素。')}
-        本页保留原始默认输出，未私自切句替换；25 文件生成成功不代表 25 题内容完整或质量通过。
-      </div>
-    `;
+/** Return ONLY case_ids that have >= 2 distinct generated voices in this batch */
+function getMultiVoiceCasesForConfig(configId) {
+  const batch = getBatchByConfigId(configId);
+  if (!batch) return [];
+  const voicesByCase = new Map();
+  for (const s of batch.samples || []) {
+    if (!voicesByCase.has(s.case_id)) voicesByCase.set(s.case_id, new Set());
+    voicesByCase.get(s.case_id).add(s.voice_id);
   }
-  return `
-    <div class="truncation-alert truncation-alert--info" role="note">
-      <strong>ⓘ 前端转音待核验：</strong>
-      ${escapeHtml(sample.completeness_detail || '部分拉丁或数学符号保留原字符未转中文音素，待双 ASR 与人工复核。')}
-    </div>
-  `;
+  return Array.from(voicesByCase.entries())
+    .filter(([, vset]) => vset.size >= 2)
+    .map(([cid]) => cid);
+}
+
+/** Return ONLY voices that actually have generated audio for (configId, caseId) */
+function getPlayableVoicesForConfigCase(configId, caseId) {
+  const batch = getBatchByConfigId(configId);
+  if (!batch) return [];
+  const availableSet = new Set(
+    (batch.samples || []).filter((s) => s.case_id === caseId).map((s) => s.voice_id)
+  );
+  const catalogVoices = getVoicesForSlug(batch.model_slug);
+  const ordered = catalogVoices.filter((v) => availableSet.has(v.voice_id)).map((v) => v.voice_id);
+  for (const vid of availableSet) {
+    if (!ordered.includes(vid)) ordered.push(vid);
+  }
+  return ordered;
+}
+
+function getModelTotalMp3Count(slug) {
+  return getBatchesForSlug(slug).reduce((sum, b) => sum + (b.samples ? b.samples.length : 0), 0);
 }
 
 function getNonCloneCaseById(caseId) {
@@ -373,57 +454,306 @@ function renderStaticBars(heights, wide = false) {
     .join('')}</div>`;
 }
 
-function renderCompareBar({ showCaseSelect = true, showPreview = true, collapsiblePreview = false, idPrefix = 'ab' } = {}) {
-  const configs = state.snapshot ? state.snapshot.configs : [];
-  const kokoroVoices = getPlayableVoicesForModel('kokoro');
-  const sharedCases = getSharedVoiceCases('kokoro');
-  const voiceModeAvailable = kokoroVoices.length >= 2 && sharedCases.length > 0;
-  const activeMode = voiceModeAvailable ? state.abMode : 'models';
+function renderCompletenessAlert(sample) {
+  if (!sample || !sample.completeness_flag) return '';
+  if (sample.completeness_flag === 'hard_truncated_510_phonemes') {
+    return `
+      <div class="truncation-alert" role="note">
+        <strong>⚠ 510 音素硬截断（未读完）：</strong>
+        ${escapeHtml(sample.completeness_detail || '默认中文前端单段超过 510 音素发生截断。')}
+      </div>
+    `;
+  }
+  return `
+    <div class="truncation-alert truncation-alert--info" role="note">
+      <strong>ⓘ 前端转音待核：</strong>
+      ${escapeHtml(sample.completeness_detail || '部分拉丁或数学符号未转中文音素，待后续自动转写与人工复核。')}
+    </div>
+  `;
+}
+
+/** Compact AI Audit Summary Card with Secondary `<details>` for Full Transcript & Diff */
+function renderAiAuditCard(batch) {
+  const audit = batch && batch.model_judge_audit;
+  if (!audit || !Array.isArray(audit.items) || audit.items.length === 0) return '';
+
+  const modelId = audit.auditor_model_id || '未记录';
+  const auditorType = audit.auditor_type || '未记录';
+  const auditedDate = audit.audited_date || null;
+  const shortDate = auditedDate ? auditedDate.slice(5).replace('-', '/') : '日期未记录';
+  const sampledCount = audit.sampled_count || audit.items.length;
+
+  return `
+    <article class="surface-card judge-card" aria-label="AI 抽检简评">
+      <div class="section-header-row" style="margin-bottom:10px;">
+        <h2 style="margin:0;font-size:19px;">AI 抽检 · ${escapeHtml(modelId)} · ${sampledCount} 条 · ${escapeHtml(shortDate)}</h2>
+        <span class="tag-chip tag-chip--warn">AI 模型听审 · 非人工盲听</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-secondary);">
+        仅展示 5 条抽检样本的关键观察，不可外推至全 25 题，不替代自动转写评分或人工盲听。展开单条可看完整听写与原句对照。
+      </p>
+      <div class="judge-list">
+        ${audit.items
+          .map((item) => {
+            const sev = getSeverityMeta(item.severity);
+            const sample = getConfigDefaultSample(batch.config_id, item.case_id);
+            const caseObj = getNonCloneCaseById(item.case_id);
+            const primaryObs =
+              Array.isArray(item.observations) && item.observations.length > 0
+                ? item.observations[0]
+                : '详见听审记录。';
+            const extraObs =
+              Array.isArray(item.observations) && item.observations.length > 1
+                ? item.observations.slice(1)
+                : [];
+            const titleText = caseObj ? formatCaseOptionLabel(caseObj, 16) : getCategoryShortLabel(item.category);
+
+            return `
+              <div class="audit-row">
+                <div class="audit-row-top">
+                  <div class="audit-row-title">
+                    <span>${escapeHtml(titleText)}</span>
+                    <span class="tag-chip ${sev.cls}">${escapeHtml(sev.label)}</span>
+                  </div>
+                  ${
+                    sample
+                      ? `<button
+                          type="button"
+                          class="lb-audio-playable lb-audio-playable--compact"
+                          data-play-track="${escapeHtml(sample.id)}"
+                          data-play-url="${escapeHtml(sample.mp3_rel_path)}"
+                          data-play-label="${escapeHtml(batch.model_label)} · ${escapeHtml(titleText)}"
+                          aria-pressed="false"
+                        >
+                          <span data-play-icon>${PLAY_SVG}</span>
+                          回放原音 (${formatDurationShort(sample.audio_seconds)})
+                        </button>`
+                      : ''
+                  }
+                </div>
+                <p class="audit-key-obs">${escapeHtml(primaryObs)}</p>
+
+                <details class="audit-secondary-details">
+                  <summary>听审记录与原句差异</summary>
+                  <div class="audit-diff-box">
+                    <div class="audit-diff-block">
+                      <strong>AI 听写（${escapeHtml(modelId)}）：</strong>${escapeHtml(item.blind_heard_transcript)}
+                    </div>
+                    ${
+                      caseObj
+                        ? `<div class="audit-diff-block audit-diff-block--orig">
+                            <strong>冻结原句：</strong>${escapeHtml(caseObj.text)}
+                          </div>`
+                        : ''
+                    }
+                    ${
+                      extraObs.length > 0
+                        ? `<ul class="judge-obs-list" style="margin-top:0;">${extraObs.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}</ul>`
+                        : ''
+                    }
+                    <div class="audit-evidence-foot tabular">
+                      听审主体：<code>${escapeHtml(auditorType)}</code> / <code>${escapeHtml(modelId)}</code> ·
+                      日期：${escapeHtml(auditedDate || '未记录')} ·
+                      题号：<code>${escapeHtml(item.case_id)}</code> ·
+                      同批样本哈希：<code>${escapeHtml(item.mp3_sha256_prefix || '—')}</code>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    </article>
+  `;
+}
+
+/**
+ * Redesigned A/B Comparison Panel (seq147):
+ *  - Explicit visible field labels (`模型`, `文本`, `音色 A`, `音色 B` / `文本`, `模型 A`, `模型 B`)
+ *  - Text selector displays Chinese category + prompt summary (case_id only as secondary evidence)
+ *  - Original prompt ALWAYS visible by default (scrollable for long narration; no hide/show toggle)
+ *  - Strictly constrains selectable voices to those actually generated for the selected text
+ */
+function renderCompareBar({ idPrefix = 'ab' } = {}) {
+  const playableConfigs = getPlayableConfigs();
+  const allConfigs = state.snapshot ? state.snapshot.configs : [];
+  const multiVoiceBatches = getMultiVoiceBatches();
+  const voiceModeAvailable = multiVoiceBatches.length > 0;
+  const activeMode = voiceModeAvailable && state.abMode === 'voices' ? 'voices' : 'models';
 
   if (activeMode === 'voices') {
-    const activeCaseId = sharedCases.includes(state.compareVoiceCaseId) ? state.compareVoiceCaseId : sharedCases[0];
+    const activeBatch =
+      multiVoiceBatches.find((b) => b.config_id === state.compareVoiceConfigId) || multiVoiceBatches[0];
+    state.compareVoiceConfigId = activeBatch.config_id;
+
+    const multiVoiceCases = getMultiVoiceCasesForConfig(activeBatch.config_id);
+    const activeCaseId = multiVoiceCases.includes(state.compareVoiceCaseId)
+      ? state.compareVoiceCaseId
+      : multiVoiceCases[0] || 'clarity-01';
     state.compareVoiceCaseId = activeCaseId;
     const activeCase = getNonCloneCaseById(activeCaseId);
-    const sampleA = getVoiceSample('kokoro', state.compareVoiceA, activeCaseId);
-    const sampleB = getVoiceSample('kokoro', state.compareVoiceB, activeCaseId);
+
+    // Only allow voices that actually have generated audio for this exact (batch, case)
+    const voices = getPlayableVoicesForConfigCase(activeBatch.config_id, activeCaseId);
+    if (!voices.includes(state.compareVoiceA)) state.compareVoiceA = voices[0] || '';
+    if (!voices.includes(state.compareVoiceB) || (voices.length > 1 && state.compareVoiceB === state.compareVoiceA)) {
+      state.compareVoiceB = voices.find((v) => v !== state.compareVoiceA) || voices[0] || '';
+    }
+
+    const sampleA = state.compareVoiceA
+      ? getConfigVoiceSample(activeBatch.config_id, state.compareVoiceA, activeCaseId)
+      : null;
+    const sampleB = state.compareVoiceB
+      ? getConfigVoiceSample(activeBatch.config_id, state.compareVoiceB, activeCaseId)
+      : null;
     const trackIds = [sampleA?.id, sampleB?.id].filter(Boolean).join(',');
     const defaultDur = sampleA?.audio_seconds || sampleB?.audio_seconds || 0;
-
-    const caseOptions = sharedCases
-      .map((cid) => `<option value="${escapeHtml(cid)}" ${cid === activeCaseId ? 'selected' : ''}>${escapeHtml(cid)}</option>`)
-      .join('');
-    const voiceOptionsA = kokoroVoices
-      .map((v) => `<option value="${escapeHtml(v.voice_id)}" ${v.voice_id === state.compareVoiceA ? 'selected' : ''}>${escapeHtml(v.voice_id)}</option>`)
-      .join('');
-    const voiceOptionsB = kokoroVoices
-      .map((v) => `<option value="${escapeHtml(v.voice_id)}" ${v.voice_id === state.compareVoiceB ? 'selected' : ''}>${escapeHtml(v.voice_id)}</option>`)
-      .join('');
-
-    const isLongText = activeCase && activeCase.text.length > 140;
     const catMeta = activeCase ? CATEGORIES.find((cat) => cat.id === activeCase.category) : null;
-    const previewVisible = showPreview && (!collapsiblePreview || state.homePreviewOpen);
 
     return `
       <div class="ab-bar-wrap">
-        <div class="ab-pill" role="region" aria-label="同题官方音色 A/B 对听条">
-          <div class="ab-mode-switch" role="group" aria-label="切换同题比较维度">
-            <button type="button" class="ab-mode-btn" data-ab-mode="voices" aria-pressed="true">官方音色对听</button>
-            <button type="button" class="ab-mode-btn" data-ab-mode="models" aria-pressed="false">跨模型 (25 题)</button>
+        <div class="ab-panel" role="region" aria-label="同模型多音色同题对比面板">
+          <div class="ab-panel-head">
+            <div class="ab-mode-switch" role="group" aria-label="选择对比方式">
+              <button type="button" class="ab-mode-btn" data-ab-mode="models" aria-pressed="false">跨模型对比</button>
+              <button type="button" class="ab-mode-btn" data-ab-mode="voices" aria-pressed="true">同模型多音色</button>
+            </div>
+            <div class="ab-panel-player">
+              ${
+                sampleA
+                  ? `<button
+                      type="button"
+                      class="ab-play-pill"
+                      data-play-track="${escapeHtml(sampleA.id)}"
+                      data-play-url="${escapeHtml(sampleA.mp3_rel_path)}"
+                      data-play-label="${escapeHtml(activeBatch.model_label)} 音色 A ${escapeHtml(sampleA.voice_id)}"
+                      aria-pressed="false"
+                    ><span data-play-icon>${PLAY_SVG}</span>听 A · ${escapeHtml(sampleA.voice_id)} (${formatDurationShort(sampleA.audio_seconds)})</button>`
+                  : `<button type="button" class="lb-audio-disabled" disabled>${PLAY_SVG} 音色 A 未生成</button>`
+              }
+              ${
+                sampleB
+                  ? `<button
+                      type="button"
+                      class="ab-play-pill"
+                      data-play-track="${escapeHtml(sampleB.id)}"
+                      data-play-url="${escapeHtml(sampleB.mp3_rel_path)}"
+                      data-play-label="${escapeHtml(activeBatch.model_label)} 音色 B ${escapeHtml(sampleB.voice_id)}"
+                      aria-pressed="false"
+                    ><span data-play-icon>${PLAY_SVG}</span>听 B · ${escapeHtml(sampleB.voice_id)} (${formatDurationShort(sampleB.audio_seconds)})</button>`
+                  : `<button type="button" class="lb-audio-disabled" disabled>${PLAY_SVG} 音色 B 未生成</button>`
+              }
+              <span class="time-code tabular" data-audio-time-tracks="${escapeHtml(trackIds)}" data-audio-default-dur="${defaultDur}">${defaultDur > 0 ? `0:00 / ${formatClock(defaultDur)}` : '--:--'}</span>
+            </div>
           </div>
-          <div class="ab-selects">
+
+          <div class="ab-controls-grid ab-controls-grid--voices">
+            <div class="ab-field">
+              <label class="ab-field-label" for="${idPrefix}-vbatch-select">模型</label>
+              <select id="${idPrefix}-vbatch-select" class="glass-select" data-ab-voice-batch>
+                ${multiVoiceBatches
+                  .map(
+                    (b) =>
+                      `<option value="${escapeHtml(b.config_id)}" ${b.config_id === activeBatch.config_id ? 'selected' : ''}>${escapeHtml(b.model_label)}${b.device === 'cpu' ? ' (CPU)' : ''}</option>`
+                  )
+                  .join('')}
+              </select>
+            </div>
+
+            <div class="ab-field">
+              <label class="ab-field-label" for="${idPrefix}-vcase-select">文本</label>
+              <select id="${idPrefix}-vcase-select" class="glass-select" data-ab-voice-case>
+                ${multiVoiceCases
+                  .map((cid) => {
+                    const c = getNonCloneCaseById(cid);
+                    return `<option value="${escapeHtml(cid)}" ${cid === activeCaseId ? 'selected' : ''}>${escapeHtml(formatCaseOptionLabel(c, 16))}</option>`;
+                  })
+                  .join('')}
+              </select>
+            </div>
+
+            <div class="ab-field">
+              <label class="ab-field-label" for="${idPrefix}-voice-a">音色 A</label>
+              <select id="${idPrefix}-voice-a" class="glass-select" data-ab-voice="a">
+                ${voices
+                  .map((vid) => `<option value="${escapeHtml(vid)}" ${vid === state.compareVoiceA ? 'selected' : ''}>${escapeHtml(vid)}</option>`)
+                  .join('')}
+              </select>
+            </div>
+
+            <div class="ab-swap-col">
+              <button type="button" class="ab-swap-btn" data-ab-swap-voice aria-label="交换音色 A 与音色 B" title="交换音色 A / B">⇄</button>
+            </div>
+
+            <div class="ab-field">
+              <label class="ab-field-label" for="${idPrefix}-voice-b">音色 B</label>
+              <select id="${idPrefix}-voice-b" class="glass-select" data-ab-voice="b">
+                ${voices
+                  .map((vid) => `<option value="${escapeHtml(vid)}" ${vid === state.compareVoiceB ? 'selected' : ''}>${escapeHtml(vid)}</option>`)
+                  .join('')}
+              </select>
+            </div>
+          </div>
+
+          <p class="audio-error-inline" data-audio-error-slot hidden></p>
+
+          ${
+            activeCase
+              ? `
+                <div class="ab-prompt-box">
+                  <div class="ab-prompt-head">
+                    <span><strong>当前朗读原句</strong> · ${escapeHtml(catMeta ? catMeta.label : activeCase.category)}</span>
+                    <span>仅列出本句实际已生成的 ${voices.length} 个官方音色 · 具名试听（非盲听）</span>
+                  </div>
+                  <p class="ab-prompt-text">${escapeHtml(activeCase.text)}</p>
+                  <div class="ab-prompt-meta">
+                    <span>同题对比：${escapeHtml(activeBatch.model_label)}（音色 A ${escapeHtml(state.compareVoiceA || '—')} vs 音色 B ${escapeHtml(state.compareVoiceB || '—')}）</span>
+                    <span>证据编号：<code>${escapeHtml(activeCase.id)}</code></span>
+                  </div>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  // Cross-model comparison locked to exact same text across all 25 base cases
+  const activeCase = getNonCloneCaseById(state.selectedCaseId);
+  const activeCaseId = activeCase ? activeCase.id : state.selectedCaseId;
+  const selectableConfigs = playableConfigs.length >= 2 ? playableConfigs : allConfigs;
+  const cfgA = selectableConfigs.find((c) => c.id === state.compareModelA) || selectableConfigs[0];
+  const cfgB = selectableConfigs.find((c) => c.id === state.compareModelB) || selectableConfigs[1] || selectableConfigs[0];
+  if (cfgA) state.compareModelA = cfgA.id;
+  if (cfgB) state.compareModelB = cfgB.id;
+
+  const sampleA = cfgA ? getConfigDefaultSample(cfgA.id, activeCaseId) : null;
+  const sampleB = cfgB ? getConfigDefaultSample(cfgB.id, activeCaseId) : null;
+  const trackIds = [sampleA?.id, sampleB?.id].filter(Boolean).join(',');
+  const defaultDur = sampleA?.audio_seconds || sampleB?.audio_seconds || 0;
+  const catMeta = activeCase ? CATEGORIES.find((cat) => cat.id === activeCase.category) : null;
+  const truncSample = [sampleA, sampleB].find((s) => s && s.completeness_flag === 'hard_truncated_510_phonemes');
+
+  const formatCfgOpt = (cfg) => {
+    const modeTag = VOICE_MODE_META[cfg.voiceMode] ? VOICE_MODE_META[cfg.voiceMode].shortLabel : '';
+    return `${cfg.name} · ${modeTag}`;
+  };
+
+  return `
+    <div class="ab-bar-wrap">
+      <div class="ab-panel" role="region" aria-label="跨模型同题对比面板">
+        <div class="ab-panel-head">
+          <div class="ab-mode-switch" role="group" aria-label="选择对比方式">
+            <button type="button" class="ab-mode-btn" data-ab-mode="models" aria-pressed="true">跨模型对比</button>
             ${
-              showCaseSelect
-                ? `<label class="visually-hidden" for="${idPrefix}-vcase-select">选择同题对听题号</label>
-                   <select id="${idPrefix}-vcase-select" class="glass-select" data-ab-voice-case>${caseOptions}</select>`
+              voiceModeAvailable
+                ? '<button type="button" class="ab-mode-btn" data-ab-mode="voices" aria-pressed="false">同模型多音色</button>'
                 : ''
             }
-            <label class="visually-hidden" for="${idPrefix}-voice-a">选择官方音色 A</label>
-            <select id="${idPrefix}-voice-a" class="glass-select" data-ab-voice="a">${voiceOptionsA}</select>
-            <button type="button" class="ab-swap-btn" data-ab-swap-voice aria-label="交换 A 与 B 官方音色">⇄</button>
-            <label class="visually-hidden" for="${idPrefix}-voice-b">选择官方音色 B</label>
-            <select id="${idPrefix}-voice-b" class="glass-select" data-ab-voice="b">${voiceOptionsB}</select>
           </div>
-          <div class="ab-player-cluster">
+          <div class="ab-panel-player">
             ${
               sampleA
                 ? `<button
@@ -431,10 +761,10 @@ function renderCompareBar({ showCaseSelect = true, showPreview = true, collapsib
                     class="ab-play-pill"
                     data-play-track="${escapeHtml(sampleA.id)}"
                     data-play-url="${escapeHtml(sampleA.mp3_rel_path)}"
-                    data-play-label="Kokoro-82M ${escapeHtml(sampleA.voice_id)} · ${escapeHtml(activeCaseId)}"
+                    data-play-label="模型 A ${escapeHtml(cfgA.name)}"
                     aria-pressed="false"
-                  ><span data-play-icon>${PLAY_SVG}</span>听 A</button>`
-                : `<button type="button" class="lb-audio-disabled" disabled>${PLAY_SVG} A 未生成</button>`
+                  ><span data-play-icon>${PLAY_SVG}</span>听 A (${formatDurationShort(sampleA.audio_seconds)})</button>`
+                : `<button type="button" class="lb-audio-disabled" disabled>${PLAY_SVG} 模型 A 未生成</button>`
             }
             ${
               sampleB
@@ -443,170 +773,86 @@ function renderCompareBar({ showCaseSelect = true, showPreview = true, collapsib
                     class="ab-play-pill"
                     data-play-track="${escapeHtml(sampleB.id)}"
                     data-play-url="${escapeHtml(sampleB.mp3_rel_path)}"
-                    data-play-label="Kokoro-82M ${escapeHtml(sampleB.voice_id)} · ${escapeHtml(activeCaseId)}"
+                    data-play-label="模型 B ${escapeHtml(cfgB.name)}"
                     aria-pressed="false"
-                  ><span data-play-icon>${PLAY_SVG}</span>听 B</button>`
-                : `<button type="button" class="lb-audio-disabled" disabled>${PLAY_SVG} B 未生成</button>`
+                  ><span data-play-icon>${PLAY_SVG}</span>听 B (${formatDurationShort(sampleB.audio_seconds)})</button>`
+                : `<button type="button" class="lb-audio-disabled" disabled>${PLAY_SVG} 模型 B 未生成</button>`
             }
-            <span class="time-code tabular" data-audio-time-tracks="${escapeHtml(trackIds)}" data-audio-default-dur="${defaultDur}">0:00 / ${formatClock(defaultDur)}</span>
+            <span class="time-code tabular" data-audio-time-tracks="${escapeHtml(trackIds)}" data-audio-default-dur="${defaultDur}">${defaultDur > 0 ? `0:00 / ${formatClock(defaultDur)}` : '--:--'}</span>
           </div>
         </div>
+
+        <div class="ab-controls-grid ab-controls-grid--models">
+          <div class="ab-field">
+            <label class="ab-field-label" for="${idPrefix}-case-select">文本</label>
+            <select id="${idPrefix}-case-select" class="glass-select" data-ab-case>
+              ${state.nonCloneCases
+                .map(
+                  (c) =>
+                    `<option value="${escapeHtml(c.id)}" ${c.id === activeCaseId ? 'selected' : ''}>${escapeHtml(formatCaseOptionLabel(c, 18))}</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+
+          <div class="ab-field">
+            <label class="ab-field-label" for="${idPrefix}-model-a">模型 A</label>
+            <select id="${idPrefix}-model-a" class="glass-select" data-ab-model="a">
+              ${selectableConfigs
+                .map(
+                  (cfg) =>
+                    `<option value="${escapeHtml(cfg.id)}" ${cfg.id === state.compareModelA ? 'selected' : ''}>${escapeHtml(formatCfgOpt(cfg))}</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+
+          <div class="ab-swap-col">
+            <button type="button" class="ab-swap-btn" data-ab-swap aria-label="交换模型 A 与模型 B" title="交换模型 A / B">⇄</button>
+          </div>
+
+          <div class="ab-field">
+            <label class="ab-field-label" for="${idPrefix}-model-b">模型 B</label>
+            <select id="${idPrefix}-model-b" class="glass-select" data-ab-model="b">
+              ${selectableConfigs
+                .map(
+                  (cfg) =>
+                    `<option value="${escapeHtml(cfg.id)}" ${cfg.id === state.compareModelB ? 'selected' : ''}>${escapeHtml(formatCfgOpt(cfg))}</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+        </div>
+
         <p class="audio-error-inline" data-audio-error-slot hidden></p>
-        <p class="ab-status-caption">
-          Kokoro-82M 官方中文预设同题对听 · 锁定 <code>${escapeHtml(activeCaseId)}</code> · CPU 单 seed 20261215 · 未 ASR/人工评分 · 不排名${
-            collapsiblePreview && activeCase
-              ? ` · <button type="button" class="text-toggle-btn" style="margin-top:0;font-size:12.5px;" data-toggle-home-preview aria-expanded="${state.homePreviewOpen}">${state.homePreviewOpen ? '收起原句' : '查看原句'}</button>`
-              : ''
-          }
-        </p>
+
         ${
-          previewVisible && activeCase
+          activeCase
             ? `
-              <div class="ab-case-preview">
-                <div class="ab-case-preview-head">
-                  <span><strong>${escapeHtml(activeCase.id)}</strong> · ${escapeHtml(catMeta ? catMeta.label : activeCase.category)}</span>
-                  <span>同题比较边界：相同文本 / 相同 CPU 单 seed 20261215 / 8 个 Kokoro 官方中文预设</span>
+              <div class="ab-prompt-box">
+                <div class="ab-prompt-head">
+                  <span><strong>当前朗读原句</strong> · ${escapeHtml(catMeta ? catMeta.label : activeCase.category)}</span>
+                  <span>A（${escapeHtml(cfgA ? `${cfgA.name} · ${cfgA.defaultVoice}` : '—')}）vs B（${escapeHtml(cfgB ? `${cfgB.name} · ${cfgB.defaultVoice}` : '—')}）</span>
                 </div>
-                <p class="ab-case-text ${isLongText && !state.caseTextExpanded ? 'ab-case-text--clamped' : ''}">${escapeHtml(activeCase.text)}</p>
-                ${
-                  isLongText
-                    ? `<button type="button" class="text-toggle-btn" data-toggle-case-text>${state.caseTextExpanded ? '收起全文' : '展开全文'}</button>`
-                    : ''
-                }
+                <p class="ab-prompt-text">${escapeHtml(activeCase.text)}</p>
+                ${truncSample ? renderCompletenessAlert(truncSample) : ''}
+                <div class="ab-prompt-meta">
+                  <span>同句对比（具名试听，非人工盲听；当前均未自动评分与排名）</span>
+                  <span>证据编号：<code>${escapeHtml(activeCase.id)}</code></span>
+                </div>
               </div>
             `
-            : ''
-        }
-      </div>
-    `;
-  }
-
-  const activeCase = getNonCloneCaseById(state.selectedCaseId);
-  const activeCaseId = activeCase ? activeCase.id : state.selectedCaseId;
-  const caseOptions = state.nonCloneCases.length
-    ? state.nonCloneCases
-        .map(
-          (c) =>
-            `<option value="${escapeHtml(c.id)}" ${c.id === activeCaseId ? 'selected' : ''}>${escapeHtml(c.id)}</option>`
-        )
-        .join('')
-    : '<option value="clarity-01">clarity-01</option>';
-
-  const cfgA = configs.find((c) => c.id === state.compareModelA) || configs[0];
-  const cfgB = configs.find((c) => c.id === state.compareModelB) || configs[1];
-  const sampleA = cfgA ? getDefaultSample(cfgA.modelSlug, activeCaseId) : null;
-  const sampleB = cfgB ? getDefaultSample(cfgB.modelSlug, activeCaseId) : null;
-  const trackIds = [sampleA?.id, sampleB?.id].filter(Boolean).join(',');
-  const defaultDur = sampleA?.audio_seconds || sampleB?.audio_seconds || 0;
-
-  const modelOptionsA = configs
-    .map(
-      (cfg) =>
-        `<option value="${escapeHtml(cfg.id)}" ${cfg.id === state.compareModelA ? 'selected' : ''}>${escapeHtml(cfg.name)}</option>`
-    )
-    .join('');
-
-  const modelOptionsB = configs
-    .map(
-      (cfg) =>
-        `<option value="${escapeHtml(cfg.id)}" ${cfg.id === state.compareModelB ? 'selected' : ''}>${escapeHtml(cfg.name)}</option>`
-    )
-    .join('');
-
-  const isLongText = activeCase && activeCase.text.length > 140;
-  const catMeta = activeCase ? CATEGORIES.find((cat) => cat.id === activeCase.category) : null;
-  const previewVisible = showPreview && (!collapsiblePreview || state.homePreviewOpen);
-  const truncSample = [sampleA, sampleB].find((s) => s && s.completeness_flag === 'hard_truncated_510_phonemes');
-
-  return `
-    <div class="ab-bar-wrap">
-      <div class="ab-pill" role="region" aria-label="无克隆官方音色跨模型同题比较条">
-        ${
-          voiceModeAvailable
-            ? `<div class="ab-mode-switch" role="group" aria-label="切换同题比较维度">
-                <button type="button" class="ab-mode-btn" data-ab-mode="voices" aria-pressed="false">官方音色对听</button>
-                <button type="button" class="ab-mode-btn" data-ab-mode="models" aria-pressed="true">跨模型 (25 题)</button>
-              </div>`
-            : '<span class="ab-label">同题 A/B</span>'
-        }
-        <div class="ab-selects">
-          ${
-            showCaseSelect
-              ? `<label class="visually-hidden" for="${idPrefix}-case-select">选择无克隆基础评测题号</label>
-                 <select id="${idPrefix}-case-select" class="glass-select" data-ab-case>${caseOptions}</select>`
+            : state.casesError
+              ? `<p class="ab-status-caption">${escapeHtml(state.casesError)}</p>`
               : ''
-          }
-          <label class="visually-hidden" for="${idPrefix}-model-a">选择对比模型 A</label>
-          <select id="${idPrefix}-model-a" class="glass-select" data-ab-model="a">${modelOptionsA}</select>
-          <button type="button" class="ab-swap-btn" data-ab-swap aria-label="交换 A 与 B 对比模型">⇄</button>
-          <label class="visually-hidden" for="${idPrefix}-model-b">选择对比模型 B</label>
-          <select id="${idPrefix}-model-b" class="glass-select" data-ab-model="b">${modelOptionsB}</select>
-        </div>
-        <div class="ab-player-cluster">
-          ${
-            sampleA
-              ? `<button
-                  type="button"
-                  class="ab-play-pill"
-                  data-play-track="${escapeHtml(sampleA.id)}"
-                  data-play-url="${escapeHtml(sampleA.mp3_rel_path)}"
-                  data-play-label="${escapeHtml(cfgA.name)} · ${escapeHtml(activeCaseId)}"
-                  aria-pressed="false"
-                ><span data-play-icon>${PLAY_SVG}</span>听 A</button>`
-              : `<button type="button" class="lb-audio-disabled" disabled title="${escapeHtml(cfgA ? cfgA.name : 'A')} 音频未生成">${PLAY_SVG} A 未生成</button>`
-          }
-          ${
-            sampleB
-              ? `<button
-                  type="button"
-                  class="ab-play-pill"
-                  data-play-track="${escapeHtml(sampleB.id)}"
-                  data-play-url="${escapeHtml(sampleB.mp3_rel_path)}"
-                  data-play-label="${escapeHtml(cfgB.name)} · ${escapeHtml(activeCaseId)}"
-                  aria-pressed="false"
-                ><span data-play-icon>${PLAY_SVG}</span>听 B</button>`
-              : `<button type="button" class="lb-audio-disabled" disabled title="${escapeHtml(cfgB ? cfgB.name : 'B')} 音频未生成">${PLAY_SVG} B 未生成</button>`
-          }
-          <span class="time-code tabular" data-audio-time-tracks="${escapeHtml(trackIds)}" data-audio-default-dur="${defaultDur}">${defaultDur > 0 ? `0:00 / ${formatClock(defaultDur)}` : '--:--'}</span>
-        </div>
-      </div>
-      <p class="audio-error-inline" data-audio-error-slot hidden></p>
-      <p class="ab-status-caption">
-        锁定 <code>${escapeHtml(activeCaseId)}</code>（25 题无克隆基础集）· 当前仅 Kokoro-82M 有 CPU 单 seed 试听，其余模型待 GPU 空闲后生成${
-          truncSample ? ' · <span class="truncation-badge">⚠ 本题触发 Kokoro 510 音素硬截断</span>' : ''
-        }${
-          collapsiblePreview && activeCase
-            ? ` · <button type="button" class="text-toggle-btn" style="margin-top:0;font-size:12.5px;" data-toggle-home-preview aria-expanded="${state.homePreviewOpen}">${state.homePreviewOpen ? '收起原句' : '查看原句'}</button>`
-            : ''
         }
-      </p>
-      ${
-        previewVisible && activeCase
-          ? `
-            <div class="ab-case-preview">
-              <div class="ab-case-preview-head">
-                <span><strong>${escapeHtml(activeCase.id)}</strong> · ${escapeHtml(catMeta ? catMeta.label : activeCase.category)}</span>
-                <span>来源：v1-mini 无克隆 25 题基础集（不混入不同题号或待生成模型）</span>
-              </div>
-              <p class="ab-case-text ${isLongText && !state.caseTextExpanded ? 'ab-case-text--clamped' : ''}">${escapeHtml(activeCase.text)}</p>
-              ${
-                isLongText
-                  ? `<button type="button" class="text-toggle-btn" data-toggle-case-text>${state.caseTextExpanded ? '收起全文' : '展开全文'}</button>`
-                  : ''
-              }
-              ${truncSample ? renderCompletenessAlert(truncSample) : ''}
-            </div>
-          `
-          : state.casesError
-            ? `<p class="ab-status-caption">${escapeHtml(state.casesError)}</p>`
-            : ''
-      }
+      </div>
     </div>
   `;
 }
 
 /* ==========================================================================
-   View 1: Home (探索)
+   View 1: Home (探索) — 选文本 → 选模型/音色 → 听 A/B
    ========================================================================== */
 
 function renderHome() {
@@ -614,51 +860,42 @@ function renderHome() {
   const activeScene = HOME_SCENES.find((s) => s.id === state.homeSceneId) || HOME_SCENES[0];
   const sceneCases = state.nonCloneCases.filter((c) => activeScene.categories.includes(c.category));
   const previewCase = getNonCloneCaseById(activeScene.defaultCaseId) || sceneCases[0];
-  const featuredModels = getCatalogModels()
-    .filter((m) => m.non_clone_mode === 'official_preset')
-    .slice(0, 3);
+
+  const featuredConfigIds = [
+    'qwen3-tts-1.7b-customvoice-gpu0',
+    'cosyvoice-300m-sft-gpu2',
+    'libra-tts-0.3b-gpu2',
+    'kokoro-82m-gpu2',
+    'voxcpm2-voicedesign-gpu3',
+    'vibevoice-1.5b-native-gpu3',
+  ];
+  const featuredConfigs = featuredConfigIds
+    .map((cid) => (state.snapshot ? state.snapshot.configs.find((c) => c.id === cid) : null))
+    .filter(Boolean);
 
   appRoot.innerHTML = `
     <section class="hero-section">
       <div class="container hero-copy">
-        <p class="eyebrow">中文开源语音模型横评 · 无克隆官方音色基础测</p>
+        <p class="eyebrow">中文开源语音模型横评 · 选文本 · 选模型或音色 · 直接听 A/B</p>
         <h1 class="hero-title">听见模型的不同。</h1>
-        <p class="hero-subtitle">同一段文字。官方预设音色。每个结果，都有依据。</p>
+        <p class="hero-subtitle">同一段文字。官方预设、无参考设计与随机声线分列试听。每个结论，都有依据。</p>
         <div class="hero-cta-row">
           <a href="#/leaderboard" class="btn-primary-pill">
             ${PLAY_SVG}
-            查看官方音色与横评
+            浏览横评与 78 个官方音色
           </a>
           <a href="#/methodology" class="btn-text-link">了解评测方法 <span aria-hidden="true">›</span></a>
         </div>
       </div>
 
-      <div class="wave-stage" aria-label="蓝银光学玻璃装饰声波">
+      <div class="wave-stage" aria-hidden="true">
         <div class="wave-canvas-wrap">
           <canvas id="hero-wave-canvas" class="wave-canvas" aria-hidden="true"></canvas>
-        </div>
-
-        <div class="wave-floating-dock">
-          <div class="wave-info-popover" id="wave-info-popover" ${state.waveInfoOpen ? '' : 'hidden'}>
-            <span id="wave-status-note">装饰性声波视觉，非模型真实音频输出。</span>
-          </div>
-          <div class="wave-dock-pill" role="group" aria-label="声波动效控制">
-            <button type="button" class="wave-pause-btn" id="wave-pause-btn">暂停动效</button>
-            <button
-              type="button"
-              class="wave-info-btn"
-              id="wave-info-btn"
-              aria-expanded="${state.waveInfoOpen}"
-              aria-controls="wave-info-popover"
-              aria-label="查看声波视觉说明"
-              title="装饰视觉说明"
-            >ⓘ</button>
-          </div>
         </div>
       </div>
 
       <div class="container">
-        ${renderCompareBar({ showCaseSelect: true, showPreview: true, collapsiblePreview: true, idPrefix: 'home-ab' })}
+        ${renderCompareBar({ idPrefix: 'home-ab' })}
       </div>
     </section>
 
@@ -666,7 +903,7 @@ function renderHome() {
       <div class="container">
         <div class="section-header-row">
           <h2 id="home-scene-heading" class="section-title">选一个场景，直接听。</h2>
-          <a href="#/models" class="btn-text-link">全部 ${getCatalogModels().length || 16} 个项目 <span aria-hidden="true">↗</span></a>
+          <a href="#/models" class="btn-text-link">全部 ${getCatalogModels().length || 23} 个项目 <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="scene-tablist" role="tablist" aria-label="无克隆评测场景切换" data-roving-tabs>
@@ -690,27 +927,27 @@ function renderHome() {
             <span>${escapeHtml(activeScene.description)}</span>
             ${
               previewCase
-                ? `<span>代表题：<code>${escapeHtml(previewCase.id)}</code>（本类共 ${sceneCases.length} 题 · 无克隆基础集共 25 题）</span>`
+                ? `<span>当前试听句：「${escapeHtml(summarizePromptText(previewCase.text, 22))}」（本类 ${sceneCases.length} 句）</span>`
                 : ''
             }
           </div>
 
           <div class="home-model-grid">
-            ${featuredModels
-              .map((model) => {
-                const zhVoiceCount = getVoicesForSlug(model.slug).filter((v) => v.zh_applicable).length;
-                const sample = previewCase ? getDefaultSample(model.slug, previewCase.id) : null;
+            ${featuredConfigs
+              .map((cfg) => {
+                const sample = previewCase ? getConfigDefaultSample(cfg.id, previewCase.id) : null;
+                const modeMeta = VOICE_MODE_META[cfg.voiceMode] || VOICE_MODE_META.official_preset;
                 return `
                   <article class="home-model-card">
-                    <a href="#/models/${escapeHtml(model.slug)}" class="home-model-left">
-                      <span class="model-monogram" aria-hidden="true">${escapeHtml(model.monogram)}</span>
+                    <a href="#/models/${escapeHtml(cfg.modelSlug)}" class="home-model-left">
+                      <span class="model-monogram" aria-hidden="true">${escapeHtml(cfg.monogram)}</span>
                       <div class="home-model-meta">
-                        <h3>${escapeHtml(model.name)}</h3>
-                        <p>${escapeHtml(model.non_clone_label)} · ★ ${escapeHtml(formatStars(model.stars))}</p>
+                        <h3>${escapeHtml(cfg.name)}</h3>
+                        <p>${escapeHtml(modeMeta.shortLabel)} · ${escapeHtml(cfg.defaultVoice)}</p>
                         <p class="home-model-sub">${
                           sample
-                            ? `已生成 ${zhVoiceCount} 个中文音色（${escapeHtml(sample.voice_id)} · CPU 单 seed · 未评分）`
-                            : `已核实 ${zhVoiceCount} 个中文官方音色 · 音频未生成`
+                            ? `${formatDurationShort(sample.audio_seconds)} · RTF ${sample.rtf}× · 详情看 AI 抽检`
+                            : escapeHtml(cfg.generatedLabel)
                         }</p>
                       </div>
                     </a>
@@ -721,22 +958,13 @@ function renderHome() {
                             class="play-btn-circle play-btn-circle--playable"
                             data-play-track="${escapeHtml(sample.id)}"
                             data-play-url="${escapeHtml(sample.mp3_rel_path)}"
-                            data-play-label="${escapeHtml(model.name)} ${escapeHtml(sample.voice_id)} · ${escapeHtml(sample.case_id)}"
+                            data-play-label="${escapeHtml(cfg.name)} ${escapeHtml(sample.voice_id)}"
                             aria-pressed="false"
-                            aria-label="播放 ${escapeHtml(model.name)} ${escapeHtml(sample.case_id)}（${escapeHtml(sample.voice_id)}）"
-                            title="播放 ${escapeHtml(sample.case_id)}（${escapeHtml(sample.voice_id)}，CPU 单 seed，未评分）"
+                            aria-label="播放 ${escapeHtml(cfg.name)} 试听样本"
                           >
                             <span data-play-icon>${PLAY_SVG}</span>
                           </button>`
-                        : `<button
-                            type="button"
-                            class="play-btn-circle"
-                            disabled
-                            aria-label="${escapeHtml(model.name)} ${escapeHtml(activeScene.label)}官方音色试听（未生成）"
-                            title="官方音色音频未生成"
-                          >
-                            ${PLAY_SVG}
-                          </button>`
+                        : `<button type="button" class="play-btn-circle" disabled aria-label="音频未生成">${PLAY_SVG}</button>`
                     }
                   </article>
                 `;
@@ -761,7 +989,6 @@ function bindHomeEvents() {
       const scene = HOME_SCENES.find((s) => s.id === nextSceneId);
       if (scene && scene.defaultCaseId) {
         state.selectedCaseId = scene.defaultCaseId;
-        state.caseTextExpanded = false;
       }
       renderCurrentRoute({ keepScroll: true });
       announce(`已切换至${scene ? scene.label : ''}场景`);
@@ -778,26 +1005,31 @@ function bindHomeEvents() {
 function renderCatalog() {
   document.title = '模型目录 | Chinese TTS Bench';
   const allModels = getCatalogModels();
+  const playableCount = allModels.filter((m) => getModelTotalMp3Count(m.slug) > 0).length;
   const presetCount = allModels.filter((m) => m.non_clone_mode === 'official_preset').length;
   const designRandomCount = allModels.filter(
     (m) => m.non_clone_mode === 'reference_free_design' || m.non_clone_mode === 'reference_free_random'
   ).length;
-  const cloneOnlyCount = allModels.filter((m) => m.non_clone_mode === 'clone_only').length;
-  const toolCount = allModels.filter((m) => m.non_clone_mode === 'tool_excluded').length;
+  const holdPendingCount = allModels.filter((m) => m.quarantine_record || m.hold_record || m.pending_record).length;
+  const cloneToolCount = allModels.filter(
+    (m) => m.non_clone_mode === 'clone_only' || m.non_clone_mode === 'tool_excluded'
+  ).length;
 
   const q = state.catalogQuery.trim().toLowerCase();
   const filtered = allModels.filter((model) => {
     let matchFilter = true;
-    if (state.catalogFilter === 'official_preset') {
+    if (state.catalogFilter === 'playable') {
+      matchFilter = getModelTotalMp3Count(model.slug) > 0;
+    } else if (state.catalogFilter === 'official_preset') {
       matchFilter = model.non_clone_mode === 'official_preset';
     } else if (state.catalogFilter === 'design_random') {
       matchFilter =
         model.non_clone_mode === 'reference_free_design' ||
         model.non_clone_mode === 'reference_free_random';
-    } else if (state.catalogFilter === 'clone_only') {
-      matchFilter = model.non_clone_mode === 'clone_only';
-    } else if (state.catalogFilter === 'tool') {
-      matchFilter = model.non_clone_mode === 'tool_excluded';
+    } else if (state.catalogFilter === 'hold_pending') {
+      matchFilter = Boolean(model.quarantine_record || model.hold_record || model.pending_record);
+    } else if (state.catalogFilter === 'clone_tool') {
+      matchFilter = model.non_clone_mode === 'clone_only' || model.non_clone_mode === 'tool_excluded';
     }
 
     const matchQuery =
@@ -812,13 +1044,14 @@ function renderCatalog() {
 
   const filters = [
     { id: 'all', label: `全部项目 (${allModels.length})` },
+    { id: 'playable', label: `已有可听样本 (${playableCount})` },
     { id: 'official_preset', label: `官方预设音色 (${presetCount})` },
     { id: 'design_random', label: `无参考设计/随机 (${designRandomCount})` },
-    { id: 'clone_only', label: `仅克隆·本轮不支持 (${cloneOnlyCount})` },
-    { id: 'tool', label: `工具与接口 (${toolCount})` },
+    { id: 'hold_pending', label: `隔离/暂缓/待测 (${holdPendingCount})` },
+    { id: 'clone_tool', label: `仅克隆与工具 (${cloneToolCount})` },
   ];
 
-  const fetchedDate = (state.catalog && state.catalog.fetched_at) || '2026-12-15';
+  const fetchedDate = (state.catalog && state.catalog.fetched_at) || '2026-12-16';
 
   appRoot.innerHTML = `
     <section class="page-hero-band">
@@ -828,7 +1061,7 @@ function renderCatalog() {
       <div class="container catalog-hero-inner">
         <p class="eyebrow">OPEN VOICE MODELS · NON-CLONE MATRIX ${escapeHtml(fetchedDate)}</p>
         <h1 class="page-title">找到适合你的声音模型。</h1>
-        <p class="page-subtitle">区分官方预设音色、无参考设计/随机声线与仅克隆模型；代码与权重许可分列，仓库元信息来自公开实查。</p>
+        <p class="page-subtitle">区分官方预设音色、无参考设计/随机声线、隔离/暂缓/待测与仅克隆项目；进入详情直接试听样本与查看 AI 抽检。</p>
 
         <div class="search-box-wrap">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -840,7 +1073,7 @@ function renderCatalog() {
             id="catalog-search-input"
             type="search"
             class="search-input"
-            placeholder="搜索模型、仓库或模式（如 Qwen、Kokoro、CosyVoice、预设）"
+            placeholder="搜索模型、仓库或模式（如 Qwen、Libra、VoxCPM、VibeVoice、MOSS、OmniVoice）"
             value="${escapeHtml(state.catalogQuery)}"
           />
         </div>
@@ -866,7 +1099,7 @@ function renderCatalog() {
       <div class="container">
         <div class="section-header-row">
           <h2 class="section-title">开源项目目录</h2>
-          <span class="tag-chip tag-chip--blue tabular">当前显示 ${filtered.length} / ${allModels.length} 个项目 · 实查日期 ${escapeHtml(fetchedDate)}</span>
+          <span class="tag-chip tag-chip--blue tabular">当前显示 ${filtered.length} / ${allModels.length} 个项目</span>
         </div>
 
         ${
@@ -881,12 +1114,52 @@ function renderCatalog() {
               <div class="catalog-grid">
                 ${filtered
                   .map((model) => {
+                    const batches = getBatchesForSlug(model.slug);
+                    const totalMp3s = getModelTotalMp3Count(model.slug);
                     const voices = getVoicesForSlug(model.slug);
-                    const zhVoices = voices.filter((v) => v.zh_applicable).length;
-                    const generatedMp3Count = getModelGeneratedCount(model.slug);
                     const isTool = model.non_clone_mode === 'tool_excluded';
                     const isCloneOnly = model.non_clone_mode === 'clone_only';
                     const isPreset = model.non_clone_mode === 'official_preset';
+
+                    let statusText = '待测';
+                    let statusCls = '';
+                    if (totalMp3s > 0) {
+                      statusText = `可试听（${totalMp3s} 条 · 未评分）`;
+                      statusCls = 'tag-chip--green';
+                    } else if (model.quarantine_record) {
+                      statusText = '当前不可用（缺陷隔离）';
+                      statusCls = 'tag-chip--danger';
+                    } else if (model.hold_record) {
+                      statusText = '暂缓公开（许可待核）';
+                      statusCls = 'tag-chip--warn';
+                    } else if (model.pending_record) {
+                      statusText = model.status_tag || '待测';
+                      statusCls = 'tag-chip--warn';
+                    } else if (isTool) {
+                      statusText = '工具参考';
+                    } else if (isCloneOnly) {
+                      statusText = '本轮不支持';
+                    }
+
+                    let rowStatusHtml = '';
+                    if (totalMp3s > 0) {
+                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${batches.length} 批共 ${totalMp3s} 条样本（含 AI 抽检）</a>`;
+                    } else if (model.quarantine_record) {
+                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ 缺陷隔离（零公开音频）</a>`;
+                    } else if (model.hold_record) {
+                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ 许可复核暂缓（零音频）</a>`;
+                    } else if (model.pending_record) {
+                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ 查看待测原因</a>`;
+                    } else if (voices.length > 0) {
+                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${voices.length} 官方音色（未生成）</a>`;
+                    } else if (isTool) {
+                      rowStatusHtml = '<span class="catalog-row-val">→ 工具参考（不入榜）</span>';
+                    } else if (isCloneOnly) {
+                      rowStatusHtml = '<span class="catalog-row-val">→ 仅克隆（本轮不支持）</span>';
+                    } else {
+                      rowStatusHtml = '<span class="catalog-row-val">→ 无固定命名音色（待测）</span>';
+                    }
+
                     return `
                       <article class="catalog-card" data-model-slug="${escapeHtml(model.slug)}">
                         <div class="catalog-card-top">
@@ -905,29 +1178,19 @@ function renderCatalog() {
                         </div>
                         <div class="catalog-rows">
                           <div class="catalog-row">
-                            <span class="catalog-row-label">代码 / 权重许可</span>
-                            <a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ 分列条款</a>
+                            <span class="catalog-row-label">许可与来源</span>
+                            <a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${escapeHtml(model.licenses && model.licenses.code ? model.licenses.code.split('（')[0] : '查看详情')}</a>
                           </div>
                           <div class="catalog-row">
-                            <span class="catalog-row-label">无克隆基础测</span>
-                            ${
-                              generatedMp3Count > 0
-                                ? `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${zhVoices} 中文音色可听（${generatedMp3Count} 条）</a>`
-                                : voices.length > 0
-                                  ? `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${zhVoices} 中文音色（未生成）</a>`
-                                  : isTool
-                                    ? '<span class="catalog-row-val">→ 工具参考（不入榜）</span>'
-                                    : isCloneOnly
-                                      ? '<span class="catalog-row-val">→ 仅克隆（本轮不支持）</span>'
-                                      : '<span class="catalog-row-val">→ 无固定命名音色（单列）</span>'
-                            }
+                            <span class="catalog-row-label">试听状态</span>
+                            ${rowStatusHtml}
                           </div>
                         </div>
                         <div class="catalog-card-footer">
                           <a href="#/models/${escapeHtml(model.slug)}" class="btn-text-link" style="min-height:36px;padding:0;">
-                            了解项目 <span aria-hidden="true">›</span>
+                            进入试听 <span aria-hidden="true">›</span>
                           </a>
-                          <span class="tag-chip ${generatedMp3Count > 0 ? 'tag-chip--green' : ''}">${escapeHtml(generatedMp3Count > 0 ? 'CPU 部分实测（不排名）' : isTool ? '非开放权重榜' : isCloneOnly ? '本轮不支持' : '音频未生成')}</span>
+                          <span class="tag-chip ${statusCls}">${escapeHtml(statusText)}</span>
                         </div>
                       </article>
                     `;
@@ -946,7 +1209,7 @@ function renderCatalog() {
               <rect x="15.2" y="7" width="2.4" height="10" rx="1.2" fill="#0066FF" opacity="0.82" />
               <rect x="19.6" y="10" width="2.4" height="4" rx="1.2" fill="#0066FF" opacity="0.55" />
             </svg>
-            <span><strong>目录收录与实测榜严格分开。</strong> ${escapeHtml((state.catalog && state.catalog.source_note) || '')}</span>
+            <span><strong>目录收录与实测榜严格分开。</strong> 所有开放试听批次均未完成自动转写评分与人工盲听，暂不排名。</span>
           </div>
           <a href="#/leaderboard" class="btn-text-link">前往横评榜 <span aria-hidden="true">›</span></a>
         </div>
@@ -988,7 +1251,7 @@ function renderCatalog() {
 }
 
 /* ==========================================================================
-   View 3: Model Detail (#/models/:slug)
+   View 3: Model Detail (#/models/:slug) — 先试听样本/音色，再看 AI 抽检与次级「测试与来源」
    ========================================================================== */
 
 function renderModelDetail(slug) {
@@ -1001,16 +1264,17 @@ function renderModelDetail(slug) {
   document.title = `${model.name} | Chinese TTS Bench`;
   const isTool = model.non_clone_mode === 'tool_excluded';
   const isCloneOnly = model.non_clone_mode === 'clone_only';
-  const variants = model.variants || [];
-  const selectedVariantId = state.detailVariantBySlug[model.slug] || (variants[0] && variants[0].id);
-  const activeVariant = variants.find((v) => v.id === selectedVariantId) || variants[0];
+
+  const modelBatches = getBatchesForSlug(model.slug);
+  const selectedConfigId =
+    state.detailConfigBySlug[model.slug] || (modelBatches[0] && modelBatches[0].config_id) || null;
+  const activeBatch = modelBatches.find((b) => b.config_id === selectedConfigId) || modelBatches[0] || null;
 
   const catCases = getCasesByCategory(state.detailCategory);
   let activeCase = catCases.find((c) => c.id === state.detailCaseId) || catCases[0] || state.nonCloneCases[0];
   if (activeCase) state.detailCaseId = activeCase.id;
 
-  const runBatch = getRunBatch(model.slug);
-  const activeSample = activeCase ? getDefaultSample(model.slug, activeCase.id) : null;
+  const activeSample = activeBatch && activeCase ? getConfigDefaultSample(activeBatch.config_id, activeCase.id) : null;
   const allModelVoices = getVoicesForSlug(model.slug);
   const generatedVoiceCount = allModelVoices.filter((v) => v.audio_status === 'generated').length;
   const activeVoiceLang =
@@ -1021,45 +1285,71 @@ function renderModelDetail(slug) {
     if (activeVoiceLang === 'other') return !v.zh_applicable;
     return true;
   });
-  const sharedVoiceCases = getSharedVoiceCases(model.slug);
 
-  const evidenceTabs = [
-    { id: 'prompt', label: '原句与观察点' },
-    { id: 'asr-a', label: 'ASR A（Paraformer-zh）' },
-    { id: 'asr-b', label: 'ASR B（Whisper-large-v3）' },
-    { id: 'review', label: '完整性与人工复核' },
-  ];
+  const sharedVoiceCases = ['clarity-01', 'prosody-01'];
 
-  let evidenceBody = '';
-  if (state.detailEvidenceTab === 'prompt') {
-    evidenceBody = activeCase
-      ? `<strong>观察点说明：</strong>${escapeHtml(activeCase.notes || '以冻结评分规范为准')}${
-          activeSample && activeSample.completeness_detail
-            ? `<br /><span style="color:#92400e;"><strong>本批默认 pipeline 记录：</strong>${escapeHtml(activeSample.completeness_detail)}</span>`
-            : ''
-        }`
-      : '尚无题目数据。';
-  } else if (state.detailEvidenceTab === 'asr-a') {
-    evidenceBody = runBatch
-      ? '本批仅完成 CPU 单 seed 官方音色实跑与试听导出，尚未执行 Paraformer-zh 转写评分；不以文件生成等同读对。'
-      : '尚未生成无克隆基础测试音频：Paraformer-zh 原始转写与汉字 CER 将在官方音色实跑完成后呈现。';
-  } else if (state.detailEvidenceTab === 'asr-b') {
-    evidenceBody = runBatch
-      ? '本批尚未执行 Whisper-large-v3 核验转写与英文 WER 评分。'
-      : '尚未生成无克隆基础测试音频：Whisper-large-v3 核验转写与英文 WER 将在官方音色实跑完成后呈现。';
-  } else if (runBatch && Array.isArray(runBatch.completeness_findings) && runBatch.completeness_findings.length > 0) {
-    evidenceBody = `
-      <strong>已核实默认 pipeline 完整性发现（尚未完成正式人工盲听）：</strong>
-      <ul class="findings-list">
-        ${runBatch.completeness_findings.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
-      </ul>
+  // Concise availability / provenance notices (NO big yellow internal archival logs!)
+  let statusNoticeHtml = '';
+  if (model.quarantine_record) {
+    statusNoticeHtml += `
+      <div class="quarantine-banner" role="alert">
+        <h3>当前不可用：测试脚本声道拼接缺陷隔离（零公开音频）</h3>
+        <p>本地评测脚本将双声道输出拼接导致音频重复，并非模型自身重复生成；本批音频与速度指标不予公开。声道修复已通过离线回归测试，待真实 GPU 验证后重测。</p>
+      </div>
     `;
-  } else {
-    evidenceBody = '尚未进入人工复核：长短口播完整性、多音字与数字数学抽检结果将在跑测完成后呈现。';
+  } else if (model.hold_record) {
+    statusNoticeHtml += `
+      <div class="hold-banner" role="note">
+        <h3>当前暂缓公开音频：内置 Codec 许可条款待核</h3>
+        <p>模型主干为 Apache-2.0，但内置声学编解码器采用 Boson Higgs Audio 2 Community License（Meta Llama 3 衍生），完成条款复核前不公开试听音频。</p>
+      </div>
+    `;
+  } else if (model.pending_record) {
+    statusNoticeHtml += `
+      <div class="hold-banner" role="note">
+        <h3>尚未运行（${escapeHtml(model.status_tag || '待测')}）</h3>
+        <p>${escapeHtml(model.pending_record.reason)}</p>
+      </div>
+    `;
+  }
+  if (model.slug === 'vibevoice') {
+    statusNoticeHtml += `
+      <div class="provenance-banner" role="note">
+        <h3>来源提示：Transformers 社区转换版 Checkpoint</h3>
+        <p>本页实测权重为社区转换版 <code>vibevoice/VibeVoice-1.5B-hf</code>（MIT），采用无参考纯文本生成，不代表上游原作者官方中文能力宣称。</p>
+      </div>
+    `;
   }
 
+  const prov = (activeBatch && activeBatch.provenance) || model.provenance || null;
+  const rtfShort =
+    activeBatch && activeBatch.summary
+      ? `${activeBatch.summary.base25_rtf_median ?? activeBatch.summary.base25_rtf_median_cpu}×${activeBatch.model_slug === 'kokoro' ? '（含截断影响）' : ''}`
+      : model.quarantine_record
+        ? '已隔离'
+        : '—';
+  const vramShort =
+    activeBatch && activeBatch.device !== 'cpu' && activeBatch.summary && activeBatch.summary.peak_allocated_gb != null
+      ? `${activeBatch.summary.peak_allocated_gb} GB`
+      : activeBatch && activeBatch.device === 'cpu'
+        ? 'CPU（无显存占用）'
+        : '—';
+  const currentOneLineStatus = activeBatch
+    ? `25/25 样本可试听 · 已完成 5 条 AI 抽检（gemini-4-neon）· 待自动转写与人工盲听`
+    : model.quarantine_record
+      ? '缺陷隔离（零公开音频）· 修复待真实 GPU 验证'
+      : model.hold_record
+        ? '内置 Codec 许可待核 · 暂缓公开音频'
+        : model.pending_record
+          ? `${model.status_tag || '待测'} · 尚未生成音频`
+          : isTool
+            ? '工具参考 · 不参与模型排行'
+            : isCloneOnly
+              ? '仅克隆模式 · 本轮不支持'
+              : '待测';
+
   appRoot.innerHTML = `
-    <section class="page-hero-band" style="padding-bottom:0;">
+    <section class="page-hero-band" style="padding-bottom:18px;">
       <div class="container">
         <nav class="breadcrumb" aria-label="面包屑导航">
           <a href="#/models">模型目录</a>
@@ -1069,41 +1359,41 @@ function renderModelDetail(slug) {
 
         <div class="detail-hero">
           <div>
-            <p class="eyebrow">${escapeHtml(model.non_clone_label)} · ★ ${escapeHtml(formatStars(model.stars))}（${escapeHtml(model.fetched_at || '2026-12-15')} 实查）</p>
+            <p class="eyebrow">${escapeHtml(model.non_clone_label)}${model.stars ? ` · ★ ${escapeHtml(formatStars(model.stars))}` : ''}</p>
             <h1 class="page-title">${escapeHtml(model.name)}</h1>
             <p class="page-subtitle" style="margin-inline:0;">${escapeHtml(model.summary)}</p>
 
-            <div class="variant-switcher" role="group" aria-label="模型规格切换">
-              ${variants
-                .map(
-                  (variant) => `
-                    <button
-                      type="button"
-                      class="variant-btn"
-                      data-variant-id="${escapeHtml(variant.id)}"
-                      aria-pressed="${activeVariant && variant.id === activeVariant.id}"
-                    >${escapeHtml(variant.label)}</button>
-                  `
-                )
-                .join('')}
-            </div>
-
-            <p style="margin:10px 0 0;font-size:13px;color:var(--ink-tertiary);">
-              当前规格：<strong>${escapeHtml(activeVariant ? activeVariant.full_name : model.name)}</strong> · 上游仓库 <code>${escapeHtml(model.repo)}</code> · 最近推送 ${escapeHtml(model.pushed_at || '—')}
-            </p>
+            ${
+              modelBatches.length > 1
+                ? `<div class="variant-switcher" role="group" aria-label="切换实测版本">
+                    ${modelBatches
+                      .map(
+                        (b) => `
+                          <button
+                            type="button"
+                            class="variant-btn"
+                            data-detail-config="${escapeHtml(b.config_id)}"
+                            aria-pressed="${activeBatch && b.config_id === activeBatch.config_id}"
+                          >${escapeHtml(b.model_label)}${b.device === 'cpu' ? ' (CPU)' : ''}</button>
+                        `
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
 
             <div class="detail-actions">
-              <a href="${escapeHtml(model.repo_url)}" target="_blank" rel="noopener noreferrer" class="btn-subtle-pill">
-                查看 GitHub 仓库 <span aria-hidden="true">↗</span>
-              </a>
               ${
-                !isTool && !isCloneOnly
+                activeBatch
                   ? `<button type="button" class="btn-primary-pill" id="detail-add-compare">
                       ${PLAY_SVG}
-                      前往无克隆横评榜
+                      加入同题 A/B 对比
                     </button>`
                   : ''
               }
+              <a href="${escapeHtml(model.repo_url)}" target="_blank" rel="noopener noreferrer" class="btn-subtle-pill">
+                上游仓库 <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 
@@ -1114,143 +1404,29 @@ function renderModelDetail(slug) {
       </div>
     </section>
 
-    <div style="background:#fff;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
-      <div class="container">
-        <div class="license-strip" style="border:none;">
-          <div class="license-col">
-            <h2>代码许可</h2>
-            <p>${escapeHtml(model.licenses.code)}</p>
-          </div>
-          <div class="license-col">
-            <h2>权重许可</h2>
-            <p>${escapeHtml(model.licenses.weights)}</p>
-          </div>
-          <div class="license-col">
-            <h2>输出与使用边界</h2>
-            <p>${escapeHtml(model.licenses.output)}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <section class="wash-section">
       <div class="container detail-grid">
         <div>
-          ${
-            allModelVoices.length > 0
-              ? `
-                <article class="surface-card detail-history-card">
-                  <div class="section-header-row" style="margin-bottom:8px;">
-                    <h2 style="margin:0;">已核实官方预设音色（${allModelVoices.length} 个）</h2>
-                    <span class="tag-chip ${generatedVoiceCount > 0 ? 'tag-chip--green' : ''}">
-                      ${
-                        generatedVoiceCount > 0
-                          ? `中文 ${generatedVoiceCount} 音色可听 · 其余 ${allModelVoices.length - generatedVoiceCount} 个未生成`
-                          : '音频状态：未生成'
-                      }
-                    </span>
-                  </div>
-                  <p style="margin:0;font-size:13px;color:var(--ink-secondary);">
-                    ${escapeHtml(model.non_clone_note)}（后端要求 <code>reference_audio=null</code>，不使用任何克隆参考音。${
-                      runBatch ? `当前可听样本来自 CPU 单 seed ${escapeHtml(runBatch.seed)} 实跑，未 ASR/人工评分。` : ''
-                    }）
-                  </p>
-                  <div class="category-pills" role="group" aria-label="按语言筛选官方音色" style="margin-top:12px;">
-                    <button type="button" class="cat-pill" data-detail-vlang="zh" aria-pressed="${activeVoiceLang === 'zh'}">中文适用 (${allModelVoices.filter((v) => v.zh_applicable).length})</button>
-                    <button type="button" class="cat-pill" data-detail-vlang="all" aria-pressed="${activeVoiceLang === 'all'}">全部 (${allModelVoices.length})</button>
-                    <button type="button" class="cat-pill" data-detail-vlang="other" aria-pressed="${activeVoiceLang === 'other'}">其他语言 (${allModelVoices.filter((v) => !v.zh_applicable).length})</button>
-                  </div>
-                  <div class="detail-history-list">
-                    ${filteredModelVoices
-                      .map((v) => {
-                        const voiceSamples = sharedVoiceCases
-                          .map((cid) => getVoiceSample(model.slug, v.voice_id, cid))
-                          .filter(Boolean);
-                        return `
-                          <div class="detail-history-item">
-                            <div class="detail-history-top">
-                              <div>
-                                <strong><code>${escapeHtml(v.voice_id)}</code></strong>
-                                <span class="tag-chip ${v.zh_applicable ? 'tag-chip--green' : ''}" style="margin-left:6px;">${escapeHtml(v.language)}</span>
-                              </div>
-                              ${
-                                voiceSamples.length > 0
-                                  ? `<div class="voice-play-group">
-                                      ${voiceSamples
-                                        .map(
-                                          (vs) => `
-                                            <button
-                                              type="button"
-                                              class="lb-audio-playable lb-audio-playable--compact"
-                                              data-play-track="${escapeHtml(vs.id)}"
-                                              data-play-url="${escapeHtml(vs.mp3_rel_path)}"
-                                              data-play-label="${escapeHtml(model.name)} ${escapeHtml(v.voice_id)} · ${escapeHtml(vs.case_id)}"
-                                              aria-pressed="false"
-                                            >
-                                              <span data-play-icon>${PLAY_SVG}</span>
-                                              听 ${escapeHtml(vs.case_id)} (${formatDurationShort(vs.audio_seconds)})
-                                            </button>
-                                          `
-                                        )
-                                        .join('')}
-                                    </div>`
-                                  : `<button type="button" class="lb-audio-disabled" disabled aria-label="${escapeHtml(v.voice_id)} 官方音色试听（未生成）">
-                                      ${PLAY_SVG}
-                                      音频未生成
-                                    </button>`
-                              }
-                            </div>
-                            <p style="margin:0;font-size:13px;color:var(--ink-secondary);">${escapeHtml(v.description)}</p>
-                            <p class="history-meta-line">
-                              权重：<code>${escapeHtml(v.checkpoint)}</code> · 调用：<code>${escapeHtml(v.backend_mode)}</code>${
-                                voiceSamples.length > 0
-                                  ? ` · 已生成 ${v.sample_count || voiceSamples.length} 条（CPU · seed ${escapeHtml(runBatch ? runBatch.seed : 20261215)}）`
-                                  : ''
-                              } ·
-                              <a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">上游来源 ↗</a>
-                            </p>
-                          </div>
-                        `;
-                      })
-                      .join('')}
-                  </div>
-                </article>
-              `
-              : `
-                <article class="surface-card" style="margin-bottom:20px;">
-                  <div class="section-header-row" style="margin-bottom:8px;">
-                    <h2 style="margin:0;">无克隆能力说明</h2>
-                    <span class="tag-chip tag-chip--tool">${escapeHtml(model.non_clone_label)}</span>
-                  </div>
-                  <p style="margin:0;font-size:14px;color:var(--ink-secondary);">${escapeHtml(model.non_clone_note)}</p>
-                </article>
-              `
-          }
+          ${statusNoticeHtml}
 
-          <article class="surface-card">
+          <article class="surface-card" style="margin-bottom:20px;">
             <div class="section-header-row" style="margin-bottom:14px;">
-              <h2 style="margin:0;">无克隆基础集复核位（25 题 · ${runBatch ? 'CPU 部分实测，未评分' : '待测'}）</h2>
-              <span class="tag-chip ${runBatch ? 'status-pill--partial' : ''} tabular">
-                ${runBatch ? '25 文件已生成 ≠ 25 题质量通过（不排名）' : `活跃基础题：${state.nonCloneCases.length || 25} 题（clone 4 题暂不评分）`}
+              <h2 style="margin:0;">25 题文本试听</h2>
+              <span class="tag-chip ${activeBatch ? 'tag-chip--green' : ''} tabular">
+                ${activeBatch ? '25/25 可试听 · 未评分不排名' : '暂无公开音频'}
               </span>
             </div>
 
             ${
               isTool || isCloneOnly
-                ? `<p style="margin:0;font-size:14px;color:var(--ink-secondary);">
-                    ${
-                      isTool
-                        ? `该项目属于 <strong>${escapeHtml(model.kind_label)}</strong>，仅作工程与接口对照，不进入开放权重模型质量榜。`
-                        : '该项目在当前官方发布版本中属于仅克隆/参考音驱动模型，本轮无克隆基础测试明确标注为「不支持」，绝不使用官方示例录音伪装非克隆。'
-                    }
-                  </p>`
+                ? `<p style="margin:0;font-size:14px;color:var(--ink-secondary);">${escapeHtml(model.non_clone_note)}</p>`
                 : `
-                  <div class="category-pills" role="group" aria-label="按无克隆基础题库分类筛选">
+                  <div class="category-pills" role="group" aria-label="按文本类型筛选">
                     ${ACTIVE_NON_CLONE_CATEGORIES.map((cat) => {
                       const hasTruncInCat =
-                        runBatch &&
+                        activeBatch &&
                         getCasesByCategory(cat.id).some((c) => {
-                          const s = getDefaultSample(model.slug, c.id);
+                          const s = getConfigDefaultSample(activeBatch.config_id, c.id);
                           return s && s.completeness_flag === 'hard_truncated_510_phonemes';
                         });
                       return `
@@ -1266,33 +1442,29 @@ function renderModelDetail(slug) {
 
                   <div class="evidence-box">
                     <div class="evidence-top-row">
-                      <div>
-                        <label class="visually-hidden" for="detail-case-select">选择复核题号</label>
+                      <div class="ab-field" style="flex:1;min-width:220px;">
+                        <label class="ab-field-label" for="detail-case-select">选择朗读文本</label>
                         <select id="detail-case-select" class="glass-select">
                           ${catCases
                             .map((c) => {
-                              const s = getDefaultSample(model.slug, c.id);
+                              const s = activeBatch ? getConfigDefaultSample(activeBatch.config_id, c.id) : null;
                               const suffix =
                                 s && s.completeness_flag === 'hard_truncated_510_phonemes'
-                                  ? ' ⚠ 510音素硬截断'
-                                  : s && s.completeness_flag
-                                    ? ' ⓘ 符号待核'
-                                    : '';
-                              return `<option value="${escapeHtml(c.id)}" ${activeCase && c.id === activeCase.id ? 'selected' : ''}>${escapeHtml(c.id)}${suffix}</option>`;
+                                  ? ' ⚠ 510音素截断'
+                                  : '';
+                              return `<option value="${escapeHtml(c.id)}" ${activeCase && c.id === activeCase.id ? 'selected' : ''}>${escapeHtml(formatCaseOptionLabel(c, 22))}${suffix}</option>`;
                             })
                             .join('')}
                         </select>
                       </div>
                       ${
-                        activeSample
-                          ? activeSample.completeness_flag === 'hard_truncated_510_phonemes'
-                            ? '<span class="truncation-badge">⚠ 510 音素硬截断 · 未评分</span>'
-                            : '<span class="tag-chip tag-chip--green">CPU 单 seed 已生成 · 未评分</span>'
-                          : '<span class="tag-chip">状态：官方音色音频未生成</span>'
+                        activeSample && activeSample.completeness_flag === 'hard_truncated_510_phonemes'
+                          ? '<span class="truncation-badge">⚠ 510 音素硬截断</span>'
+                          : ''
                       }
                     </div>
 
-                    <div class="prompt-well">${escapeHtml(activeCase ? activeCase.text : '题库加载中…')}</div>
+                    <div class="prompt-well prompt-well--scrollable">${escapeHtml(activeCase ? activeCase.text : '题库加载中…')}</div>
 
                     ${renderCompletenessAlert(activeSample)}
 
@@ -1304,9 +1476,9 @@ function renderModelDetail(slug) {
                               class="play-btn-circle play-btn-circle--blue play-btn-circle--playable"
                               data-play-track="${escapeHtml(activeSample.id)}"
                               data-play-url="${escapeHtml(activeSample.mp3_rel_path)}"
-                              data-play-label="${escapeHtml(model.name)} ${escapeHtml(activeSample.voice_id)} · ${escapeHtml(activeSample.case_id)}"
+                              data-play-label="${escapeHtml(activeBatch.model_label)} · ${escapeHtml(activeSample.voice_id)}"
                               aria-pressed="false"
-                              aria-label="播放 ${escapeHtml(activeSample.case_id)}（${escapeHtml(activeSample.voice_id)}）"
+                              aria-label="播放当前文本试听"
                             >
                               <span data-play-icon>${PLAY_SVG}</span>
                             </button>`
@@ -1314,7 +1486,7 @@ function renderModelDetail(slug) {
                               type="button"
                               class="play-btn-circle play-btn-circle--blue"
                               disabled
-                              aria-label="播放当前题目官方音色试听（未生成）"
+                              aria-label="当前文本无公开音频"
                             >
                               ${PLAY_SVG}
                             </button>`
@@ -1330,101 +1502,174 @@ function renderModelDetail(slug) {
                       >${activeSample ? `0:00 / ${formatClock(activeSample.audio_seconds)}` : '--:--'}</span>
                     </div>
                     <p class="audio-error-inline" data-audio-error-slot hidden></p>
-                    <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-tertiary);">
-                      ${
+                    <div class="ab-prompt-meta">
+                      <span>${
                         activeSample
-                          ? `音色 <code>${escapeHtml(activeSample.voice_id)}</code> · seed <code>${escapeHtml(activeSample.seed)}</code> · CPU 8 线程（无参考音）· 音频 ${activeSample.audio_seconds}s · 生成 ${activeSample.generation_seconds}s · RTF ${activeSample.rtf}× · MP3 <code>${escapeHtml(activeSample.mp3_sha256.slice(0, 12))}</code> · WAV <code>${escapeHtml(activeSample.wav_sha256.slice(0, 12))}</code>`
-                          : '该模型无克隆基础测试音频尚未生成 · 完成后将提供符合官方权重条款的试听音频与校验哈希'
-                      }
-                    </p>
-
-                    <div class="evidence-tabs" role="tablist" aria-label="复核证据切换" data-roving-tabs>
-                      ${evidenceTabs
-                        .map(
-                          (t) => `
-                            <button
-                              type="button"
-                              role="tab"
-                              class="evidence-tab"
-                              id="ev-tab-${t.id}"
-                              aria-selected="${t.id === state.detailEvidenceTab}"
-                              tabindex="${t.id === state.detailEvidenceTab ? '0' : '-1'}"
-                              data-evidence-tab="${t.id}"
-                            >${escapeHtml(t.label)}</button>
-                          `
-                        )
-                        .join('')}
+                          ? `当前声线：<code>${escapeHtml(activeSample.voice_id)}</code> · 时长 ${activeSample.audio_seconds}s · RTF ${activeSample.rtf}×`
+                          : '当前配置暂无公开试听音频。'
+                      }</span>
+                      <span>${activeCase ? `证据编号：<code>${escapeHtml(activeCase.id)}</code>` : ''}</span>
                     </div>
 
-                    <div class="evidence-panel-inner" role="tabpanel" aria-labelledby="ev-tab-${state.detailEvidenceTab}">
-                      ${evidenceBody}
-                    </div>
-
-                    <div class="evidence-actions-row">
-                      ${
-                        activeSample
-                          ? `<span class="tag-chip tabular">批次：${escapeHtml(runBatch ? runBatch.batch_id : '')}</span>
-                             <span class="tag-chip">未经过双 ASR / 人工盲听</span>`
-                          : `<button type="button" class="btn-disabled-chip" disabled>查看音频信息（未生成）</button>
-                             <button type="button" class="btn-disabled-chip" disabled>下载证据包（未生成）</button>`
-                      }
-                    </div>
+                    ${
+                      activeSample
+                        ? `<details class="audit-secondary-details">
+                            <summary>本题观察点与样本哈希</summary>
+                            <div class="audit-evidence-foot tabular" style="margin-top:6px;">
+                              观察点：${escapeHtml((activeCase && activeCase.notes) || '—')}<br />
+                              MP3 SHA256：<code>${escapeHtml(activeSample.mp3_sha256.slice(0, 16))}</code>${activeSample.wav_sha256 ? ` · WAV：<code>${escapeHtml(activeSample.wav_sha256.slice(0, 16))}</code>` : ''} · seed <code>${escapeHtml(activeSample.seed)}</code>
+                            </div>
+                          </details>`
+                        : ''
+                    }
                   </div>
                 `
             }
           </article>
+
+          ${
+            allModelVoices.length > 0
+              ? `
+                <article class="surface-card detail-history-card">
+                  <div class="section-header-row" style="margin-bottom:8px;">
+                    <h2 style="margin:0;">官方预设音色（${allModelVoices.length} 个）</h2>
+                    <span class="tag-chip ${generatedVoiceCount > 0 ? 'tag-chip--green' : ''}">
+                      ${
+                        generatedVoiceCount > 0
+                          ? `已测 ${generatedVoiceCount} 个可听 · 其余 ${allModelVoices.length - generatedVoiceCount} 个未生成`
+                          : '音频未生成'
+                      }
+                    </span>
+                  </div>
+                  <div class="category-pills" role="group" aria-label="按语言筛选官方音色" style="margin-top:10px;">
+                    <button type="button" class="cat-pill" data-detail-vlang="zh" aria-pressed="${activeVoiceLang === 'zh'}">中文/方言适用 (${allModelVoices.filter((v) => v.zh_applicable).length})</button>
+                    <button type="button" class="cat-pill" data-detail-vlang="all" aria-pressed="${activeVoiceLang === 'all'}">全部 (${allModelVoices.length})</button>
+                    <button type="button" class="cat-pill" data-detail-vlang="other" aria-pressed="${activeVoiceLang === 'other'}">其他语言 (${allModelVoices.filter((v) => !v.zh_applicable).length})</button>
+                  </div>
+                  <div class="detail-history-list">
+                    ${filteredModelVoices
+                      .map((v) => {
+                        const voiceSamples = sharedVoiceCases
+                          .map((cid) =>
+                            activeBatch
+                              ? getConfigVoiceSample(activeBatch.config_id, v.voice_id, cid)
+                              : getModelVoiceSample(model.slug, v.voice_id, cid)
+                          )
+                          .filter(Boolean);
+                        return `
+                          <div class="detail-history-item">
+                            <div class="detail-history-top">
+                              <div>
+                                <strong><code>${escapeHtml(v.voice_id)}</code></strong>
+                                <span class="tag-chip ${v.dialect_excluded_from_mandarin ? 'tag-chip--warn' : v.zh_applicable ? 'tag-chip--green' : ''}" style="margin-left:6px;">${escapeHtml(v.language)}</span>
+                              </div>
+                              ${
+                                voiceSamples.length > 0
+                                  ? `<div class="voice-play-group">
+                                      ${voiceSamples
+                                        .map(
+                                          (vs) => `
+                                            <button
+                                              type="button"
+                                              class="lb-audio-playable lb-audio-playable--compact"
+                                              data-play-track="${escapeHtml(vs.id)}"
+                                              data-play-url="${escapeHtml(vs.mp3_rel_path)}"
+                                              data-play-label="${escapeHtml(activeBatch ? activeBatch.model_label : model.name)} ${escapeHtml(v.voice_id)}"
+                                              aria-pressed="false"
+                                            >
+                                              <span data-play-icon>${PLAY_SVG}</span>
+                                              ${escapeHtml(formatShortVoiceCaseLabel(vs.case_id))} (${formatDurationShort(vs.audio_seconds)})
+                                            </button>
+                                          `
+                                        )
+                                        .join('')}
+                                    </div>`
+                                  : `<button type="button" class="lb-audio-disabled" disabled aria-label="${escapeHtml(v.voice_id)} 未生成">
+                                      ${PLAY_SVG}
+                                      未生成
+                                    </button>`
+                              }
+                            </div>
+                            <p style="margin:0;font-size:13px;color:var(--ink-secondary);">${escapeHtml(v.description)}</p>
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </article>
+              `
+              : `
+                <article class="surface-card" style="margin-bottom:20px;">
+                  <div class="section-header-row" style="margin-bottom:6px;">
+                    <h2 style="margin:0;font-size:18px;">声线模式说明</h2>
+                    <span class="tag-chip tag-chip--blue">${escapeHtml(model.non_clone_label)}</span>
+                  </div>
+                  <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+                    ${
+                      activeBatch && activeBatch.voice_design_descriptor
+                        ? `无固定官方音色名；采用固定文本描述 <code>${escapeHtml(activeBatch.voice_design_descriptor)}</code> 生成。`
+                        : activeBatch && activeBatch.voice_mode === 'reference_free_random'
+                          ? `无固定官方音色名；采用无参考原生随机声线（冻结 seed）生成。`
+                          : escapeHtml(model.non_clone_note)
+                    }
+                  </p>
+                </article>
+              `
+          }
+
+          ${activeBatch ? renderAiAuditCard(activeBatch) : ''}
         </div>
 
         <aside class="surface-card">
-          <h2>项目与测试记录</h2>
+          <h2>概览与关键指标</h2>
           <ul class="kv-list tabular">
-            <li class="kv-row"><span class="kv-key">项目类型</span><span class="kv-val">${escapeHtml(model.kind_label)}</span></li>
-            <li class="kv-row"><span class="kv-key">无克隆能力</span><span class="kv-val">${escapeHtml(model.non_clone_label)}</span></li>
-            <li class="kv-row"><span class="kv-key">测试状态</span><span class="kv-val">${runBatch ? '部分实测（不排名）' : isTool ? '工具参考' : isCloneOnly ? '不支持' : '待测'}</span></li>
-            <li class="kv-row"><span class="kv-key">GitHub Stars</span><span class="kv-val">${escapeHtml(formatStars(model.stars))} (${escapeHtml(model.fetched_at || '—')})</span></li>
-            <li class="kv-row"><span class="kv-key">仓库最近推送</span><span class="kv-val">${escapeHtml(model.pushed_at || '—')}</span></li>
-            <li class="kv-row"><span class="kv-key">已核实官方音色</span><span class="kv-val">${
-              allModelVoices.length > 0
-                ? generatedVoiceCount > 0
-                  ? `${generatedVoiceCount} / ${allModelVoices.length} 已生成（${getModelGeneratedCount(model.slug)} 条 MP3）`
-                  : `${allModelVoices.length} 个（未生成）`
-                : '无固定命名预设'
-            }</span></li>
-            <li class="kv-row"><span class="kv-key">运行硬件 / seed</span><span class="kv-val">${
-              runBatch ? `CPU (8 线程) · 单 seed ${escapeHtml(runBatch.seed)}` : '—'
-            }</span></li>
-            <li class="kv-row"><span class="kv-key">25 题 RTF 中位数</span><span class="kv-val">${
-              runBatch && runBatch.summary ? `${runBatch.summary.base25_rtf_median_cpu}×（CPU · 含截断影响）` : '—'
-            }</span></li>
-            <li class="kv-row"><span class="kv-key">评分状态</span><span class="kv-val">${runBatch ? '未 ASR / 未人工评分' : '—'}</span></li>
-            <li class="kv-row"><span class="kv-key">首包延迟 TTFA</span><span class="kv-val">${activeVariant && activeVariant.streaming ? '—' : '不支持（非流式）'}</span></li>
+            <li class="kv-row"><span class="kv-key">生成模式</span><span class="kv-val">${escapeHtml(model.non_clone_label)}</span></li>
+            <li class="kv-row"><span class="kv-key">默认声线</span><span class="kv-val"><code>${escapeHtml(activeBatch ? activeBatch.default_voice : allModelVoices[0] ? allModelVoices[0].voice_id : '—')}</code></span></li>
+            <li class="kv-row"><span class="kv-key">中位速度 (RTF)</span><span class="kv-val">${escapeHtml(rtfShort)}</span></li>
+            <li class="kv-row"><span class="kv-key">峰值显存</span><span class="kv-val">${escapeHtml(vramShort)}</span></li>
+            <li class="kv-row"><span class="kv-key">自动评分 / 盲听</span><span class="kv-val">待运行 / 未开展</span></li>
           </ul>
 
-          <div class="info-callout">
-            ⓘ ${
-              runBatch
-                ? escapeHtml(runBatch.resource_caveat || runBatch.scoring_note)
-                : isTool
-                  ? '此条目为工程/接口工具参考，不进入开放权重模型质量榜。'
-                  : isCloneOnly
-                    ? '仅克隆模型不参与本轮无克隆官方音色基础测试。'
-                    : '无克隆官方音色基础测试尚未跑完；所有客观指标与资源数据均在实跑核验后公开。'
-            }
+          <div class="info-callout" style="margin-top:14px;">
+            ${escapeHtml(currentOneLineStatus)}
           </div>
 
-          <div class="resource-links">
-            <h3>原始资料与音色来源</h3>
-            <div class="resource-link-row">
-              <a href="${escapeHtml(model.repo_url)}" target="_blank" rel="noopener noreferrer">项目仓库 ↗</a>
-              <a href="${escapeHtml(model.weights_url)}" target="_blank" rel="noopener noreferrer">模型权重/发布页 ↗</a>
+          <details class="source-details">
+            <summary>测试与来源（许可 · 版本 · 硬件 · 哈希）</summary>
+            <ul class="provenance-kv">
+              <li><strong>代码许可</strong><span>${escapeHtml((model.licenses && model.licenses.code) || '待核')}</span></li>
+              <li><strong>权重与 Codec 许可</strong><span>${escapeHtml((model.licenses && model.licenses.weights) || '待核')}${prov && (prov.codec_source || prov.codec_license) ? `；Codec：${escapeHtml(prov.codec_source || prov.codec_license)}` : ''}</span></li>
+              <li><strong>衍生音频边界</strong><span>${escapeHtml((model.licenses && model.licenses.output) || '待核')}</span></li>
               ${
-                runBatch && runBatch.license_info && runBatch.license_info.voices_source_url
-                  ? `<a href="${escapeHtml(runBatch.license_info.voices_source_url)}" target="_blank" rel="noopener noreferrer">官方音色表 (VOICES.md) ↗</a>`
+                activeBatch
+                  ? `<li><strong>测试硬件与批次</strong><span>${escapeHtml(activeBatch.hardware_label)} · <code>${escapeHtml(activeBatch.batch_id)}</code> · seed <code>${escapeHtml(activeBatch.seed)}</code></span></li>`
                   : ''
               }
-              <a href="#/methodology">评测协议 ↗</a>
-            </div>
-          </div>
+              ${
+                prov && (prov.weights_revision || prov.weights_checkpoints)
+                  ? `<li><strong>固定 Revision / 权重哈希</strong><span>${escapeHtml(prov.weights_revision || (Array.isArray(prov.weights_checkpoints) ? prov.weights_checkpoints.join('；') : ''))}</span></li>`
+                  : ''
+              }
+              ${
+                model.preserved_cpu_status
+                  ? `<li><strong>CPU 批次记录</strong><span>23/25 · 2 项超时（narration-02 / narration-03）</span></li>`
+                  : ''
+              }
+              ${
+                model.quarantine_record
+                  ? `<li><strong>隔离记录详情</strong><span>GPU2 ${escapeHtml(model.quarantine_record.generated_count)}；${escapeHtml(model.quarantine_record.secondary_model_note || '')}</span></li>`
+                  : ''
+              }
+              <li>
+                <strong>上游链接</strong>
+                <span>
+                  <a href="${escapeHtml(model.repo_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">代码仓库 ↗</a> ·
+                  <a href="${escapeHtml(model.weights_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">权重页 ↗</a> ·
+                  <a href="#/methodology" style="color:var(--accent);">评测方法 ↗</a>
+                </span>
+              </li>
+            </ul>
+          </details>
         </aside>
       </div>
     </section>
@@ -1432,9 +1677,9 @@ function renderModelDetail(slug) {
 
   mountWaveEngine('detail-wave-canvas', 'accent', model.slug);
 
-  document.querySelectorAll('[data-variant-id]').forEach((btn) => {
+  document.querySelectorAll('[data-detail-config]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.detailVariantBySlug[model.slug] = btn.dataset.variantId;
+      state.detailConfigBySlug[model.slug] = btn.dataset.detailConfig;
       renderModelDetail(model.slug);
     });
   });
@@ -1447,11 +1692,10 @@ function renderModelDetail(slug) {
   });
 
   const addCompareBtn = document.getElementById('detail-add-compare');
-  if (addCompareBtn) {
+  if (addCompareBtn && activeBatch) {
     addCompareBtn.addEventListener('click', () => {
-      const configs = state.snapshot ? state.snapshot.configs : [];
-      const matching = configs.find((c) => c.id === (activeVariant && activeVariant.id) || c.modelSlug === model.slug);
-      if (matching) state.compareModelA = matching.id;
+      state.compareModelA = activeBatch.config_id;
+      state.abMode = 'models';
       window.location.hash = '#/leaderboard';
     });
   }
@@ -1473,13 +1717,6 @@ function renderModelDetail(slug) {
     });
   }
 
-  document.querySelectorAll('[data-evidence-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.detailEvidenceTab = btn.dataset.evidenceTab;
-      renderModelDetail(model.slug);
-    });
-  });
-
   bindRovingTabs();
   syncAudioDomState();
 }
@@ -1493,12 +1730,21 @@ function renderOfficialVoicesSection() {
   const zhCount = allVoices.filter((v) => v.zh_applicable).length;
   const otherCount = allVoices.length - zhCount;
   const generatedCount = allVoices.filter((v) => v.audio_status === 'generated').length;
-  const sharedCases = getSharedVoiceCases('kokoro');
+  const sharedCases = ['clarity-01', 'prosody-01'];
   const activeVoiceCase = sharedCases.includes(state.voiceDirCaseId) ? state.voiceDirCaseId : sharedCases[0];
   state.voiceDirCaseId = activeVoiceCase;
   const activeCaseObj = getNonCloneCaseById(activeVoiceCase);
 
+  const modelGroups = [
+    { slug: 'all', label: `全部模型 (${allVoices.length})` },
+    { slug: 'qwen3-tts', label: `Qwen3-TTS (${allVoices.filter((v) => v.model_slug === 'qwen3-tts').length})` },
+    { slug: 'kokoro', label: `Kokoro-82M (${allVoices.filter((v) => v.model_slug === 'kokoro').length})` },
+    { slug: 'cosyvoice', label: `CosyVoice-300M-SFT (${allVoices.filter((v) => v.model_slug === 'cosyvoice').length})` },
+    { slug: 'libra-tts', label: `Libra-TTS 0.3B (${allVoices.filter((v) => v.model_slug === 'libra-tts').length})` },
+  ];
+
   const filtered = allVoices.filter((v) => {
+    if (state.voiceModelFilter !== 'all' && v.model_slug !== state.voiceModelFilter) return false;
     if (state.voiceLangFilter === 'zh') return v.zh_applicable;
     if (state.voiceLangFilter === 'other') return !v.zh_applicable;
     return true;
@@ -1509,86 +1755,112 @@ function renderOfficialVoicesSection() {
       <div class="container">
         <div class="section-header-row">
           <h2 id="official-voices-heading" class="section-title">官方预设音色目录（已核实）</h2>
-          <span class="tag-chip tag-chip--blue tabular">共 ${allVoices.length} 个已核实音色 · ${generatedCount} 个中文预设可听（中文适用 ${zhCount} · 其他语言 ${otherCount}）</span>
+          <span class="tag-chip tag-chip--blue tabular">共 ${allVoices.length} 个官方预设 · ${generatedCount} 个可听（其余 ${allVoices.length - generatedCount} 个外语未生成）</span>
         </div>
 
-        <div class="history-banner">
-          <strong>口径说明：</strong>${escapeHtml((state.officialVoices && state.officialVoices.source_note) || '')}
-          当前 Kokoro-82M 8 个官方中文预设已完成 CPU 单 seed 20261215 同题样本生成（<code>clarity-01</code> 与 <code>prosody-01</code>），未经过双 ASR / 人工盲听评分；其余 ${allVoices.length - generatedCount} 个音色保持「未生成」。
-        </div>
+        <div class="history-case-bar" style="flex-direction:column;align-items:stretch;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div class="filter-pills" role="group" aria-label="按模型筛选官方预设音色" style="margin-top:0;justify-content:flex-start;">
+              ${modelGroups
+                .map(
+                  (mg) =>
+                    `<button type="button" class="filter-pill" data-voice-model="${mg.slug}" aria-pressed="${state.voiceModelFilter === mg.slug}">${escapeHtml(mg.label)}</button>`
+                )
+                .join('')}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label for="voice-dir-case-select" style="font-size:13px;color:var(--ink-secondary);font-weight:700;">文本：</label>
+              <select id="voice-dir-case-select" class="glass-select">
+                ${sharedCases
+                  .map((cid) => {
+                    const c = getNonCloneCaseById(cid);
+                    return `<option value="${escapeHtml(cid)}" ${cid === activeVoiceCase ? 'selected' : ''}>${escapeHtml(formatCaseOptionLabel(c, 16))}</option>`;
+                  })
+                  .join('')}
+              </select>
+            </div>
+          </div>
 
-        <div class="history-case-bar">
           <div class="filter-pills" role="group" aria-label="按语言筛选官方预设音色" style="margin-top:0;justify-content:flex-start;">
-            <button type="button" class="filter-pill" data-voice-lang="zh" aria-pressed="${state.voiceLangFilter === 'zh'}">中文适用 (${zhCount})</button>
+            <button type="button" class="filter-pill" data-voice-lang="zh" aria-pressed="${state.voiceLangFilter === 'zh'}">中文/方言适用 (${zhCount})</button>
             <button type="button" class="filter-pill" data-voice-lang="all" aria-pressed="${state.voiceLangFilter === 'all'}">全部语言 (${allVoices.length})</button>
             <button type="button" class="filter-pill" data-voice-lang="other" aria-pressed="${state.voiceLangFilter === 'other'}">其他语言 (${otherCount})</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <label for="voice-dir-case-select" style="font-size:13px;color:var(--ink-secondary);font-weight:600;">同题对听句：</label>
-            <select id="voice-dir-case-select" class="glass-select">
-              ${sharedCases
-                .map((cid) => `<option value="${escapeHtml(cid)}" ${cid === activeVoiceCase ? 'selected' : ''}>${escapeHtml(cid)}</option>`)
-                .join('')}
-            </select>
-            <span class="tag-chip">核查日期：${escapeHtml((state.officialVoices && state.officialVoices.fetched_at) || '2026-12-15')}</span>
           </div>
         </div>
 
         ${
           activeCaseObj
-            ? `<p class="history-text-quote"><strong>${escapeHtml(activeCaseObj.id)}</strong>：${escapeHtml(activeCaseObj.text)}</p>`
+            ? `<p class="history-text-quote"><strong>当前原句</strong>（<code>${escapeHtml(activeCaseObj.id)}</code>）：${escapeHtml(activeCaseObj.text)}</p>`
             : ''
         }
 
         <div class="lb-table-shell" role="region" aria-label="已核实官方预设音色列表" tabindex="0">
           <table class="lb-table">
-            <caption class="visually-hidden">已核实官方预设音色列表（同题 ${escapeHtml(activeVoiceCase)} 对听）</caption>
+            <caption class="visually-hidden">已核实官方预设音色列表</caption>
             <thead>
               <tr>
                 <th scope="col">音色 ID</th>
-                <th scope="col">所属模型与权重</th>
-                <th scope="col">语言</th>
-                <th scope="col">后端模式</th>
-                <th scope="col">同题试听（${escapeHtml(activeVoiceCase)}）</th>
+                <th scope="col">所属模型</th>
+                <th scope="col">语言 / 适用性</th>
+                <th scope="col">同句试听</th>
                 <th scope="col" style="text-align:center;">来源</th>
               </tr>
             </thead>
             <tbody>
               ${filtered
                 .map((v) => {
-                  const sample = getVoiceSample(v.model_slug, v.voice_id, activeVoiceCase);
+                  const matchingBatches = getBatchesForSlug(v.model_slug);
+                  const playableList = matchingBatches
+                    .map((b) => {
+                      const s = getConfigVoiceSample(b.config_id, v.voice_id, activeVoiceCase);
+                      if (!s) return null;
+                      const shortTag =
+                        b.config_id.includes('0.6b')
+                          ? '0.6B GPU'
+                          : b.config_id.includes('1.7b')
+                            ? '1.7B GPU'
+                            : b.device === 'cpu'
+                              ? 'CPU'
+                              : 'GPU';
+                      return { sample: s, shortTag, batchLabel: b.model_label };
+                    })
+                    .filter(Boolean);
+
                   return `
                     <tr>
                       <th scope="row">
                         <div class="lb-model-name"><code>${escapeHtml(v.voice_id)}</code></div>
                         <span class="lb-model-lic">${escapeHtml(v.description)}</span>
                       </th>
-                      <td data-label="模型与权重">
+                      <td data-label="所属模型">
                         <a href="#/models/${escapeHtml(v.model_slug)}" style="font-weight:600;color:var(--accent);">${escapeHtml(v.model_name)} ↗</a>
-                        <span class="lb-model-lic"><code>${escapeHtml(v.checkpoint)}</code></span>
                       </td>
                       <td data-label="语言">
-                        <span class="tag-chip ${v.zh_applicable ? 'tag-chip--green' : ''}">${escapeHtml(v.language)}</span>
+                        <span class="tag-chip ${v.dialect_excluded_from_mandarin ? 'tag-chip--warn' : v.zh_applicable ? 'tag-chip--green' : ''}">${escapeHtml(v.language)}</span>
                       </td>
-                      <td data-label="后端模式">
-                        <code style="font-size:12px;">${escapeHtml(v.backend_mode)}</code>
-                      </td>
-                      <td data-label="同题试听">
+                      <td data-label="同句试听">
                         ${
-                          sample
-                            ? `<button
-                                type="button"
-                                class="lb-audio-playable"
-                                data-play-track="${escapeHtml(sample.id)}"
-                                data-play-url="${escapeHtml(sample.mp3_rel_path)}"
-                                data-play-label="${escapeHtml(v.model_name)} ${escapeHtml(v.voice_id)} · ${escapeHtml(activeVoiceCase)}"
-                                aria-pressed="false"
-                                aria-label="播放 ${escapeHtml(v.voice_id)} 在 ${escapeHtml(activeVoiceCase)} 的试听"
-                              >
-                                <span data-play-icon>${PLAY_SVG}</span>
-                                试听 (${formatDurationShort(sample.audio_seconds)})
-                              </button>`
-                            : `<button type="button" class="lb-audio-disabled" disabled aria-label="${escapeHtml(v.voice_id)} 试听（未生成）">
+                          playableList.length > 0
+                            ? `<div class="voice-play-group">
+                                ${playableList
+                                  .map(
+                                    ({ sample, shortTag, batchLabel }) => `
+                                      <button
+                                        type="button"
+                                        class="lb-audio-playable lb-audio-playable--compact"
+                                        data-play-track="${escapeHtml(sample.id)}"
+                                        data-play-url="${escapeHtml(sample.mp3_rel_path)}"
+                                        data-play-label="${escapeHtml(batchLabel)} ${escapeHtml(v.voice_id)}"
+                                        aria-pressed="false"
+                                      >
+                                        <span data-play-icon>${PLAY_SVG}</span>
+                                        ${escapeHtml(shortTag)} (${formatDurationShort(sample.audio_seconds)})
+                                      </button>
+                                    `
+                                  )
+                                  .join('')}
+                              </div>`
+                            : `<button type="button" class="lb-audio-disabled" disabled aria-label="${escapeHtml(v.voice_id)} 未生成">
                                 ${PLAY_SVG}
                                 未生成
                               </button>`
@@ -1611,19 +1883,22 @@ function renderOfficialVoicesSection() {
 
 function renderLeaderboard() {
   document.title = '无克隆横评榜与官方音色 | Chinese TTS Bench';
-  const viewObj = BENCHMARK_VIEWS[state.lbView] || BENCHMARK_VIEWS.objective;
+  const viewObj = BENCHMARK_VIEWS[state.lbView] || BENCHMARK_VIEWS.resources;
   const activeMetric =
     viewObj.metrics.find((m) => m.id === state.lbMetric) || viewObj.metrics[0];
   state.lbMetric = activeMetric.id;
 
   const allConfigs = state.snapshot ? state.snapshot.configs : [];
-  const visibleConfigs =
-    state.lbCondition === 'all'
-      ? allConfigs
-      : allConfigs.filter((cfg) => cfg.conditionId === state.lbCondition);
+  const visibleConfigs = allConfigs.filter((cfg) => {
+    const condOk = state.lbCondition === 'all' || cfg.conditionId === state.lbCondition;
+    const modeOk = state.lbVoiceMode === 'all' || cfg.voiceMode === state.lbVoiceMode;
+    return condOk && modeOk;
+  });
+
   const comparableCount = getComparableCount(visibleConfigs, viewObj.id, activeMetric.id, state.lbCondition);
   const posterAllowed = comparableCount >= MIN_POSTER_CONFIGS;
   const activeCondObj = PROTOCOL_CONDITIONS.find((c) => c.id === state.lbCondition) || PROTOCOL_CONDITIONS[0];
+  const activeCaseObj = getNonCloneCaseById(state.selectedCaseId);
 
   appRoot.innerHTML = `
     <section class="page-hero-band" style="padding-bottom:28px;">
@@ -1631,14 +1906,14 @@ function renderLeaderboard() {
         <div class="lb-hero">
           <div>
             <h1 class="page-title">按你的标准，比较。</h1>
-            <p class="page-subtitle" style="margin-inline:0;">无克隆官方音色基础测试：读字、自然度、资源消耗分列展示，不混入克隆样本或工具接口。</p>
+            <p class="page-subtitle" style="margin-inline:0;">已接入 <strong>7 个 RTX 3090 GPU 配置</strong>（非 7 个独立模型家族）与 <strong>Kokoro CPU 批</strong>；官方预设、无参考设计与随机声线严格分列，暂不排名。</p>
           </div>
           <div class="lb-accent-wrap">
             <canvas id="lb-wave-canvas" class="wave-canvas" aria-hidden="true"></canvas>
           </div>
         </div>
 
-        ${renderCompareBar({ showCaseSelect: true, showPreview: true, idPrefix: 'lb-ab' })}
+        ${renderCompareBar({ idPrefix: 'lb-ab' })}
       </div>
     </section>
 
@@ -1646,7 +1921,7 @@ function renderLeaderboard() {
       <div class="container">
         <div class="lb-controls-header">
           <div>
-            <h2 class="section-title">无克隆基础横评榜（部分试听 · 暂不排名）</h2>
+            <h2 class="section-title">无克隆基础横评榜（8 批可听 · 未评分不排名）</h2>
           </div>
 
           <div class="view-segment" role="tablist" aria-label="指标来源维度切换" data-roving-tabs>
@@ -1679,7 +1954,7 @@ function renderLeaderboard() {
                 .join('')}
             </select>
 
-            <label class="visually-hidden" for="lb-cond-select">测试条件</label>
+            <label class="visually-hidden" for="lb-cond-select">按硬件条件筛选</label>
             <select id="lb-cond-select" class="glass-select">
               ${PROTOCOL_CONDITIONS.map(
                 (c) =>
@@ -1687,72 +1962,76 @@ function renderLeaderboard() {
               ).join('')}
             </select>
 
-            <label class="visually-hidden" for="lb-suite-select">评测版本</label>
-            <select id="lb-suite-select" class="glass-select">
-              ${SUITE_VERSIONS.map(
-                (s) =>
-                  `<option value="${escapeHtml(s.id)}" ${s.id === state.lbSuite ? 'selected' : ''}>${escapeHtml(s.label)}</option>`
+            <label class="visually-hidden" for="lb-mode-select">按无克隆模式筛选</label>
+            <select id="lb-mode-select" class="glass-select">
+              ${VOICE_MODE_FILTERS.map(
+                (f) =>
+                  `<option value="${escapeHtml(f.id)}" ${f.id === state.lbVoiceMode ? 'selected' : ''}>${escapeHtml(f.label)}</option>`
               ).join('')}
             </select>
           </div>
-
-          <a href="#/methodology" class="btn-text-link">指标说明 <span aria-hidden="true">›</span></a>
         </div>
 
         <p style="margin:12px 0 0;font-size:13px;color:var(--ink-secondary);">
           <span class="source-badge" style="margin-left:0;margin-right:6px;">${escapeHtml(viewObj.sourceTag)}</span>
           ${escapeHtml(activeMetric.note)}
-          ${
-            state.lbCondition === 'all'
-              ? ' · 当前为全硬件分列视图（CPU 与 RTX 3090 严格标记硬件条件、不混排）。'
-              : ` · 已按「${escapeHtml(activeCondObj.label)}」过滤（共 ${visibleConfigs.length} 项配置）。`
-          }
+          · 当前筛选「${escapeHtml(activeCondObj.label)}」共显示 <strong>${visibleConfigs.length}</strong> 项配置。
         </p>
 
         <div class="lb-table-shell" role="region" aria-label="无克隆基础横评榜主表" tabindex="0">
           <table class="lb-table">
             <caption class="visually-hidden">
-              ${escapeHtml(activeMetric.label)}（来源：${escapeHtml(viewObj.sourceTag)}）无克隆基础横评表
+              ${escapeHtml(activeMetric.label)} 无克隆基础横评表
             </caption>
             <thead>
               <tr>
                 <th scope="col" style="width:52px;"><span class="visually-hidden">选择对比</span></th>
-                <th scope="col">官方预设模型配置</th>
-                <th scope="col">默认中文音色</th>
-                <th scope="col">记录状态</th>
+                <th scope="col">配置与无克隆模式</th>
+                <th scope="col">默认声线 / 描述</th>
+                <th scope="col">生成状态与硬件</th>
                 <th scope="col">
                   ${escapeHtml(activeMetric.label)}
-                  <span class="source-badge">${escapeHtml(viewObj.sourceTag)}</span>
                 </th>
-                <th scope="col">同题试听（${escapeHtml(state.selectedCaseId)}）</th>
-                <th scope="col" style="width:72px;text-align:center;">详情</th>
+                <th scope="col">同句试听（${escapeHtml(activeCaseObj ? getCategoryShortLabel(activeCaseObj.category) : state.selectedCaseId)}）</th>
+                <th scope="col" style="width:68px;text-align:center;">详情</th>
               </tr>
             </thead>
             <tbody>
               ${visibleConfigs
                 .map((cfg) => {
                   const statusInfo = STATUS_META[cfg.status] || STATUS_META.not_run;
+                  const modeMeta = VOICE_MODE_META[cfg.voiceMode] || VOICE_MODE_META.official_preset;
                   const isChecked =
-                    cfg.id === state.compareModelA || cfg.id === state.compareModelB;
+                    cfg.hasAudio && (cfg.id === state.compareModelA || cfg.id === state.compareModelB);
                   const val =
                     cfg.metrics &&
                     cfg.metrics[viewObj.id] &&
                     cfg.metrics[viewObj.id][activeMetric.id];
-                  const isPartial = cfg.status === 'partial';
-                  const rowSample = getDefaultSample(cfg.modelSlug, state.selectedCaseId);
+                  const rowSample = cfg.hasAudio ? getConfigDefaultSample(cfg.id, state.selectedCaseId) : null;
+
                   let metricCellHtml = '—';
-                  if (val !== null && val !== undefined) {
-                    const caveatHtml =
-                      viewObj.id === 'resources' && activeMetric.id === 'rtf_median' && cfg.device === 'cpu'
-                        ? '<span class="rtf-caveat-inline">CPU 8线程单 seed · 受 narration-02/03 510 音素截断影响 · 不与 GPU 混排</span>'
-                        : '';
-                    metricCellHtml = `${escapeHtml(`${val}${activeMetric.unit}`)}${caveatHtml}`;
-                  } else if (isPartial && viewObj.id === 'resources' && activeMetric.id === 'peak_vram_gb') {
-                    metricCellHtml = '—<span class="rtf-caveat-inline">CPU 实跑（未占显存）</span>';
-                  } else if (isPartial && viewObj.id === 'resources' && activeMetric.id === 'ttfa_median') {
-                    metricCellHtml = '不支持<span class="rtf-caveat-inline">非流式批处理</span>';
-                  } else if (isPartial) {
-                    metricCellHtml = '—<span class="rtf-caveat-inline">未 ASR / 人工评分</span>';
+                  if (cfg.status === 'quarantined') {
+                    metricCellHtml = '已隔离<span class="rtf-caveat-inline">声道拼接缺陷，不计排名</span>';
+                  } else if (cfg.status === 'held_license') {
+                    metricCellHtml = '暂缓公开<span class="rtf-caveat-inline">Codec 条款待核</span>';
+                  } else if (val !== null && val !== undefined) {
+                    let caveat = '';
+                    if (viewObj.id === 'resources' && activeMetric.id === 'rtf_median') {
+                      if (cfg.modelSlug === 'kokoro') {
+                        caveat = `<span class="rtf-caveat-inline">${cfg.device === 'cpu' ? 'CPU 8 线程' : 'RTX 3090'} · 受 510 音素硬截断影响</span>`;
+                      } else {
+                        caveat = `<span class="rtf-caveat-inline">${escapeHtml(cfg.conditionLabel)}</span>`;
+                      }
+                    } else if (viewObj.id === 'resources' && activeMetric.id === 'peak_vram_gb') {
+                      caveat = '<span class="rtf-caveat-inline">PyTorch 峰值分配</span>';
+                    }
+                    metricCellHtml = `${escapeHtml(`${val}${activeMetric.unit}`)}${caveat}`;
+                  } else if (cfg.hasAudio && viewObj.id === 'resources' && activeMetric.id === 'peak_vram_gb' && cfg.device === 'cpu') {
+                    metricCellHtml = '—<span class="rtf-caveat-inline">CPU 实跑</span>';
+                  } else if (cfg.hasAudio && viewObj.id === 'resources' && activeMetric.id === 'ttfa_median') {
+                    metricCellHtml = '不支持<span class="rtf-caveat-inline">非流式</span>';
+                  } else if (cfg.hasAudio) {
+                    metricCellHtml = '—<span class="rtf-caveat-inline">待运行 / 未开展</span>';
                   }
 
                   return `
@@ -1763,6 +2042,7 @@ function renderLeaderboard() {
                           class="lb-check"
                           data-lb-pick="${escapeHtml(cfg.id)}"
                           ${isChecked ? 'checked' : ''}
+                          ${cfg.hasAudio ? '' : 'disabled'}
                           aria-label="勾选 ${escapeHtml(cfg.name)} 参与同题 A/B 对比"
                         />
                       </td>
@@ -1772,20 +2052,26 @@ function renderLeaderboard() {
                           <div>
                             <div class="lb-model-name">${escapeHtml(cfg.name)}</div>
                             <span class="lb-model-lic">
-                              <a href="#/models/${escapeHtml(cfg.modelSlug)}">${escapeHtml(cfg.licenseShort)} ↗</a>
+                              <span class="tag-chip ${cfg.voiceMode === 'official_preset' ? 'tag-chip--green' : 'tag-chip--blue'}" style="font-size:11px;padding:1px 7px;">${escapeHtml(modeMeta.shortLabel)}</span>
+                              · <a href="#/models/${escapeHtml(cfg.modelSlug)}">${escapeHtml(cfg.licenseShort)} ↗</a>
                             </span>
+                            ${cfg.judgeShortAlert ? `<span class="lb-judge-inline">${escapeHtml(cfg.judgeShortAlert)}</span>` : ''}
                           </div>
                         </div>
                       </th>
-                      <td data-label="默认中文音色"><code>${escapeHtml(cfg.defaultVoice)}</code></td>
+                      <td data-label="默认声线">
+                        <code>${escapeHtml(cfg.defaultVoice)}</code>
+                        <span class="lb-model-lic">${escapeHtml(cfg.voiceCountNote || '')}</span>
+                      </td>
                       <td data-label="记录状态">
-                        <span class="status-pill ${isPartial ? 'status-pill--partial' : ''}" title="${escapeHtml(statusInfo.description)}">${escapeHtml(statusInfo.label)}</span>
-                        <span class="lb-model-lic">${escapeHtml(cfg.conditionLabel || (cfg.device === 'cpu' ? 'CPU 8 线程' : 'RTX 3090 24GB'))}</span>
+                        <span class="status-pill ${getStatusPillClass(cfg.status)}" title="${escapeHtml(statusInfo.description)}">${escapeHtml(statusInfo.label)}</span>
+                        <span class="lb-model-lic">${escapeHtml(cfg.generatedLabel)}</span>
+                        <span class="lb-model-lic">${escapeHtml(cfg.conditionLabel)}</span>
                       </td>
                       <td data-label="${escapeHtml(activeMetric.label)}" class="tabular" style="font-weight:600;">
                         ${metricCellHtml}
                       </td>
-                      <td data-label="同题试听">
+                      <td data-label="同句试听">
                         ${
                           rowSample
                             ? `<div class="voice-play-group">
@@ -1794,16 +2080,16 @@ function renderLeaderboard() {
                                   class="lb-audio-playable"
                                   data-play-track="${escapeHtml(rowSample.id)}"
                                   data-play-url="${escapeHtml(rowSample.mp3_rel_path)}"
-                                  data-play-label="${escapeHtml(cfg.name)} ${escapeHtml(rowSample.voice_id)} · ${escapeHtml(state.selectedCaseId)}"
+                                  data-play-label="${escapeHtml(cfg.name)} ${escapeHtml(rowSample.voice_id)}"
                                   aria-pressed="false"
-                                  aria-label="播放 ${escapeHtml(cfg.name)} 在 ${escapeHtml(state.selectedCaseId)} 的试听"
+                                  aria-label="播放 ${escapeHtml(cfg.name)} 试听"
                                 >
                                   <span data-play-icon>${PLAY_SVG}</span>
                                   试听 (${formatDurationShort(rowSample.audio_seconds)})
                                 </button>
                                 ${
                                   rowSample.completeness_flag === 'hard_truncated_510_phonemes'
-                                    ? '<span class="truncation-badge" title="kokoro/pipeline.py L429 510 音素硬截断">⚠ 硬截断</span>'
+                                    ? '<span class="truncation-badge" title="510 音素硬截断">⚠ 硬截断</span>'
                                     : ''
                                 }
                               </div>`
@@ -1811,10 +2097,10 @@ function renderLeaderboard() {
                                 type="button"
                                 class="lb-audio-disabled"
                                 disabled
-                                aria-label="播放 ${escapeHtml(cfg.name)} 在 ${escapeHtml(state.selectedCaseId)} 的音频（未生成）"
+                                aria-label="${escapeHtml(cfg.name)} 无公开音频"
                               >
                                 ${PLAY_SVG}
-                                音频未生成
+                                ${cfg.status === 'quarantined' ? '缺陷隔离' : cfg.status === 'held_license' ? '许可暂缓' : '未生成'}
                               </button>`
                         }
                       </td>
@@ -1831,8 +2117,8 @@ function renderLeaderboard() {
 
         <div class="lb-bottom-gate">
           <div class="lb-gate-copy">
-            <h3>无克隆官方音色基础测试完成后，按同一条件排序。</h3>
-            <p>当前仅 Kokoro-82M 接入 CPU 单 seed 试听（未 ASR / 人工评分、narration-02/03 存在默认 510 音素硬截断），保持 <code>partial</code> 不排名；25 文件生成不等于 25 题质量通过。仅克隆模型标「不支持」，GPU 外部争抢受扰记录不入榜。</p>
+            <h3>完成自动转写与人工盲听复核后，才开放同条件正式排名与单维海报。</h3>
+            <p>当前 8 批已开放具名试听（非人工盲听），仅有每批 5 条 AI 抽检（<code>gemini-4-neon</code>）诊断；自动转写评分（待运行：SenseVoice / Qwen3-ASR 对照，Whisper 备选）与正式人工盲听均未完成。</p>
           </div>
           <div class="poster-btn-stack">
             <button
@@ -1842,7 +2128,7 @@ function renderLeaderboard() {
               aria-describedby="poster-gate-hint"
             >生成单维海报</button>
             <span id="poster-gate-hint" class="poster-btn-hint tabular">
-              需至少 ${MIN_POSTER_CONFIGS} 个同条件有效配置（当前 ${comparableCount} 个）
+              需至少 ${MIN_POSTER_CONFIGS} 个已完成正式评分的配置（当前 ${comparableCount} 个）
             </span>
           </div>
         </div>
@@ -1883,13 +2169,30 @@ function renderLeaderboard() {
     });
   }
 
+  const modeSel = document.getElementById('lb-mode-select');
+  if (modeSel) {
+    modeSel.addEventListener('change', (e) => {
+      state.lbVoiceMode = e.target.value;
+      renderLeaderboard();
+      announce(`已切换无克隆模式筛选`);
+    });
+  }
+
   document.querySelectorAll('[data-lb-pick]').forEach((chk) => {
     chk.addEventListener('change', () => {
       const id = chk.dataset.lbPick;
       if (chk.checked && id !== state.compareModelA && id !== state.compareModelB) {
         state.compareModelB = state.compareModelA;
         state.compareModelA = id;
+        state.abMode = 'models';
       }
+      renderLeaderboard();
+    });
+  });
+
+  document.querySelectorAll('[data-voice-model]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.voiceModelFilter = btn.dataset.voiceModel;
       renderLeaderboard();
     });
   });
@@ -1906,7 +2209,7 @@ function renderLeaderboard() {
     voiceDirCaseSel.addEventListener('change', (e) => {
       state.voiceDirCaseId = e.target.value;
       renderLeaderboard();
-      announce(`已切换官方音色目录对听题号为 ${state.voiceDirCaseId}`);
+      announce(`已切换官方音色目录试听文本`);
     });
   }
 
@@ -1915,7 +2218,7 @@ function renderLeaderboard() {
 }
 
 /* ==========================================================================
-   View 5: Methodology (#/methodology)
+   View 5: Methodology (#/methodology) — 清晰说明 AI 抽检 / 自动转写 / 人工盲听实际进度
    ========================================================================== */
 
 function renderMethodology() {
@@ -1926,45 +2229,45 @@ function renderMethodology() {
     <section class="page-hero-band" style="padding-bottom:24px;">
       <div class="container">
         <p class="eyebrow">BENCHMARK PROTOCOL · NON-CLONE BASE SUITE</p>
-        <h1 class="page-title">评测方法与边界。</h1>
-        <p class="page-subtitle" style="margin-inline:0;max-width:740px;">
-          本轮全面切换为无克隆官方音色基础测试。不做黑盒综合总分；每项指标严格区分来源、条件、样本分母与复核状态，确保可独立回听与复核。
+        <h1 class="page-title">评测方法与当前进度。</h1>
+        <p class="page-subtitle" style="margin-inline:0;max-width:760px;">
+          本轮聚焦严格无克隆（<code>reference_audio=null</code>）基础测试。不做黑盒综合总分；将试听样本、AI 抽检诊断、自动转写评分与人工盲听严格分列。
         </p>
 
         <div class="method-grid">
           <article class="method-card">
-            <h2>1. 无克隆基础测试（25 题主方向）</h2>
+            <h2>1. 评测三轨道实际进度</h2>
             <ul>
-              <li><strong>无参考音调用</strong>：全程 <code>reference_audio=null</code>，不采集、不上传、不展示任何个人克隆声音。</li>
-              <li><strong>25 题基础集</strong>：取自冻结题库 <code>cases.jsonl</code> 中无需参考音的 6 类共 25 题（清晰度 5、断句情绪 5、口播 3、数字 4、数学 4、中英混合 4）。</li>
-              <li><strong>旧方案边界</strong>：题库中的 4 条 <code>clone</code> 题仅作为旧方案记录保留，本轮无克隆基础测<strong>暂不评分</strong>。</li>
+              <li><strong>AI 抽检（已完成 5 条/批）</strong>：由 AI 模型 <code>gemini-4-neon</code> 对每个可听批次的 5 条代表句直接听审，用于尽早发现漏字、公式错读、截断或配乐幻觉；不可外推至全 25 题，不替代 ASR 或人工盲听。</li>
+              <li><strong>自动转写评分（待运行）</strong>：<strong>待运行：SenseVoice / Qwen3-ASR 对照，Whisper 备选</strong>；尚未启动跑分，后续评分将仅使用原始无损 WAV（不用发布用 MP3）。</li>
+              <li><strong>人工盲听（未开展）</strong>：当前未开展正式人工盲听；站内现有的具名 A/B 试听<strong>不算人工盲听</strong>，独立匿名盲听模式列入下一阶段计划。</li>
             </ul>
           </article>
 
           <article class="method-card">
-            <h2>2. 官方音色、随机声线与仅克隆严格分列</h2>
+            <h2>2. 三种无克隆模式与硬件分列</h2>
             <ul>
-              <li><strong>官方预设音色</strong>：使用各项目官方发布的固定命名预设音色（如 Qwen3-TTS CustomVoice、Kokoro-82M、CosyVoice-300M-SFT），按语言标注中文适用范围。</li>
-              <li><strong>无参考设计/随机声线</strong>：如 VoxCPM2 Voice Design、ChatTTS 随机声线等，冻结 seed 单列展示，不冒充官方命名 speaker。</li>
-              <li><strong>仅克隆模型</strong>：如 IndexTTS、F5-TTS、GLM-TTS 等明确标「不支持」，绝不使用官方 <code>example.wav</code> 伪装非克隆。</li>
+              <li><strong>官方预设音色（<code>official_preset</code>）</strong>：使用官方固定命名 speaker（Qwen3-TTS 0.6B/1.7B、CosyVoice-300M-SFT、Kokoro-82M、Libra-TTS 0.3B）；CosyVoice <code>粤语女</code>单标 <code>zh-yue</code>，不纳入普通话横排。</li>
+              <li><strong>无参考音色设计（<code>reference_free_design</code>）</strong>：如 VoxCPM2 VoiceDesign，使用固定文本描述 + 冻结 <code>seed=20261215</code>，不编造官方音色名。</li>
+              <li><strong>无参考随机声线（<code>reference_free_random</code>）</strong>：如 VibeVoice-1.5B（实测为社区 Transformers 转换版 <code>vibevoice/VibeVoice-1.5B-hf</code>），源码核实无隐藏参考音，冻结 seed 单列。</li>
             </ul>
           </article>
 
           <article class="method-card">
-            <h2>3. 完整性、双 ASR 与资源防污染</h2>
+            <h2>3. 缺陷隔离、许可暂缓与待测透明</h2>
             <ul>
-              <li><strong>生成成功 ≠ 读对</strong>：长短口播须经转写核查与人工听审确认无漏句、复读或截断；未完成评分核验时仅提供试听与运行事实。</li>
-              <li><strong>双 ASR 与槽位</strong>：中文主值 Paraformer-zh、核验与英文 WER 采用 Whisper-large-v3；数字/数学按顺序敏感槽位白名单 + 20% 确定性抽检。</li>
-              <li><strong>单题保护与 GPU 监控</strong>：单题超时保护 + 跑前/跑中持续监控 GPU0 外部进程；检测到外部争抢的受扰题单独标注，不作为干净资源值入榜。</li>
+              <li><strong>MOSS-TTS Local v1.5（缺陷隔离）</strong>：测试脚本将双声道输出拼接导致音频重复（非模型自身重复），整批隔离、零公开音频、不计排名；修复已通过离线测试，待真实 GPU 验证。</li>
+              <li><strong>OmniVoice（许可暂缓）</strong>：主干 Apache-2.0，但内置声学编解码器采用 Boson Higgs Audio 2 Community License（Meta Llama 3 衍生），条款复核完成前暂缓公开音频。</li>
+              <li><strong>待测与阻断如实记录</strong>：M5-TTS、Ming-3.0-tts、MOSS-VoiceGenerator、BlueMagpie-TTS-v2（HF 受限）、Step-Audio-TTS-3B（内置参考条件预设独立协议）均如实标注未运行原因。</li>
             </ul>
           </article>
 
           <article class="method-card">
-            <h2>4. 缺失口径与 Top N 海报门槛</h2>
+            <h2>4. 许可来源与 Top N 海报门槛</h2>
             <ul>
-              <li><code>未测</code>、<code>不支持</code>、<code>运行失败</code>、<code>拒答</code> 四类状态严格分开，绝不统一写 N/A 或按 0 分排序。</li>
-              <li>仓库元信息、官方音色列表与实测得分分离展示；推理框架（Sherpa-ONNX）与在线闭源接口（Edge-TTS）不进入开放权重模型榜。</li>
-              <li>单维 Top N 海报仅在同协议下有效可比较配置 <strong>≥ 3</strong> 时开放导出。</li>
+              <li>代码、权重与内置 Codec 许可均按核查结果分列记录于各模型详情的「测试与来源」中；本站不为第三方生成音频附加统一再授权许可。</li>
+              <li>推理框架（Sherpa-ONNX）、闭源在线接口（Edge-TTS）与仅克隆模型明确不进入无克隆开放权重模型榜。</li>
+              <li>单维 Top N 海报仅在同协议下已完成正式评分的有效配置 <strong>≥ 3</strong> 时开放（当前为 0，保持禁用）。</li>
             </ul>
           </article>
         </div>
@@ -1975,7 +2278,7 @@ function renderMethodology() {
       <div class="container suite-browser">
         <div class="section-header-row">
           <h2 class="section-title">v1-mini 公开题库预览</h2>
-          <span class="tag-chip tag-chip--blue tabular">本轮无克隆基础集 ${state.nonCloneCases.length || 25} 题 · 题库 SHA256 ${V1_MINI_CASES_SHA256.slice(0, 12)}</span>
+          <span class="tag-chip tag-chip--blue tabular">无克隆基础集 ${state.nonCloneCases.length || 25} 题 · SHA256 ${V1_MINI_CASES_SHA256.slice(0, 12)}</span>
         </div>
 
         <div class="category-pills" role="group" aria-label="按分类浏览公开题库" style="margin-top:16px;">
@@ -2000,8 +2303,8 @@ function renderMethodology() {
                     (c) => `
                       <article class="case-item">
                         <div class="case-item-head">
-                          <span class="case-id-code">${escapeHtml(c.id)}</span>
-                          <span class="tag-chip ${c.category === 'clone' ? 'tag-chip--tool' : ''}">${escapeHtml(c.category === 'clone' ? 'clone · 旧方案暂不评分' : c.category)}</span>
+                          <span class="case-id-code">${escapeHtml(getCategoryShortLabel(c.category))}</span>
+                          <span class="tag-chip ${c.category === 'clone' ? 'tag-chip--tool' : ''}">${escapeHtml(c.id)}${c.category === 'clone' ? ' · 旧方案暂不评分' : ''}</span>
                         </div>
                         <p class="case-item-text">${escapeHtml(c.text)}</p>
                         ${c.notes ? `<p class="case-item-notes">观察点：${escapeHtml(c.notes)}</p>` : ''}
@@ -2035,17 +2338,35 @@ function bindCompareBarEvents() {
       if (next !== state.abMode) {
         state.abMode = next;
         renderCurrentRoute({ keepScroll: true });
-        announce(next === 'voices' ? '已切换至官方音色同题对听' : '已切换至跨模型 25 题视图');
+        announce(next === 'voices' ? '已切换至同模型多音色对比' : '已切换至跨模型同题对比');
       }
+    });
+  });
+
+  document.querySelectorAll('[data-ab-voice-batch]').forEach((sel) => {
+    sel.addEventListener('change', (e) => {
+      state.compareVoiceConfigId = e.target.value;
+      const validCases = getMultiVoiceCasesForConfig(state.compareVoiceConfigId);
+      if (validCases.length > 0 && !validCases.includes(state.compareVoiceCaseId)) {
+        state.compareVoiceCaseId = validCases[0];
+      }
+      const voices = getPlayableVoicesForConfigCase(state.compareVoiceConfigId, state.compareVoiceCaseId);
+      state.compareVoiceA = voices[0] || '';
+      state.compareVoiceB = voices[1] || voices[0] || '';
+      renderCurrentRoute({ keepScroll: true });
     });
   });
 
   document.querySelectorAll('[data-ab-voice-case]').forEach((sel) => {
     sel.addEventListener('change', (e) => {
       state.compareVoiceCaseId = e.target.value;
-      state.caseTextExpanded = false;
+      const voices = getPlayableVoicesForConfigCase(state.compareVoiceConfigId, state.compareVoiceCaseId);
+      if (!voices.includes(state.compareVoiceA)) state.compareVoiceA = voices[0] || '';
+      if (!voices.includes(state.compareVoiceB) || state.compareVoiceB === state.compareVoiceA) {
+        state.compareVoiceB = voices.find((v) => v !== state.compareVoiceA) || voices[0] || '';
+      }
       renderCurrentRoute({ keepScroll: true });
-      announce(`已切换官方音色对听题号为 ${state.compareVoiceCaseId}`);
+      announce('已切换同模型多音色对比文本');
     });
   });
 
@@ -2063,16 +2384,15 @@ function bindCompareBarEvents() {
       state.compareVoiceA = state.compareVoiceB;
       state.compareVoiceB = tmp;
       renderCurrentRoute({ keepScroll: true });
-      announce('已交换 A 与 B 官方音色');
+      announce('已交换音色 A 与音色 B');
     });
   });
 
   document.querySelectorAll('[data-ab-case]').forEach((sel) => {
     sel.addEventListener('change', (e) => {
       state.selectedCaseId = e.target.value;
-      state.caseTextExpanded = false;
       renderCurrentRoute({ keepScroll: true });
-      announce(`已切换同题比较题目为 ${state.selectedCaseId}`);
+      announce('已切换对比文本');
     });
   });
 
@@ -2090,21 +2410,7 @@ function bindCompareBarEvents() {
       state.compareModelA = state.compareModelB;
       state.compareModelB = tmp;
       renderCurrentRoute({ keepScroll: true });
-      announce('已交换 A 与 B 对比模型');
-    });
-  });
-
-  document.querySelectorAll('[data-toggle-case-text]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.caseTextExpanded = !state.caseTextExpanded;
-      renderCurrentRoute({ keepScroll: true });
-    });
-  });
-
-  document.querySelectorAll('[data-toggle-home-preview]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.homePreviewOpen = !state.homePreviewOpen;
-      renderCurrentRoute({ keepScroll: true });
+      announce('已交换模型 A 与模型 B');
     });
   });
 }
@@ -2128,31 +2434,6 @@ function bindRovingTabs() {
   });
 }
 
-function syncHeroWaveControls(diag) {
-  const pauseBtn = document.getElementById('wave-pause-btn');
-  const noteEl = document.getElementById('wave-status-note');
-
-  if (pauseBtn) {
-    pauseBtn.textContent = diag.paused ? '继续动效' : '暂停动效';
-    pauseBtn.setAttribute('aria-label', diag.paused ? '继续装饰声波动效' : '暂停装饰声波动效');
-  }
-
-  if (noteEl) {
-    const modeNote = diag.reducedMotion && diag.paused
-      ? '已遵循系统减弱动态设置（静止态），可点击「继续动效」开启；装饰视觉，非真实音频输出。'
-      : diag.paused
-        ? '装饰声波已暂停；仅作视觉装饰，非真实音频输出。'
-        : '装饰性光学声波视觉，非模型真实音频输出。';
-    const fallbackBadge =
-      diag.backend === 'canvas2d'
-        ? '<span class="wave-fallback-badge">兼容渲染</span>'
-        : diag.backend === 'unavailable'
-          ? '<span class="wave-fallback-badge">画布不可用</span>'
-          : '';
-    noteEl.innerHTML = `${modeNote}${fallbackBadge}`;
-  }
-}
-
 function mountWaveEngine(canvasId, mode, modelSlug = null) {
   destroyActiveWave();
   const canvas = document.getElementById(canvasId);
@@ -2165,40 +2446,7 @@ function mountWaveEngine(canvasId, mode, modelSlug = null) {
     mode,
     modelSlug,
     forceFallback2D,
-    onStateChange: (diag) => {
-      if (mode === 'hero') syncHeroWaveControls(diag);
-    },
   });
-
-  if (state.wavePaused === true && !activeWaveEngine.userPaused) {
-    activeWaveEngine.pause();
-  } else if (state.wavePaused === false && activeWaveEngine.userPaused) {
-    activeWaveEngine.resume();
-  }
-
-  if (mode === 'hero') {
-    syncHeroWaveControls(activeWaveEngine.getDiagnostics());
-
-    const pauseBtn = document.getElementById('wave-pause-btn');
-    if (pauseBtn) {
-      pauseBtn.addEventListener('click', () => {
-        if (!activeWaveEngine) return;
-        activeWaveEngine.togglePause();
-        state.wavePaused = activeWaveEngine.userPaused;
-        announce(state.wavePaused ? '声波动效已暂停' : '声波动效已继续');
-      });
-    }
-
-    const infoBtn = document.getElementById('wave-info-btn');
-    const infoPopover = document.getElementById('wave-info-popover');
-    if (infoBtn && infoPopover) {
-      infoBtn.addEventListener('click', () => {
-        state.waveInfoOpen = !state.waveInfoOpen;
-        infoPopover.hidden = !state.waveInfoOpen;
-        infoBtn.setAttribute('aria-expanded', String(state.waveInfoOpen));
-      });
-    }
-  }
 }
 
 function renderCurrentRoute({ keepScroll = false } = {}) {
@@ -2255,9 +2503,12 @@ window.__TTS_BENCH_DEBUG__ = {
     nonCloneCasesCount: state.nonCloneCases.length,
     catalogCount: getCatalogModels().length,
     officialVoicesCount: getAllOfficialVoices().length,
+    loadedBatchesCount: state.runs ? state.runs.batches.length : 0,
     nonCloneSamplesCount: state.runs ? state.runs.samples.length : 0,
+    playableConfigsCount: getPlayableConfigs().length,
     abMode: state.abMode,
     selectedCaseId: state.selectedCaseId,
+    compareVoiceConfigId: state.compareVoiceConfigId,
     compareVoiceCaseId: state.compareVoiceCaseId,
     compareVoiceA: state.compareVoiceA,
     compareVoiceB: state.compareVoiceB,
@@ -2266,8 +2517,15 @@ window.__TTS_BENCH_DEBUG__ = {
     lbView: state.lbView,
     lbMetric: state.lbMetric,
     lbCondition: state.lbCondition,
+    lbVoiceMode: state.lbVoiceMode,
+    hasWavePauseBtn: Boolean(document.getElementById('wave-pause-btn')),
+    hasWaveInfoBtn: Boolean(document.getElementById('wave-info-btn')),
     lbVisibleConfigIds: (state.snapshot ? state.snapshot.configs : [])
-      .filter((cfg) => state.lbCondition === 'all' || cfg.conditionId === state.lbCondition)
+      .filter(
+        (cfg) =>
+          (state.lbCondition === 'all' || cfg.conditionId === state.lbCondition) &&
+          (state.lbVoiceMode === 'all' || cfg.voiceMode === state.lbVoiceMode)
+      )
       .map((cfg) => cfg.id),
     audio: {
       trackId: audioCtrl.trackId,

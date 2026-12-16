@@ -180,15 +180,33 @@ class BuildAndGateTests(unittest.TestCase):
             dist = Path(tmp) / "dist"
             manifest = bd.build_dist(REPO_ROOT, dist)
             self.assertTrue(manifest["gate_audit"]["passed"])
-            self.assertEqual(manifest["audio_files_count"], 39)
+            self.assertEqual(manifest["audio_files_count"], 262)
             self.assertEqual(manifest["active_nonclone_cases"], 25)
+            self.assertEqual(manifest["catalog_models_count"], 23)
             self.assertTrue((dist / "public/index.html").is_file())
             self.assertTrue((dist / "public/tts/index.html").is_file())
-            self.assertTrue((dist / "public/tts/data/runs/nonclone-kokoro-82m.json").is_file())
+            expected_manifests = [
+                "nonclone-kokoro-82m.json",
+                "nonclone-qwen3-0.6b-gpu0.json",
+                "nonclone-qwen3-1.7b-gpu0.json",
+                "nonclone-cosyvoice-300m-sft-gpu2.json",
+                "nonclone-kokoro-82m-gpu2.json",
+                "nonclone-libra-tts-0.3b-gpu2.json",
+                "nonclone-voxcpm2-voicedesign-gpu3.json",
+                "nonclone-vibevoice-1.5b-native-gpu3.json",
+            ]
+            for mf in expected_manifests:
+                self.assertTrue((dist / "public/tts/data/runs" / mf).is_file(), f"Missing manifest {mf}")
+            cpu_mp3s = list((dist / "public/tts/audio/nonclone-p1/kokoro-82m").glob("*.mp3"))
+            gpu_mp3s = list((dist / "public/tts/audio/nonclone-gpu-20261216").rglob("*.mp3"))
+            self.assertEqual(len(cpu_mp3s), 39)
+            self.assertEqual(len(gpu_mp3s), 223)
+            all_mp3_names = [p.as_posix().lower() for p in (dist / "public/tts/audio").rglob("*.mp3")]
+            self.assertFalse(any("moss" in n or "omnivoice" in n for n in all_mp3_names))
 
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
-            self.assertEqual(res["official_voices_verified_pairs"], 65)
+            self.assertEqual(res["official_voices_verified_pairs"], 78)
 
             # Tampering with a built file without updating checksums fails
             (dist / "public/index.html").write_text("tampered", encoding="utf-8")
@@ -207,7 +225,7 @@ class BuildAndGateTests(unittest.TestCase):
             shutil.rmtree(repo)
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
-            self.assertEqual(res["official_voices_verified_pairs"], 65)
+            self.assertEqual(res["official_voices_verified_pairs"], 78)
 
     def test_authorized_official_preset_and_design_batches_and_standalone_verify_dist(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -242,7 +260,7 @@ class BuildAndGateTests(unittest.TestCase):
             shutil.rmtree(repo)
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
-            self.assertEqual(res["official_voices_verified_pairs"], 65)
+            self.assertEqual(res["official_voices_verified_pairs"], 78)
 
     def test_verify_dist_rejects_tampered_manifest_even_when_checksums_are_recomputed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -381,6 +399,50 @@ class BuildAndGateTests(unittest.TestCase):
             with self.assertRaises(bd.BuildGateError) as ctx2:
                 bd.build_dist(repo, Path(tmp) / "dist")
             self.assertIn("Hardcoded domain-root", str(ctx2.exception))
+
+    def test_model_judge_audit_items_match_same_batch_default_voice_mp3_hashes(self) -> None:
+        """Guard against cross-batch hash reuse: every direct-listen judge item must match its own batch sample."""
+        runs_dir = REPO_ROOT / "data/runs"
+        checked_manifests = 0
+        checked_items = 0
+        for manifest_path in sorted(runs_dir.glob("*.json")):
+            batch = json.loads(manifest_path.read_text(encoding="utf-8"))
+            audit = batch.get("model_judge_audit")
+            if not audit:
+                continue
+            checked_manifests += 1
+            self.assertEqual(audit.get("auditor_type"), "model", f"{manifest_path.name}: auditor_type must be 'model'")
+            self.assertEqual(audit.get("auditor_model_id"), "gemini-4-neon", f"{manifest_path.name}: auditor_model_id must be 'gemini-4-neon'")
+            self.assertRegex(str(audit.get("audited_date") or ""), r"^2026-12-1[56]$", f"{manifest_path.name}: invalid audited_date")
+            items = audit.get("items") or []
+            self.assertGreater(len(items), 0, f"{manifest_path.name}: empty model_judge_audit.items")
+            default_voice = batch.get("default_voice")
+            self.assertTrue(default_voice, f"{manifest_path.name}: missing default_voice")
+            samples_by_vc = {
+                (s["voice_id"], s["case_id"]): s
+                for s in batch.get("samples", [])
+            }
+            for item in items:
+                checked_items += 1
+                cid = item.get("case_id")
+                prefix = str(item.get("mp3_sha256_prefix") or "")
+                self.assertRegex(prefix, r"^[0-9a-f]{8,64}$", f"{manifest_path.name}/{cid}: bad mp3_sha256_prefix {prefix!r}")
+                key = (default_voice, cid)
+                self.assertIn(key, samples_by_vc, f"{manifest_path.name}: judge item {key} missing from batch samples")
+                actual_sha = samples_by_vc[key]["mp3_sha256"]
+                self.assertTrue(
+                    actual_sha.startswith(prefix),
+                    f"{manifest_path.name}/{cid}: cross-batch hash mismatch (judge prefix={prefix}, same-batch sample={actual_sha[:12]})",
+                )
+        self.assertEqual(checked_manifests, 7)
+        self.assertEqual(checked_items, 35)
+
+        # Ensure app.js never fabricates auditor_model_id or audited_date fallbacks on unknown records
+        app_js = (REPO_ROOT / "site/js/app.js").read_text(encoding="utf-8")
+        self.assertNotIn("audit.auditor_model_id || 'gemini-4-neon'", app_js)
+        self.assertNotIn("audit.audited_date || batch.generated_at", app_js)
+        self.assertIn("audit.auditor_model_id || '未记录'", app_js)
+        self.assertIn("audit.audited_date || null", app_js)
 
 
 class CloudflarePagesRestClientTests(unittest.TestCase):
