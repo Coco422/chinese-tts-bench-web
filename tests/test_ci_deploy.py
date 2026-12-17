@@ -110,6 +110,19 @@ class Blake3AndHashTests(unittest.TestCase):
             actual = cfd.blake3_digest(payload, 32).hex()
             self.assertEqual(actual, expected_hex, f"BLAKE3 mismatch at len={length}")
 
+    def test_batch_hashes_match_serial_in_manifest_order(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [Path(tmp) / f"{n:02}.mp3" for n in range(34)]
+            for n, path in enumerate(paths):
+                path.write_bytes(bytes([n]) * (n * 38 + 1))
+            assets = cfd.collect_dist_assets(Path(tmp))
+            self.assertEqual([a["hash"] for a in assets], [
+                cfd.cf_pages_asset_hash(p.read_bytes(), p.suffix) for p in paths
+            ])
+            for path, asset in zip(paths, assets, strict=True):
+                self.assertEqual(asset["size"], path.stat().st_size)
+                self.assertEqual(asset["b64_size"], len(cfd.base64.b64encode(path.read_bytes())))
+
     def test_cf_pages_asset_hash_includes_extension_and_truncates_to_32_hex(self) -> None:
         h_html = cfd.cf_pages_asset_hash(b"hello", ".html")
         h_css = cfd.cf_pages_asset_hash(b"hello", ".css")
@@ -180,12 +193,18 @@ class BuildAndGateTests(unittest.TestCase):
             dist = Path(tmp) / "dist"
             manifest = bd.build_dist(REPO_ROOT, dist)
             self.assertTrue(manifest["gate_audit"]["passed"])
-            self.assertEqual(manifest["audio_files_count"], 262)
+            self.assertEqual(manifest["audio_files_count"], 594)
             self.assertEqual(manifest["active_nonclone_cases"], 25)
-            self.assertEqual(manifest["catalog_models_count"], 23)
+            self.assertEqual(manifest["catalog_models_count"], 26)
             self.assertTrue((dist / "public/index.html").is_file())
             self.assertTrue((dist / "public/tts/index.html").is_file())
             expected_manifests = [
+                "nonclone-moss-tts.json",
+                "nonclone-m5-tts.json",
+                "nonclone-ming-3.0-tts.json",
+                "nonclone-qwen3-voicedesign.json",
+                "nonclone-moss-voicegenerator.json",
+                "nonclone-longcat-audiodit.json",
                 "nonclone-kokoro-82m.json",
                 "nonclone-qwen3-0.6b-gpu0.json",
                 "nonclone-qwen3-1.7b-gpu0.json",
@@ -202,11 +221,17 @@ class BuildAndGateTests(unittest.TestCase):
             self.assertEqual(len(cpu_mp3s), 39)
             self.assertEqual(len(gpu_mp3s), 223)
             all_mp3_names = [p.as_posix().lower() for p in (dist / "public/tts/audio").rglob("*.mp3")]
-            self.assertFalse(any("moss" in n or "omnivoice" in n for n in all_mp3_names))
+            self.assertFalse(any("omnivoice" in n for n in all_mp3_names))
+            extended = dist / "public/tts/audio/nonclone-extended-20261216"
+            self.assertEqual(len(list(extended.rglob("*.mp3"))), 332)
+            moss = [n for n in all_mp3_names if "moss" in n]
+            self.assertEqual(len(moss), 50)
+            self.assertTrue(all("/nonclone-extended-20261216/moss-" in n for n in moss))
+            self.assertFalse(any("moss-tts-local-v1.5-native-base25-gpu2" in n for n in all_mp3_names))
 
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
-            self.assertEqual(res["official_voices_verified_pairs"], 78)
+            self.assertEqual(res["official_voices_verified_pairs"], 169)
 
             # Tampering with a built file without updating checksums fails
             (dist / "public/index.html").write_text("tampered", encoding="utf-8")
@@ -225,7 +250,7 @@ class BuildAndGateTests(unittest.TestCase):
             shutil.rmtree(repo)
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
-            self.assertEqual(res["official_voices_verified_pairs"], 78)
+            self.assertEqual(res["official_voices_verified_pairs"], 169)
 
     def test_authorized_official_preset_and_design_batches_and_standalone_verify_dist(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -260,7 +285,7 @@ class BuildAndGateTests(unittest.TestCase):
             shutil.rmtree(repo)
             res = bd.verify_dist_artifact(dist)
             self.assertEqual(res["status"], "artifact_verified")
-            self.assertEqual(res["official_voices_verified_pairs"], 78)
+            self.assertEqual(res["official_voices_verified_pairs"], 169)
 
     def test_verify_dist_rejects_tampered_manifest_even_when_checksums_are_recomputed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -400,6 +425,30 @@ class BuildAndGateTests(unittest.TestCase):
                 bd.build_dist(repo, Path(tmp) / "dist")
             self.assertIn("Hardcoded domain-root", str(ctx2.exception))
 
+    def test_asr_coverage_and_default_voice_denominators(self) -> None:
+        seen = set()
+        for path in (REPO_ROOT / "data/runs").glob("*.json"):
+            batch = json.loads(path.read_text(encoding="utf-8"))
+            base = [s for s in batch["samples"] if s["suite_role"] == "base25_default_voice"]
+            self.assertEqual(len(base), 25)
+            self.assertEqual(len({s["case_id"] for s in base}), 25)
+            self.assertFalse(batch.get("ranked"))
+            for sample in batch["samples"]:
+                self.assertNotIn(sample["wav_sha256"], seen)
+                seen.add(sample["wav_sha256"])
+                self.assertEqual(set(sample["asr"]), {"sv", "qw"})
+            diagnostics = batch["diagnostics"]
+            self.assertEqual(len(diagnostics["metrics"]), 14)
+            for key, rate in diagnostics["metrics"].items():
+                engine, category, field = key.split("_")
+                results = [s["asr"][engine][field] for s in base if s["category"] == category]
+                if field == "slots":
+                    results = [(sum(r.values()), len(r)) for r in results]
+                num, den = map(sum, zip(*results))
+                self.assertEqual(diagnostics["counts"][key], [num, den])
+                self.assertEqual(round(100 * num / den, 2), rate)
+        self.assertEqual(len(seen), 594)
+
     def test_model_judge_audit_items_match_same_batch_default_voice_mp3_hashes(self) -> None:
         """Guard against cross-batch hash reuse: every direct-listen judge item must match its own batch sample."""
         runs_dir = REPO_ROOT / "data/runs"
@@ -434,8 +483,8 @@ class BuildAndGateTests(unittest.TestCase):
                     actual_sha.startswith(prefix),
                     f"{manifest_path.name}/{cid}: cross-batch hash mismatch (judge prefix={prefix}, same-batch sample={actual_sha[:12]})",
                 )
-        self.assertEqual(checked_manifests, 7)
-        self.assertEqual(checked_items, 35)
+        self.assertEqual(checked_manifests, 12)
+        self.assertEqual(checked_items, 55)
 
         # Ensure app.js never fabricates auditor_model_id or audited_date fallbacks on unknown records
         app_js = (REPO_ROOT / "site/js/app.js").read_text(encoding="utf-8")

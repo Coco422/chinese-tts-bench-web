@@ -39,7 +39,7 @@
   "gpu0_contended": false,
   "scored": false,
   "ranked": false,
-  "scoring_note": "本批为 RTX 3090 (GPU3) 单 seed 20261215 原生无参考随机声线（reference_free_random）实跑（25/25），实测权重为 Transformers 转换版 vibevoice/VibeVoice-1.5B-hf；尚未执行双 ASR 与人工盲听评分，不参与排名。",
+  "scoring_note": "双 ASR 已完成。自动诊断仅基于默认声线 25 题，人工听审和读法裁决待完成，暂不排名。",
   "resource_caveat": "RTX 3090 24GB (GPU3) 单卡串行无争抢实测，PyTorch 峰值显存分配 5.24 GB，中位 RTF 1.9161×（24 kHz）。",
   "completeness_findings": [
     "Model Judge 5 题全逐字抽检：clarity-01/number-01/math-01/mixed-01 4 条短句均出现明显背景钢琴/轻音乐配乐幻觉；",
@@ -172,7 +172,23 @@
       "wav_sha256": "7e0cd928e261dd8dd900bc2527a48ce081cbf00450b87d65e86872b609c1e697",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-clarity-02",
@@ -209,7 +225,23 @@
       "wav_sha256": "d08d7eb014e8e215ecb53b9437a9cba1c262d072eba63c429b183893bdada728",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把它钉进去，但力道不够，钉了好几下，怕是钉住。",
+          "han": [
+            2,
+            34
+          ]
+        },
+        "qw": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把它钉进去，但力道不够，钉了好几下，煞是钉住。",
+          "han": [
+            2,
+            34
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-clarity-03",
@@ -246,7 +278,23 @@
       "wav_sha256": "81b2bccda8a6c696c9d60e2c7d5a50a0bf5b6d56482cef3ade538649c8cad9b2",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "她从小就长得高，大学毕业后身高已经接近1.7米，穿上那条长裙显得格外修长。",
+          "han": [
+            2,
+            33
+          ]
+        },
+        "qw": {
+          "text": "他从小就长得高，大学毕业后，身高已经接近一米七，穿上那条长裙，显得格外修长。",
+          "han": [
+            1,
+            33
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-clarity-04",
@@ -283,7 +331,23 @@
       "wav_sha256": "6c4778163a1696e078caeeb0a167dcc2c47403a9ed1005d3d2487782bed8ff51",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "我把那份报告重新整理了一遍，重点标注的供电数据。",
+          "han": [
+            3,
+            22
+          ]
+        },
+        "qw": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-clarity-05",
@@ -320,7 +384,23 @@
       "wav_sha256": "387e3036d6f20ac2adc980f9a1f42157d1d3d13b9cc0e27381af04e90473b178",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        },
+        "qw": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-prosody-01",
@@ -357,7 +437,23 @@
       "wav_sha256": "b737bb0d1eae786fc45db8d18a6433d09204ba90e1bf701bc45a48ab434e7fb3",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "不哥，你刚才说的那件事真的做了。",
+          "han": [
+            3,
+            15
+          ]
+        },
+        "qw": {
+          "text": "不是不是，你刚才说的那件事，你真的做了？",
+          "han": [
+            4,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-prosody-02",
@@ -394,7 +490,23 @@
       "wav_sha256": "b0364242a2896d969c31ce4d39b7252a1a30def92610149865784ae92922ff6c",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "别急，慢慢来，我隔你没关系的。",
+          "han": [
+            1,
+            12
+          ]
+        },
+        "qw": {
+          "text": "别急，慢慢来，我隔你没关系的。",
+          "han": [
+            1,
+            12
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-prosody-03",
@@ -431,7 +543,23 @@
       "wav_sha256": "972d690b1ea6dcc075b43b81664c110a7cc81b9066b1c1a5c6bd0b048af6489e",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "所以说这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        },
+        "qw": {
+          "text": "所以说，这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-prosody-04",
@@ -468,7 +596,23 @@
       "wav_sha256": "58eef368377e4e5ba08a0b3d490b5ba4798cdf8a4810396a357d1eaf0bd5f375",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "他这个人啊说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        },
+        "qw": {
+          "text": "他这个人啊，说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-prosody-05",
@@ -505,7 +649,23 @@
       "wav_sha256": "ac8c9d05613f5dbd213c25b96690625020420157568beffc028b5b1a699e8c51",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "真的假的，你既然紧去，那你昨晚干什么了？",
+          "han": [
+            2,
+            17
+          ]
+        },
+        "qw": {
+          "text": "真的假的？你竟然敢去？那你昨晚干什么了？",
+          "han": [
+            1,
+            17
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-narration-01",
@@ -542,7 +702,23 @@
       "wav_sha256": "fc1efa78c35ed05fd35352984e4c94dbcdddb1f0382e82f7730e518772ad6bfa",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前，他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动，他想起来公司楼下有家面馆。之前路过几次，一直子进去，今天刚好没有什么要赶的事。他按了电梯，决定先去吃碗面，别的回头再说，夜馆不大，靠窗有几张空桌，他随便找了一张，坐下来把手机翻了面，放在桌上，等面上来。",
+          "han": [
+            3,
+            177
+          ]
+        },
+        "qw": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前，他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次，一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃碗面，别的回头再说。面馆不大，靠窗有几张空桌，他随便找了一张，坐下来把手机翻了面，放在桌上等面上来。",
+          "han": [
+            1,
+            177
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-narration-02",
@@ -579,7 +755,23 @@
       "wav_sha256": "4e78916ccbe89b4453e855bd36491d8f182cd218f7f1ce3f77ee21bbc4d09781",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼地录音片段听起来机械而不连贯。进入90年代，统计方法开始被引入系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累。主流系统在日常句子上的清晰度已经接近真人朗读的水平，但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可改。",
+          "han": [
+            4,
+            176
+          ]
+        },
+        "qw": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入九十年代，统计方法开始被引入，系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累，主流系统在日常句子上的清晰度已经接近真人朗读的水平，但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可感。",
+          "han": [
+            0,
+            176
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-narration-03",
@@ -616,7 +808,23 @@
       "wav_sha256": "39a2933f85ce790cd85bf21a5d7693d90c6b22e46d9a54b74c22d268dea2ca76",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "在开始做一件事之前，先把问题本身看清楚，往往比把方案设计的完美更重要。这听起来像废话，但在实际工作中，很多团队确实跳过了这一步。我见过一种很常见的情况，产品经理拿到用户反馈，说，用户觉得页面太复杂，团队立刻开始讨论要不要把导航栏改成折叠的。或者把功能入口减少一半，两周之后做出来AB测试上线效果一般，再去访谈用户才发现他们说的复杂，不是指功能多，而是指他们不知道从哪里找到自己常用的那个功能。这是一个定位问题，不是数量问题。所以问题定义这件事，核心是要分清楚用户描述的是症状和原因。用户说系统太慢，可能是因为加载慢，也可能是因为他们要点击5次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为北响应又点了一次。这三种情况对应的解载完全不同。还有一类问题，表面上是功能缺失，实际上是流程设计的问题。比如用户说我们需要一个批量导出功能，但真正的场景是他们每个月末要把数据整理成报表发给管理层。而这件事的瓶颈不在于导出，而在于数据本身不干净。每次导出之后还要手动处理很久。如果只做了导出功能，用户会说谢谢，但他们的问题其实且解决，那怎么把问题看清楚。有几个我觉得比较实用的做法。第一，直接观察用户怎么操作，而不是听他们描述用户在描述问题的时候，会不自觉的加入他们自己对解决方案的预设观察。操作过程可以看到，他们在哪里停下来，想了很久，在哪里做了多次重试，在哪里绕开了系统提供的路径，自己想办法。这些地方往往就是真正的问题所在。第二，把问题陈述里的解决方案剥掉，我们需要一个搜索功能，把搜索功能拨掉，剩下的是什么，使用户找不到他们想要的内容，这才是问题。搜索是一种可能的解撒，但不是唯一的解撒，说不定更好的做法是改进分类结构，或者在合适的位置接一个推荐入口。第三，问这，然后呢，用户完成这个操作之后会做什么？他们真正的目标是什么？有时候一个功能的使用，只是整条工作流理的一个环节。如果只优化这个环节，而前后两端还是断的，用户体验的改善会非常有限。这些方法不复杂，难的是在已经有了一个看起来合理的方案之后，还愿意停下来问一句，我们解决的是不是正确的问题，尤其是在有时间压力的时候，这一步很容易被跳过，但跳过这一步的代价通常比多花一两天，弄清楚赠题我要高得多。",
+          "han": [
+            17,
+            850
+          ]
+        },
+        "qw": {
+          "text": "在开始做一件事之前，先把问题本身看清楚，往往比把方案设计的完美更重要。这听起来像废话，但在实际工作中，很多团队确实跳过了这一步。我见过一种很常见的情况：产品经理拿到用户反馈说用户觉得页面太复杂，团队立刻开始讨论要不要把导航栏改成折叠的，或者把功能入口减少一半。两周之后做出来 A/B 测试上线，效果一般，再去访谈用户，才发现他们说的复杂不是指功能多，而是指他们不知道从哪里找到自己常用的那个功能。这是一个定位问题，不是数量问题。所以问题定义这件事，核心是要分清楚用户描述的是症状和原因。用户说系统太慢，可能是因为加载慢，也可能是因为他们要点击五次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应又点了一次。这三种情况对应的加载完全不同。还有一类问题，表面上是功能缺失，实际上是流程设计的问题。比如用户说我们需要一个批量导出功能，但真正的场景是他们每个月末要把数据整理成报表发给管理层，而这件事的瓶颈不在于导出，而在于数据本身不干净，每次导出之后还要手动处理很久。如果只做了导出功能，用户会说谢谢，但他们的问题其实没解决。那怎么把问题看清楚？有几个我觉得比较实用的做法。第一，直接观察用户怎么操作，而不是听他们描述。用户在描述问题的时候，会不自觉的加入他们自己对解决方案的预设观察。操作过程可以看到，他们在哪里停下来想了很久，在哪里做了多次重试，在哪里绕开了系统提供的路径，自己想办法。这些地方往往就是真正的问题所在。第二，把问题陈述里的解决方案剥掉，我们需要一个搜索功能，把搜索功能剥掉，剩下的是什么？是用户找不到他们想要的内容，这才是问题。搜索是一种可能的解撒，但不是唯一的解撒。说不定更好的做法是改进分类结构，或者在合适的位置接一个推荐入口。第三，问这，然后呢？用户完成这个操作之后会做什么？他们真正的目标是什么？有时候一个功能的使用只是整条工作流里的一个环节，如果只优化这个环节，而前后两端还是断的，用户体验的改善会非常有限。这些方法不复杂，难的是在已经有了一个看起来合理的方案之后，还愿意停下来问一句。我们解决的是不是正确的问题？尤其是在有时间压力的时候，这一步很容易被跳过。但跳过这一步的代价，通常比多花一两天弄清楚赠品要高得多。",
+          "han": [
+            12,
+            850
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-number-01",
@@ -653,7 +861,31 @@
       "wav_sha256": "8dbcbddf71ec84dc6364405fae706e1c93b3ea9baf46186513f40dce6a0c61dc",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "本次合同的截止日期是二026年4月1五日，报名费用为人民币一三二八十元整",
+          "han": [
+            9,
+            23
+          ],
+          "slots": {
+            "日期": false,
+            "金额": false
+          }
+        },
+        "qw": {
+          "text": "本次活动的截止日期是二零二六年四月一五日，报名费用为人民币一千二八十元整。",
+          "han": [
+            12,
+            23
+          ],
+          "slots": {
+            "日期": false,
+            "金额": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-number-02",
@@ -690,7 +922,33 @@
       "wav_sha256": "06b2ca9f5da0d25fb6009fc75c2513699635a683de1f67022f8279c259cf9de1",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "文件版本号为V314WE接口延迟约为lierlier48，准确率达到98B均尺。",
+          "han": [
+            3,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": false,
+            "准确率": false
+          }
+        },
+        "qw": {
+          "text": "文件版本号为 V 三一四大 E，接口延迟约为 leap leap 四八微，准确率达到九八微均值。",
+          "han": [
+            12,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": false,
+            "准确率": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-number-03",
@@ -727,7 +985,31 @@
       "wav_sha256": "0f748a879fa82107b39f8eda3ab2e5d4086f5e804efc0033236fe8c7ca3bddcd",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "请拨打我们的客服热线，4008001234，工作时间为周一至周五上午9点到下午6点。",
+          "han": [
+            2,
+            29
+          ],
+          "slots": {
+            "电话": true,
+            "工作时间": true
+          }
+        },
+        "qw": {
+          "text": "请拨打我们的客服热线四零零八零零一二三四，工作时间为周一至周五上午九点到下午六点。",
+          "han": [
+            10,
+            29
+          ],
+          "slots": {
+            "电话": true,
+            "工作时间": true
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-number-04",
@@ -764,7 +1046,33 @@
       "wav_sha256": "d744ecf3e044a99541220f8c524c74ed28857144c6393e698f5fbdae9113bbc5",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这台服务器配备了52GB内推，当前已使用约三八十GGB剩余128GB可用。",
+          "han": [
+            4,
+            20
+          ],
+          "slots": {
+            "总容量": false,
+            "已使用": false,
+            "剩余": true
+          }
+        },
+        "qw": {
+          "text": "这台服务器配备了五十二G B内存，当前已使用约三八十G B，剩余一十二八G B可用。",
+          "han": [
+            10,
+            20
+          ],
+          "slots": {
+            "总容量": false,
+            "已使用": false,
+            "剩余": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-math-01",
@@ -801,7 +1109,31 @@
       "wav_sha256": "d6aebda59e883ace0d3e4dab4fe81a7ffb7b5f1a5feaf0426b28f4ed51599fca",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "The span2 speed Friday the steel ship to keep the deep short or to ex.",
+          "han": [
+            3,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": false
+          }
+        },
+        "qw": {
+          "text": "在生产上做生产条件温度适宜，它的优势就体现在，说呃，就安全性。",
+          "han": [
+            26,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-math-02",
@@ -838,7 +1170,29 @@
       "wav_sha256": "760fe955202ae09fe87b70cea871eefd45c7fbb1e9de5059d356f5977191be9b",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "2,3, one,1,4, 11, fo.",
+          "han": [
+            0,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        },
+        "qw": {
+          "text": "Twenty-three, one, one, four, eleven, twelve.",
+          "han": [
+            0,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-math-03",
@@ -875,7 +1229,31 @@
       "wav_sha256": "a2d9719c3a26c9ea4215876b6cde3e9ff1904ecb377fe0b638ad39db56a3fb45",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "算写的时间复杂度为O log and空间复杂度为O log。",
+          "han": [
+            1,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": false
+          }
+        },
+        "qw": {
+          "text": "算谁的时间复杂度为 O(log n)，空间复杂度为 O(log)。",
+          "han": [
+            1,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-math-04",
@@ -912,7 +1290,33 @@
       "wav_sha256": "54032ed1e650b4d90d097eccf3296584dca042c5cb6c5dad9afdf90cb893cb11",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "显著性水平还设为0档05，当P值小于1I时，拒绝原假设。",
+          "han": [
+            2,
+            17
+          ],
+          "slots": {
+            "显著性水平": false,
+            "数值": false,
+            "比较": false
+          }
+        },
+        "qw": {
+          "text": "显著性水平，啊，设为零点零五。当p值小于一i时，拒绝原假设。",
+          "han": [
+            6,
+            17
+          ],
+          "slots": {
+            "显著性水平": false,
+            "数值": true,
+            "比较": false
+          }
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-mixed-01",
@@ -949,7 +1353,31 @@
       "wav_sha256": "708c5fe4d89441d4de05ea64ab122697edb10dfd128c206db59bc7f641ff3267",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这个项目用到了pyython和typepescript APII文档图管在git upub pages上。",
+          "han": [
+            1,
+            14
+          ],
+          "en": [
+            5,
+            5
+          ]
+        },
+        "qw": {
+          "text": "这个项目用到了 Python 和 TypeScript API 文档托管在 GitHub Pages 上。",
+          "han": [
+            0,
+            14
+          ],
+          "en": [
+            0,
+            5
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-mixed-02",
@@ -986,7 +1414,31 @@
       "wav_sha256": "92b58c7dcc1817438445aa9d3dc59e56e0ffa30548f23ca543bc772599f61949",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "我们 the SLA shouldN.",
+          "han": [
+            18,
+            20
+          ],
+          "en": [
+            4,
+            4
+          ]
+        },
+        "qw": {
+          "text": "我们的SLA是单体智能机他们的最低一纳，NSR也是控制的人数，六二四美片，九千，九千几，CDN，二亿，还在。",
+          "han": [
+            31,
+            20
+          ],
+          "en": [
+            2,
+            4
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-mixed-03",
@@ -1023,7 +1475,31 @@
       "wav_sha256": "cc1537c730b3de717b5fd9d828fea4472f17cf6b5260274bfad1dcb96bcfb641",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这次co review的重点在于H gate的处理，尤其是涉及到no pointer的情况。",
+          "han": [
+            0,
+            19
+          ],
+          "en": [
+            4,
+            6
+          ]
+        },
+        "qw": {
+          "text": "这次 code review 的重点在于 edge case 的处理，尤其是涉及到 no pointer 的情况。",
+          "han": [
+            0,
+            19
+          ],
+          "en": [
+            1,
+            6
+          ]
+        }
+      }
     },
     {
       "id": "vibevoice-1.5b-native-gpu3-random-zh-seed20261215-mixed-04",
@@ -1060,7 +1536,230 @@
       "wav_sha256": "e94799a312f098198e27608dff3592253e5112b82a790a9e3650203acbfe1277",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "杀击机发布之后，大家对LLM的兴趣明显上升，各种AI应用也开始紧喷喷出现。",
+          "han": [
+            5,
+            26
+          ],
+          "en": [
+            1,
+            3
+          ]
+        },
+        "qw": {
+          "text": "GPT发布之后，大家对LLM的兴趣明显上升，各种AI应用也开始井喷喷出现。",
+          "han": [
+            1,
+            26
+          ],
+          "en": [
+            1,
+            3
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "diagnostics": {
+    "protocol": "nonclone-asr-1",
+    "metrics": {
+      "sv_clarity_han": 5.56,
+      "sv_mixed_en": 77.78,
+      "sv_mixed_han": 30.38,
+      "sv_narration_han": 2.0,
+      "sv_prosody_han": 6.9,
+      "sv_number_slots": 30.0,
+      "sv_math_slots": 0.0,
+      "qw_clarity_han": 2.08,
+      "qw_mixed_en": 22.22,
+      "qw_mixed_han": 40.51,
+      "qw_narration_han": 1.08,
+      "qw_prosody_han": 6.9,
+      "qw_number_slots": 20.0,
+      "qw_math_slots": 12.5
+    },
+    "counts": {
+      "sv_clarity_han": [
+        8,
+        144
+      ],
+      "sv_mixed_en": [
+        14,
+        18
+      ],
+      "sv_mixed_han": [
+        24,
+        79
+      ],
+      "sv_narration_han": [
+        24,
+        1203
+      ],
+      "sv_prosody_han": [
+        6,
+        87
+      ],
+      "sv_number_slots": [
+        3,
+        10
+      ],
+      "sv_math_slots": [
+        0,
+        8
+      ],
+      "qw_clarity_han": [
+        3,
+        144
+      ],
+      "qw_mixed_en": [
+        4,
+        18
+      ],
+      "qw_mixed_han": [
+        32,
+        79
+      ],
+      "qw_narration_han": [
+        13,
+        1203
+      ],
+      "qw_prosody_han": [
+        6,
+        87
+      ],
+      "qw_number_slots": [
+        2,
+        10
+      ],
+      "qw_math_slots": [
+        1,
+        8
+      ]
+    },
+    "engines": {
+      "sv": {
+        "asr_repo_id": "FunAudioLLM/SenseVoiceSmall",
+        "asr_revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+      },
+      "qw": {
+        "asr_repo_id": "Qwen/Qwen3-ASR-1.7B",
+        "asr_revision": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+      }
+    },
+    "candidate_readings": {
+      "number-01": {
+        "日期": [
+          "2026年3月15日",
+          "二零二六年三月十五日",
+          "二〇二六年三月十五日"
+        ],
+        "金额": [
+          "1280元",
+          "1,280元",
+          "一千二百八十元",
+          "一千两百八十元",
+          "1280元整",
+          "1,280元整",
+          "一千二百八十元整",
+          "一千两百八十元整"
+        ]
+      },
+      "number-02": {
+        "版本": [
+          "v3.14.2",
+          "v三点一四点二"
+        ],
+        "延迟": [
+          "0.038秒",
+          "零点零三八秒"
+        ],
+        "准确率": [
+          "98.7%",
+          "百分之九十八点七",
+          "九十八点七percent"
+        ]
+      },
+      "number-03": {
+        "电话": [
+          "4008001234",
+          "400-800-1234",
+          "四零零八零零一二三四",
+          "四零零八零零幺二三四"
+        ],
+        "工作时间": [
+          "周一至周五上午九点到下午六点",
+          "周一至周五上午9点到下午6点"
+        ]
+      },
+      "number-04": {
+        "总容量": [
+          "512gb",
+          "512吉字节",
+          "五百一十二gb",
+          "五百一十二吉字节"
+        ],
+        "已使用": [
+          "384gb",
+          "384吉字节",
+          "三百八十四gb",
+          "三百八十四吉字节"
+        ],
+        "剩余": [
+          "128gb",
+          "128吉字节",
+          "一百二十八gb",
+          "一百二十八吉字节"
+        ]
+      },
+      "math-01": {
+        "二次方程": [
+          "x²+2x-3=0",
+          "x的平方加二x减三等于零",
+          "x平方加二x减三等于零",
+          "x的平方加2x减3等于0",
+          "x平方加2x减3等于0"
+        ],
+        "问题": [
+          "求x的值"
+        ]
+      },
+      "math-02": {
+        "分数等式": [
+          "三分之二加四分之一等于十二分之十一",
+          "2/3+1/4=11/12"
+        ]
+      },
+      "math-03": {
+        "时间复杂度": [
+          "o(nlogn)",
+          "大onlogn",
+          "大o括号nlogn括号"
+        ],
+        "空间复杂度": [
+          "o(n)",
+          "大on",
+          "大o括号n括号"
+        ]
+      },
+      "math-04": {
+        "显著性水平": [
+          "α",
+          "阿尔法",
+          "alpha"
+        ],
+        "数值": [
+          "0.05",
+          "零点零五"
+        ],
+        "比较": [
+          "p值小于阿尔法",
+          "p值小于α",
+          "p值小于alpha"
+        ]
+      }
+    }
+  }
 }

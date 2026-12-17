@@ -1,0 +1,1899 @@
+{
+  "schema_version": 2,
+  "batch_id": "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+  "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+  "generated_at": "2026-12-16",
+  "non_clone_verified": true,
+  "reference_audio": null,
+  "clone_mode": false,
+  "model_slug": "qwen3-voicedesign",
+  "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+  "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+  "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "voice_mode": "reference_free_design",
+  "default_voice": "design-zh-female-neutral",
+  "license": "Apache-2.0",
+  "provenance": {
+    "weights_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "weights_revision": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign @ 5ecdb67327fd37bb2e042aab12ff7391903235d3"
+  },
+  "weights_sha256": {},
+  "cases_jsonl_sha256": "59b49e5b8262d6b2f097026e5629835dc6b6283b742fdace62db98e894330421",
+  "seed": 20261215,
+  "device": "cuda:0",
+  "hardware_label": "RTX 3090 24GB (GPU0)",
+  "condition_id": "rtx3090-gpu-nonclone",
+  "gpu0_contended": false,
+  "scored": false,
+  "ranked": false,
+  "resource_caveat": "以文字描述设计声音，默认女声完成 25 题，另有两种描述各提供两句试听。",
+  "samples": [
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-01-e47d0915aa21",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-01",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-01-e47d0915aa21.mp3",
+      "mp3_bytes": 66477,
+      "mp3_sha256": "e47d0915aa21f19f6f20308989015f0cd26a6c8d717d4992bedf1237ddb0d1a1",
+      "wav_sha256": "f89afb7012c96d461a0c6bff3ceb0fa16221234c649184deefcc3108ded03247",
+      "sample_rate": 24000,
+      "audio_seconds": 4.08,
+      "generation_seconds": 13.9868,
+      "rtf": 3.4281,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-02-40bafac837db",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-02",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-02-40bafac837db.mp3",
+      "mp3_bytes": 135597,
+      "mp3_sha256": "40bafac837db4cd891ade35afdc96c3849b33739382449a254cc4e918f37fd33",
+      "wav_sha256": "63a4a230fc06497f09a0c8ced690fd3a88998930644f71c81cd66604db31c87a",
+      "sample_rate": 24000,
+      "audio_seconds": 8.4,
+      "generation_seconds": 26.5753,
+      "rtf": 3.1637,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "桌上有颗钉子，他顺手拿起锤子想把它钉进去，但力道不够，钉了好几下还是没钉住。",
+          "han": [
+            0,
+            34
+          ]
+        },
+        "qw": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把它钉进去，但力道不够，钉了好几下还是没钉住。",
+          "han": [
+            0,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-03-40fa6603fee1",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-03",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-03-40fa6603fee1.mp3",
+      "mp3_bytes": 114093,
+      "mp3_sha256": "40fa6603fee1c2788943a80d790ef18b2aca8e6f7fca22f4662a737031327d8b",
+      "wav_sha256": "12b45d627f451ebd947892afa976ffa0550eff8d29cb24527c4dc633e719410a",
+      "sample_rate": 24000,
+      "audio_seconds": 7.04,
+      "generation_seconds": 22.8496,
+      "rtf": 3.2457,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "他从小就长得高，大学毕业后身高已经接近1.7米，穿上那条长裙显得格外修长。",
+          "han": [
+            3,
+            33
+          ]
+        },
+        "qw": {
+          "text": "他从小就长得高，大学毕业后身高已经接近一米七，穿上那条长裙，显得格外修长。",
+          "han": [
+            1,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-04-9a177809e8d8",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-04",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-04-9a177809e8d8.mp3",
+      "mp3_bytes": 61101,
+      "mp3_sha256": "9a177809e8d866950be4d147d74c786bfc5ec8cd2e920da60cb7ef6eb1599f56",
+      "wav_sha256": "a30cb030eaede9804c1679229e406922d834f849ed6b87a31282b9479b1eb83a",
+      "sample_rate": 24000,
+      "audio_seconds": 3.7369,
+      "generation_seconds": 11.8178,
+      "rtf": 3.1624,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        },
+        "qw": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-05-003fdac876d8",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-05",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-05-003fdac876d8.mp3",
+      "mp3_bytes": 101037,
+      "mp3_sha256": "003fdac876d82ea61731e92b8c523a9f5001b18bcd26e01c969f0ec6e68a8cbd",
+      "wav_sha256": "ccabdee0557e68f164a9ffb9724f3554a84b40fa2de6cd1a9442b4b4d689f347",
+      "sample_rate": 24000,
+      "audio_seconds": 6.24,
+      "generation_seconds": 20.5315,
+      "rtf": 3.2903,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        },
+        "qw": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-01-cfed8697461a",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-01",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-01-cfed8697461a.mp3",
+      "mp3_bytes": 70317,
+      "mp3_sha256": "cfed8697461a3d6b43418b6def695d9f1bd1c29cef62942eb15aa41399d7c6f0",
+      "wav_sha256": "9241815b95964673a68a293f745286fa9f3e43bfa70efccd8a80e5a192af812b",
+      "sample_rate": 24000,
+      "audio_seconds": 4.2969,
+      "generation_seconds": 13.7323,
+      "rtf": 3.1959,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "等等，你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-02-c505b77789c0",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-02",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-02-c505b77789c0.mp3",
+      "mp3_bytes": 53421,
+      "mp3_sha256": "c505b77789c0034d2dff9b7ccf4d18b72f8e87911d71731b5380cef284a3b50d",
+      "wav_sha256": "3458d673d04d7db00c7f92ab1c227e1b74d8afd811977e827bd9cad1a18ba9a8",
+      "sample_rate": 24000,
+      "audio_seconds": 3.2569,
+      "generation_seconds": 10.5309,
+      "rtf": 3.2334,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        },
+        "qw": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-03-3cfda85ec449",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-03",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-03-3cfda85ec449.mp3",
+      "mp3_bytes": 91821,
+      "mp3_sha256": "3cfda85ec449d7647a17a9fb44ee88510c4c687ed2f855feeaded9824de65d64",
+      "wav_sha256": "18a2f037c888e3054f4a4c608702ed95687417146aac736d00569204e5077e1d",
+      "sample_rate": 24000,
+      "audio_seconds": 5.6569,
+      "generation_seconds": 18.6348,
+      "rtf": 3.2942,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "所以说这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        },
+        "qw": {
+          "text": "所以说，这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-04-4e3b048767f4",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-04",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-04-4e3b048767f4.mp3",
+      "mp3_bytes": 59949,
+      "mp3_sha256": "4e3b048767f458021cc13cbc1fd5ca93efd37c51651618154ff725164ec7ab4a",
+      "wav_sha256": "59f955ab3ce955c4e4f6a67b91565cf09e70b71383df59b9892051458f4caaa1",
+      "sample_rate": 24000,
+      "audio_seconds": 3.6569,
+      "generation_seconds": 12.3267,
+      "rtf": 3.3708,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "他这个人啊说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        },
+        "qw": {
+          "text": "他这个人啊，说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-05-7e9901f06670",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-05",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-05-7e9901f06670.mp3",
+      "mp3_bytes": 70317,
+      "mp3_sha256": "7e9901f06670a4308c2800a4dcc8f940c2a8dab4abc0a27a09789a43b6de8d15",
+      "wav_sha256": "c8f935ae6c5f0baa13f452200b9b30d172c158e5e8b6de57f5cb3718b1329242",
+      "sample_rate": 24000,
+      "audio_seconds": 4.2969,
+      "generation_seconds": 14.0671,
+      "rtf": 3.2738,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "真的假的？你竟然没去，那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        },
+        "qw": {
+          "text": "真的假的？你竟然没去？那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-narration-01-d9f489c50f64",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "narration-01",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/narration-01-d9f489c50f64.mp3",
+      "mp3_bytes": 652845,
+      "mp3_sha256": "d9f489c50f642dd0d45a4facd30335b2b9ff8116c23aa5b6a380e4fe8fafed1a",
+      "wav_sha256": "38cbbfaa2b42c5a0c98e76ac3545c6fecf15af793392690f3b589c4641e874a9",
+      "sample_rate": 24000,
+      "audio_seconds": 40.72,
+      "generation_seconds": 131.503,
+      "rtf": 3.2294,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前，他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次，一直没进去，今天刚好没有什么要赶的事。他按了电梯，决定先去吃碗面，别的回头再说。面馆不大，靠窗有几张空桌，他随便找了一张坐下来，把手机翻了个面，放在桌上，等面上来。",
+          "han": [
+            0,
+            177
+          ]
+        },
+        "qw": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次，一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃碗面，别的回头再说。面馆不大，靠窗有几张空桌，他随便找了一张坐下来，把手机翻了个面放在桌上，等面上。",
+          "han": [
+            1,
+            177
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-narration-02-5122453538bc",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "narration-02",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/narration-02-5122453538bc.mp3",
+      "mp3_bytes": 609453,
+      "mp3_sha256": "5122453538bcb125a7aecb44008553ed261e51b064ddb8344e41b8c8db31ca67",
+      "wav_sha256": "00f774b73ea8ff7224b3dc47e345d53f6a41ddf40ccd9949bcd3a83a6c5221eb",
+      "sample_rate": 24000,
+      "audio_seconds": 38.0,
+      "generation_seconds": 124.1133,
+      "rtf": 3.2661,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入90年代，统计方法开始被引入系统可以根据大量语料，自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累，主流系统在日常句子上的清晰度已经接近真人朗读的水平，但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可感。",
+          "han": [
+            2,
+            176
+          ]
+        },
+        "qw": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入九十年代，统计方法开始被引入，系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累，主流系统在日常句子上的清晰度已经接近真人朗读的水平，但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可感。",
+          "han": [
+            0,
+            176
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-narration-03-f8d5c5ce6dd5",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "narration-03",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/narration-03-f8d5c5ce6dd5.mp3",
+      "mp3_bytes": 3182253,
+      "mp3_sha256": "f8d5c5ce6dd5c1b4b536f0dbba42a3bbd172a12fc54ff9cbfbab087701d73e50",
+      "wav_sha256": "9d926a1df79d2a8bc885003d3b48cffe5b1ea688c9b0d5777cb5a8acafcf4933",
+      "sample_rate": 24000,
+      "audio_seconds": 198.8,
+      "generation_seconds": 661.287,
+      "rtf": 3.3264,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "在开始做一件事之前，先把问题本身看清楚，往往比把方案设计的完美更重要。这听起来像废话，但在实际工作中，很多团队确实跳过了这一步。我见过一种很常见的情况。产品经理拿到用户反馈，说，用户觉得页面太复杂。团队立刻开始讨论要不要把导航栏改成折叠的，或者把功能入口减少一半。两周之后做出来AB测试上线效果一般。再去访谈用户才发现他们说的复杂，不是指功能多，而是指他们不知道从哪里找到自己常用的那个功能，这是一个定位问题，不是数量问题。所以问题定义这件事核心是要分清楚，用户描述的是症状还是原因？用户说系统太慢，可能是因为加载慢，也可能是因为他们要点击5次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应，又点了一次。这三种情况对应的解法完全不同。还有一类问题，表面上是功能缺失，实际上是流程设计的问题。比如用户说我们需要一个批量导出功能，但真正的场景是他们每个月末要把数据整理成报表发给管理层。而这件事的瓶颈不在于导出，而在于数据本身不干净，每次导出之后还要手动处理很久。如果只做了导出功能，用户会说谢谢，但他们的问题其实没解决。那怎么把问题看清楚，有几个我觉得比较实用的做法。第一，直接观察用户怎么操作，而不是听他们描述。用户在描述问题的时候，会不自觉的加入他们自己对解决方案的预设。观察操作过程，可以看到他们在哪里停下来，想了很久，在哪里做了多次重试，在哪里绕开了系统提供的路径，自己想办法。这些地方往往就是真正的问题所在。第二，把问题陈述里的解决方案拨掉。我们需要一个搜索功能，把搜索功能拨掉，剩下的是什么？是用户找不到他们想要的内容，这才是问题。搜索是一种可能的解法，但不是唯一的解法，说不定更好的做法是改进分类结构。或者在合适的位置加一个推荐入口。第三问，然后呢用户完成这个操作之后会做什么？他们真正的目标是什么？有时候一个功能的使用，只是整条工作流离的一个环节。如果只优化这个环节，而前后两端还是断的，用户体验的改善会非常有限。这些方法不复杂，难的是在已经有了一个看起来合理的方案之后，还愿意停下来问一句，我们解决的是不是正确的问题。尤其是在有时间压力的时候，这一步很容易被跳过，但跳过这一步的代价通常比多花一两天弄清楚问题要高得多。",
+          "han": [
+            6,
+            850
+          ]
+        },
+        "qw": {
+          "text": "在开始做一件事之前，先把问题本身看清楚，往往比把方案设计的完美更重要。这听起来像废话，但在实际工作中，很多团队确实跳过了这一步。我见过一种很常见的情况：产品经理拿到用户反馈，说用户觉得页面太复杂，团队立刻开始讨论要不要把导航栏改成折叠的，或者把功能入口减少一半。两周之后做出来，A/B测试上线，效果一般。再去访谈用户，才发现他们说的复杂，不是指功能多，而是指他们不知道从哪里找到自己常用的那个功能。这是一个定位问题，不是数量问题。所以，问题定义这件事，核心是要分清楚，用户描述的是症状还是原因。用户说系统太慢。可能是因为加载慢，也可能是因为他们要点击五次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应又点了一次。这三种情况对应的解法完全不同。还有一类问题，表面上是功能缺失，实际上是流程设计的问题。比如用户说我们需要一个批量导出功能，但真正的场景是他们每个月末要把数据整理成报表发给管理层，而这件事的瓶颈不在于导出，而在于数据本身不干净，每次导出之后还要手动处理很久。如果只做了导出功能，用户会说谢谢，但他们的问题其实没解决。那怎么把问题看清楚？有几个我觉得比较实用的做法。第一，直接观察用户怎么操作，而不是听他们描述。用户在描述问题的时候，会不自觉的加入他们自己对解决方案的预设。观察操作过程，可以看到他们在哪里停下来想了很久，在哪里做了多次重试，在哪里绕开了系统提供的路径自己想办法。这些地方往往就是真正的问题所在。第二，把问题陈述里的解决方案剥掉。我们需要一个搜索功能，把搜索功能剥掉。剩下的是什么？是用户找不到他们想要的内容，这才是问题。搜索是一种可能的解法，但不是唯一的解法。说不定更好的做法是改进分类结构，或者在合适的位置加一个推荐入口。第三，问然后呢？用户完成这个操作之后会做什么？他们真正的目标是什么？有时候一个功能的使用只是整条工作流里的一个环节，如果只优化这个环节，而前后两端还是断的，用户体验的改善会非常有限。这些方法不复杂，难的是在已经有了一个看起来合理的方案之后，还愿意停下来问一句：我们解决的是不是正确的问题？尤其是在有时间压力的时候，这一步很容易被跳过。但跳过这一步的代价，通常比多花一两天弄清楚问题要高得多。",
+          "han": [
+            2,
+            850
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-number-01-41687a96ebc3",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-01",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/number-01-41687a96ebc3.mp3",
+      "mp3_bytes": 147117,
+      "mp3_sha256": "41687a96ebc36763d88fcc8075c5d274985aa85b47f9f02561846815256401f7",
+      "wav_sha256": "a11eaad4b8f650978531539932409200b7504a6f0f0685f2225cf1666b0f9d1a",
+      "sample_rate": 24000,
+      "audio_seconds": 9.0969,
+      "generation_seconds": 30.0057,
+      "rtf": 3.2985,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "本次活动的截止日期是2026年3月15日，报名费用为人民币1280元整。",
+          "han": [
+            0,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": true
+          }
+        },
+        "qw": {
+          "text": "本次活动的截止日期是二零二六年三月十五日，报名费用为人民币一千两百八十元整。",
+          "han": [
+            13,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-number-02-887811a6ce56",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-02",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/number-02-887811a6ce56.mp3",
+      "mp3_bytes": 137901,
+      "mp3_sha256": "887811a6ce56eb852e9f23df711bbc4b70dc34244ffb71aebabe39d71cf5041f",
+      "wav_sha256": "16f1e51a7f526467b7b6242d6d84e0c6c121bd764d4f24a4305e8f01e61a3d9a",
+      "sample_rate": 24000,
+      "audio_seconds": 8.5369,
+      "generation_seconds": 28.1974,
+      "rtf": 3.303,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "文件版本号为V3.14.2，接口延迟约为0.038秒，准确率达到98.7%。",
+          "han": [
+            0,
+            18
+          ],
+          "slots": {
+            "版本": true,
+            "延迟": true,
+            "准确率": true
+          }
+        },
+        "qw": {
+          "text": "文件版本号为 V 三点一四点二，接口延迟约为零点零三八秒，准确率达到百分之九十八点七。",
+          "han": [
+            19,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": true,
+            "准确率": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-number-03-7232f903ae0e",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-03",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/number-03-7232f903ae0e.mp3",
+      "mp3_bytes": 134061,
+      "mp3_sha256": "7232f903ae0e88f554f7e02acb83a881f8b980ffa0480e6c4d19fc8e33fa164f",
+      "wav_sha256": "1a9e0e6875958c2ec4d3b9b49278fceea0f03504b3a340e1825c4e24b9f21289",
+      "sample_rate": 24000,
+      "audio_seconds": 8.2969,
+      "generation_seconds": 27.8246,
+      "rtf": 3.3536,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "请拨打我们的客服热线，400到8001234，工作时间为周一至周五上午9点到下午6点。",
+          "han": [
+            3,
+            29
+          ],
+          "slots": {
+            "电话": false,
+            "工作时间": true
+          }
+        },
+        "qw": {
+          "text": "请拨打我们的客服热线四百到八百一二三四，工作时间为周一至周五上午九点到下午六点。",
+          "han": [
+            9,
+            29
+          ],
+          "slots": {
+            "电话": false,
+            "工作时间": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-number-04-e4385d950655",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-04",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/number-04-e4385d950655.mp3",
+      "mp3_bytes": 127917,
+      "mp3_sha256": "e4385d950655e098b3db7315bf15976d586826c02b0ca538867cc5e9f47c8905",
+      "wav_sha256": "d723308aff20f2686b489575fce45fedfe648ce72b547ec33ef7e88ed9d2b38a",
+      "sample_rate": 24000,
+      "audio_seconds": 7.92,
+      "generation_seconds": 26.6155,
+      "rtf": 3.3605,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这台服务器配备了512GB内存，当前已使用约384GB，剩余128GB可用。",
+          "han": [
+            0,
+            20
+          ],
+          "slots": {
+            "总容量": true,
+            "已使用": true,
+            "剩余": true
+          }
+        },
+        "qw": {
+          "text": "这台服务器配备了五百一十二G B内存，当前已使用约三百八十四G B，剩余一百二十八G B可用。",
+          "han": [
+            15,
+            20
+          ],
+          "slots": {
+            "总容量": false,
+            "已使用": false,
+            "剩余": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-math-01-ad6b2f773224",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-01",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/math-01-ad6b2f773224.mp3",
+      "mp3_bytes": 70317,
+      "mp3_sha256": "ad6b2f7732247ad02bcdd7049137be5e9a931cb714e6238eb1a3267539f32f4a",
+      "wav_sha256": "d34836b2b17f37c4eadea4b038aaf6b538e1b5bbf54834b6d97ff87771521ee0",
+      "sample_rate": 24000,
+      "audio_seconds": 4.2969,
+      "generation_seconds": 16.2526,
+      "rtf": 3.7824,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "X琴平方加AX-3等于0，求X的值。",
+          "han": [
+            6,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": true
+          }
+        },
+        "qw": {
+          "text": "x平方加二x当三等于零，求x的值。",
+          "han": [
+            9,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-math-02-cdbad09d5935",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-02",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/math-02-cdbad09d5935.mp3",
+      "mp3_bytes": 93357,
+      "mp3_sha256": "cdbad09d593510c216c5212ff9471950a3e49a2f06bd2be929c76d766d7823c3",
+      "wav_sha256": "46561e83600e35064b4e277c2b2a590a2ddc470ed4ac8a093bd5eb943bdb7477",
+      "sample_rate": 24000,
+      "audio_seconds": 5.7369,
+      "generation_seconds": 19.0633,
+      "rtf": 3.3229,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "3分之1加4分之1已括12分之112哼。",
+          "han": [
+            10,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        },
+        "qw": {
+          "text": "三分之一加四分之一，已括十二分之一十二。哼。",
+          "han": [
+            19,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-math-03-271eb3c35b9e",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-03",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/math-03-271eb3c35b9e.mp3",
+      "mp3_bytes": 102189,
+      "mp3_sha256": "271eb3c35b9e4695fddec3fc23b5d9b8f266cc521c49b4c9b60f6a3f6d13473d",
+      "wav_sha256": "b4c7f835fa0fd1e74710c045669c34c15108c8024e99d1f3c8fd25ccba5b5e98",
+      "sample_rate": 24000,
+      "audio_seconds": 6.2969,
+      "generation_seconds": 20.4644,
+      "rtf": 3.2499,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "算法的时间复杂度为ONlog in，空间复杂度为ON。",
+          "han": [
+            0,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": true
+          }
+        },
+        "qw": {
+          "text": "算法的时间复杂度为 O(n log n)，空间复杂度为 O(n)。",
+          "han": [
+            0,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-math-04-c3f218daf5ff",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-04",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/math-04-c3f218daf5ff.mp3",
+      "mp3_bytes": 104877,
+      "mp3_sha256": "c3f218daf5ffc16493ec2767041de06cdd6a933c9f76477097eccfa7a9299d79",
+      "wav_sha256": "988c20a3c502482e504db9c6a4e68fb427c738368c1a764cc8d30d796c42d3dc",
+      "sample_rate": 24000,
+      "audio_seconds": 6.4569,
+      "generation_seconds": 25.3514,
+      "rtf": 3.9262,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "显著性水平阿尔法设为0.05，当P值小于阿尔法时，拒绝原假设。",
+          "han": [
+            6,
+            17
+          ],
+          "slots": {
+            "显著性水平": true,
+            "数值": true,
+            "比较": false
+          }
+        },
+        "qw": {
+          "text": "显著性水平阿尔法设为零点零五，当p值小于阿尔法时，拒绝原假设。",
+          "han": [
+            10,
+            17
+          ],
+          "slots": {
+            "显著性水平": true,
+            "数值": true,
+            "比较": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-mixed-01-61d515ea9ad2",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-01",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/mixed-01-61d515ea9ad2.mp3",
+      "mp3_bytes": 117549,
+      "mp3_sha256": "61d515ea9ad2345728096ae1504b9a0b4caa89f5fc1b2eef8e1cdc018ff6e93a",
+      "wav_sha256": "8f0c5fd92a67ba3b111de35ebcf7d56b11b2c00cdac3347058a22b04e0a50bff",
+      "sample_rate": 24000,
+      "audio_seconds": 7.2569,
+      "generation_seconds": 24.0428,
+      "rtf": 3.3131,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这个项目用到了pyython和tpescriptAPI文档托管在gitth pages上。",
+          "han": [
+            0,
+            14
+          ],
+          "en": [
+            4,
+            5
+          ]
+        },
+        "qw": {
+          "text": "这个项目用到了 Python 和 TypeScript。API 文档托管在 GitHub Pages 上。",
+          "han": [
+            0,
+            14
+          ],
+          "en": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-mixed-02-89f0d608ae57",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-02",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/mixed-02-89f0d608ae57.mp3",
+      "mp3_bytes": 155949,
+      "mp3_sha256": "89f0d608ae5749c269b33261c37e806ee75e8f50dc3474f2b0a1de3001c86b51",
+      "wav_sha256": "8ff4c2e1744afa57ebffd65d288ca87270015e41412008495298fbdfa47e8657",
+      "sample_rate": 24000,
+      "audio_seconds": 9.6569,
+      "generation_seconds": 31.7851,
+      "rtf": 3.2914,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "我们的SLA是99.9%，P99延迟要控制在200平毛以内，否则需要升级CDN策略。",
+          "han": [
+            2,
+            20
+          ],
+          "en": [
+            1,
+            4
+          ]
+        },
+        "qw": {
+          "text": "我们的SLA是百分之九十九点九，P九九延迟要控制在两百毫秒以内，否则需要升级CDN策略。",
+          "han": [
+            14,
+            20
+          ],
+          "en": [
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-mixed-03-2419a0223abe",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-03",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/mixed-03-2419a0223abe.mp3",
+      "mp3_bytes": 88365,
+      "mp3_sha256": "2419a0223abe19c7b58b51dc2c40ffc55ba63e7699c02a25196abed545557f90",
+      "wav_sha256": "9497f45fcd9337cbd84baf53992b51c5a9d4e245339e75f2482391e9b0ce41a1",
+      "sample_rate": 24000,
+      "audio_seconds": 5.44,
+      "generation_seconds": 17.7702,
+      "rtf": 3.2666,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这次code review的重点在于h case的处理，尤其是涉及到n pointer的情况。",
+          "han": [
+            0,
+            19
+          ],
+          "en": [
+            2,
+            6
+          ]
+        },
+        "qw": {
+          "text": "这次 code review 的重点在于 edge case 的处理，尤其是涉及到 null pointer 的情况。",
+          "han": [
+            0,
+            19
+          ],
+          "en": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-mixed-04-c59a7e9be474",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-04",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/mixed-04-c59a7e9be474.mp3",
+      "mp3_bytes": 126381,
+      "mp3_sha256": "c59a7e9be4740e007a0ee04d1091a020d049307e0dd9d0e21fd29ed28fcb760d",
+      "wav_sha256": "b5207d887834165308e2a75dc9c2fbeb3f8ff6bd408eec5c42e75898c342fdf7",
+      "sample_rate": 24000,
+      "audio_seconds": 7.8169,
+      "generation_seconds": 25.1706,
+      "rtf": 3.22,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "chatGPT发布之后，大家对LLM的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            0,
+            26
+          ],
+          "en": [
+            0,
+            3
+          ]
+        },
+        "qw": {
+          "text": "Chat GPT发布之后，大家对LLM的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            0,
+            26
+          ],
+          "en": [
+            0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-01-9a8e90dd9764",
+      "suite_role": "voice_matrix",
+      "suite_roles": [
+        "voice_matrix"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-male-broadcast",
+      "language_tag": "zh",
+      "case_id": "clarity-01",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-01-9a8e90dd9764.mp3",
+      "mp3_bytes": 92205,
+      "mp3_sha256": "9a8e90dd97641c508fc240726ed7cbbfadd1ae9a1fa9fcc7afd410d1c0f88e28",
+      "wav_sha256": "65ad61d996cc6aae3cf824ff0e2c6df9f7c063ff38656d6c61e8a11b5557a45e",
+      "sample_rate": 24000,
+      "audio_seconds": 5.68,
+      "generation_seconds": 18.3782,
+      "rtf": 3.2356,
+      "voice_design_descriptor": "清晰沉稳的中国青年男性普通话新闻播报声音，咬字标准，节奏平稳自然，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-01-381b0e632b97",
+      "suite_role": "voice_matrix",
+      "suite_roles": [
+        "voice_matrix"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-male-broadcast",
+      "language_tag": "zh",
+      "case_id": "prosody-01",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-01-381b0e632b97.mp3",
+      "mp3_bytes": 62637,
+      "mp3_sha256": "381b0e632b97906399792cd550801030c03d4741778c40d3b7e4b009e2249f4d",
+      "wav_sha256": "d65ba6704057cb0a5255b407f34bb427e690b18ba84336efe622fc63bd64eb89",
+      "sample_rate": 24000,
+      "audio_seconds": 3.8169,
+      "generation_seconds": 12.513,
+      "rtf": 3.2783,
+      "voice_design_descriptor": "清晰沉稳的中国青年男性普通话新闻播报声音，咬字标准，节奏平稳自然，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "等等，你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-clarity-01-16687e1999ab",
+      "suite_role": "voice_matrix",
+      "suite_roles": [
+        "voice_matrix"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-warm-narrator",
+      "language_tag": "zh",
+      "case_id": "clarity-01",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/clarity-01-16687e1999ab.mp3",
+      "mp3_bytes": 81837,
+      "mp3_sha256": "16687e1999ab941026ae3b922cd90e4d4b32ff751270fe81cc4ad4c3cc29febb",
+      "wav_sha256": "fc000c9d4b905cf293d96e6f2d44b17e99b0b0923857f8b093f7cd80e9e38bce",
+      "sample_rate": 24000,
+      "audio_seconds": 5.04,
+      "generation_seconds": 16.1582,
+      "rtf": 3.206,
+      "voice_design_descriptor": "温和从容的成年女性中文旁白声音，咬字清晰自然，停顿舒缓，适合长文朗读，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_slug": "qwen3-voicedesign",
+      "model_id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+      "model_label": "Qwen3-TTS 1.7B VoiceDesign",
+      "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone-prosody-01-29bcf2f30cce",
+      "suite_role": "voice_matrix",
+      "suite_roles": [
+        "voice_matrix"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-qwen3-tts-12hz-1.7b-voicedesign-nonclone"
+      ],
+      "voice_id": "design-zh-warm-narrator",
+      "language_tag": "zh",
+      "case_id": "prosody-01",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/qwen3-voicedesign/prosody-01-29bcf2f30cce.mp3",
+      "mp3_bytes": 77997,
+      "mp3_sha256": "29bcf2f30cce8abbaefd6a0144f9d3b2009c1fc68d407aac1a7ea0e93a4bff8e",
+      "wav_sha256": "59df1ea054975845fdfa2b230115c159857731b8ddb4f883c91319454a3d8c6e",
+      "sample_rate": 24000,
+      "audio_seconds": 4.7769,
+      "generation_seconds": 14.9597,
+      "rtf": 3.1317,
+      "voice_design_descriptor": "温和从容的成年女性中文旁白声音，咬字清晰自然，停顿舒缓，适合长文朗读，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "等等，你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
+    }
+  ],
+  "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+  "summary": {
+    "base25_completed": 25,
+    "base25_expected": 25,
+    "base25_rtf_median": 3.2914,
+    "peak_allocated_gb": 4.66,
+    "voice_matrix_completed": 4,
+    "voice_matrix_expected": 4,
+    "logical_batch_samples": 29,
+    "unique_mp3_count": 29,
+    "initial_failures": 0,
+    "contended_count": 0
+  },
+  "model_judge_audit": {
+    "auditor_type": "model",
+    "auditor_model_id": "gemini-4-neon",
+    "audited_date": "2026-12-16",
+    "sampled_count": 6,
+    "total_base_cases": 25,
+    "items": [
+      {
+        "case_id": "clarity-01",
+        "category": "clarity",
+        "observations": [
+          "整句清晰，尾音自然。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "e47d0915aa21",
+        "wav_sha256": "f89afb7012c96d461a0c6bff3ceb0fa16221234c649184deefcc3108ded03247"
+      },
+      {
+        "case_id": "prosody-01",
+        "category": "prosody",
+        "observations": [
+          "停顿和句末疑问上扬明显。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "cfed8697461a",
+        "wav_sha256": "9241815b95964673a68a293f745286fa9f3e43bfa70efccd8a80e5a192af812b"
+      },
+      {
+        "case_id": "narration-03",
+        "category": "narration",
+        "observations": [
+          "全长约 199 秒，八段均有覆盖，句间吸气声明显。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "f8d5c5ce6dd5",
+        "wav_sha256": "9d926a1df79d2a8bc885003d3b48cffe5b1ea688c9b0d5777cb5a8acafcf4933"
+      },
+      {
+        "case_id": "number-01",
+        "category": "number",
+        "observations": [
+          "日期和金额清晰，金额读作一千两百八十元整。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "41687a96ebc3",
+        "wav_sha256": "a11eaad4b8f650978531539932409200b7504a6f0f0685f2225cf1666b0f9d1a"
+      },
+      {
+        "case_id": "math-01",
+        "category": "math",
+        "observations": [
+          "平方附近有额外音节，减三处也有异常。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "ad6b2f773224",
+        "wav_sha256": "d34836b2b17f37c4eadea4b038aaf6b538e1b5bbf54834b6d97ff87771521ee0"
+      },
+      {
+        "case_id": "mixed-01",
+        "category": "mixed",
+        "observations": [
+          "四组英文发音清晰，两套转写有差异。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "61d515ea9ad2",
+        "wav_sha256": "8f0c5fd92a67ba3b111de35ebcf7d56b11b2c00cdac3347058a22b04e0a50bff"
+      }
+    ]
+  },
+  "scoring_note": "双 ASR 已完成。自动诊断仅基于默认声线 25 题，人工听审和读法裁决待完成，暂不排名。",
+  "diagnostics": {
+    "protocol": "nonclone-asr-1",
+    "metrics": {
+      "sv_clarity_han": 2.78,
+      "sv_mixed_en": 38.89,
+      "sv_mixed_han": 2.53,
+      "sv_narration_han": 0.67,
+      "sv_prosody_han": 0.0,
+      "sv_number_slots": 90.0,
+      "sv_math_slots": 50.0,
+      "qw_clarity_han": 0.69,
+      "qw_mixed_en": 11.11,
+      "qw_mixed_han": 17.72,
+      "qw_narration_han": 0.25,
+      "qw_prosody_han": 0.0,
+      "qw_number_slots": 50.0,
+      "qw_math_slots": 50.0
+    },
+    "counts": {
+      "sv_clarity_han": [
+        4,
+        144
+      ],
+      "sv_mixed_en": [
+        7,
+        18
+      ],
+      "sv_mixed_han": [
+        2,
+        79
+      ],
+      "sv_narration_han": [
+        8,
+        1203
+      ],
+      "sv_prosody_han": [
+        0,
+        87
+      ],
+      "sv_number_slots": [
+        9,
+        10
+      ],
+      "sv_math_slots": [
+        4,
+        8
+      ],
+      "qw_clarity_han": [
+        1,
+        144
+      ],
+      "qw_mixed_en": [
+        2,
+        18
+      ],
+      "qw_mixed_han": [
+        14,
+        79
+      ],
+      "qw_narration_han": [
+        3,
+        1203
+      ],
+      "qw_prosody_han": [
+        0,
+        87
+      ],
+      "qw_number_slots": [
+        5,
+        10
+      ],
+      "qw_math_slots": [
+        4,
+        8
+      ]
+    },
+    "engines": {
+      "sv": {
+        "asr_repo_id": "FunAudioLLM/SenseVoiceSmall",
+        "asr_revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+      },
+      "qw": {
+        "asr_repo_id": "Qwen/Qwen3-ASR-1.7B",
+        "asr_revision": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+      }
+    },
+    "candidate_readings": {
+      "number-01": {
+        "日期": [
+          "2026年3月15日",
+          "二零二六年三月十五日",
+          "二〇二六年三月十五日"
+        ],
+        "金额": [
+          "1280元",
+          "1,280元",
+          "一千二百八十元",
+          "一千两百八十元",
+          "1280元整",
+          "1,280元整",
+          "一千二百八十元整",
+          "一千两百八十元整"
+        ]
+      },
+      "number-02": {
+        "版本": [
+          "v3.14.2",
+          "v三点一四点二"
+        ],
+        "延迟": [
+          "0.038秒",
+          "零点零三八秒"
+        ],
+        "准确率": [
+          "98.7%",
+          "百分之九十八点七",
+          "九十八点七percent"
+        ]
+      },
+      "number-03": {
+        "电话": [
+          "4008001234",
+          "400-800-1234",
+          "四零零八零零一二三四",
+          "四零零八零零幺二三四"
+        ],
+        "工作时间": [
+          "周一至周五上午九点到下午六点",
+          "周一至周五上午9点到下午6点"
+        ]
+      },
+      "number-04": {
+        "总容量": [
+          "512gb",
+          "512吉字节",
+          "五百一十二gb",
+          "五百一十二吉字节"
+        ],
+        "已使用": [
+          "384gb",
+          "384吉字节",
+          "三百八十四gb",
+          "三百八十四吉字节"
+        ],
+        "剩余": [
+          "128gb",
+          "128吉字节",
+          "一百二十八gb",
+          "一百二十八吉字节"
+        ]
+      },
+      "math-01": {
+        "二次方程": [
+          "x²+2x-3=0",
+          "x的平方加二x减三等于零",
+          "x平方加二x减三等于零",
+          "x的平方加2x减3等于0",
+          "x平方加2x减3等于0"
+        ],
+        "问题": [
+          "求x的值"
+        ]
+      },
+      "math-02": {
+        "分数等式": [
+          "三分之二加四分之一等于十二分之十一",
+          "2/3+1/4=11/12"
+        ]
+      },
+      "math-03": {
+        "时间复杂度": [
+          "o(nlogn)",
+          "大onlogn",
+          "大o括号nlogn括号"
+        ],
+        "空间复杂度": [
+          "o(n)",
+          "大on",
+          "大o括号n括号"
+        ]
+      },
+      "math-04": {
+        "显著性水平": [
+          "α",
+          "阿尔法",
+          "alpha"
+        ],
+        "数值": [
+          "0.05",
+          "零点零五"
+        ],
+        "比较": [
+          "p值小于阿尔法",
+          "p值小于α",
+          "p值小于alpha"
+        ]
+      }
+    }
+  }
+}

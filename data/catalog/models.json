@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "fetched_at": "2026-12-16",
-  "source_note": "仓库元信息与官方音色/无克隆能力矩阵实查自官方上游仓库与 Hugging Face 固定 revision；代码许可、权重许可与内置 codec 许可分列标注，本站不为第三方生成音频附加统一再授权许可。本轮已接入 7 个 RTX 3090 GPU 配置（12 批次，223 个去重 MP3，对应 233 条批次样本）与既有 Kokoro CPU 批（39 MP3），全部未完成双 ASR 与人工盲听评分、不参与质量排名；MOSS-TTS Local v1.5 因 runner 双声道拼接缺陷隔离，OmniVoice 因内置 codec 社区许可条款暂缓公开音频。",
+  "source_note": "仓库元信息与官方音色/无克隆能力矩阵实查自官方上游仓库与 Hugging Face 固定 revision；代码许可、权重许可与内置 codec 许可分列标注，本站不为第三方生成音频附加统一再授权许可。本轮 14 个配置共 594 条试听，双 ASR 已完成，待人工听审。旧版 MOSS 批次隔离，OmniVoice 暂缓公开。",
   "models": [
     {
       "slug": "qwen3-tts",
@@ -66,7 +66,7 @@
         "codec_license": "内置 speech_tokenizer/model.safetensors (836b7b357f5e..., Apache-2.0)",
         "derived_audio_note": "遵循上游 Apache-2.0 权重条款；本站不附加统一再授权许可。"
       },
-      "batch_status_summary": "RTX 3090 (GPU0) 0.6B 与 1.7B 均已完成 base25 (25/25) + 5 中文音色 (10/10)；未 ASR/人工评分，不排名。"
+      "batch_status_summary": "RTX 3090 (GPU0) 0.6B 与 1.7B 均已完成 base25 (25/25) + 5 中文音色 (10/10)；双 ASR 已完成，人工听审待完成，不排名。"
     },
     {
       "slug": "indextts",
@@ -322,16 +322,11 @@
     },
     {
       "slug": "moss-tts",
-      "name": "MOSS-TTS",
       "monogram": "M",
       "kind": "open_weight_model",
       "kind_label": "开放权重模型",
-      "tier": "wave2",
-      "tier_label": "无克隆候选",
-      "status_tag": "缺陷隔离 / 待核",
       "repo": "OpenMOSS/MOSS-TTS",
       "repo_url": "https://github.com/OpenMOSS/MOSS-TTS",
-      "weights_url": "https://huggingface.co/OpenMOSS-Team",
       "stars": 4459,
       "pushed_at": "2026-11-28",
       "fetched_at": "2026-12-15",
@@ -343,54 +338,46 @@
         "声音克隆",
         "中英混合"
       ],
-      "summary": "OpenMOSS 开源语音合成家族：含 MOSS-TTS Local v1.5（原生无参考）与 MOSS-VoiceGenerator（无参考音色设计）。当前 Local v1.5 GPU2 批次因 runner 双声道拼接缺陷隔离，VoiceGenerator 因共享 codec 缓存版本不一致暂缓执行。",
-      "licenses": {
-        "code": "Apache-2.0（GitHub API 实查）",
-        "code_url": "https://github.com/OpenMOSS/MOSS-TTS",
-        "weights": "Apache-2.0（MOSS-TTS-Local-Transformer-v1.5 & MOSS-VoiceGenerator @ 702ec467）",
-        "output": "遵循上游 Apache-2.0；当前 Local v1.5 GPU2 批次因 runner 缺陷隔离，不公开缺陷音频"
-      },
-      "variants": [
-        {
-          "id": "moss-tts-local-v1.5-native",
-          "label": "Local v1.5 (缺陷隔离)",
-          "full_name": "MOSS-TTS Local v1.5（原生无参考 · runner 缺陷隔离）",
-          "mode": "reference_free_random",
-          "streaming": false
-        },
-        {
-          "id": "moss-voicegenerator",
-          "label": "VoiceGenerator (Codec 阻断)",
-          "full_name": "MOSS-VoiceGenerator（无参考音色设计 · 未运行）",
-          "mode": "reference_free_design",
-          "streaming": false
-        }
-      ],
-      "non_clone_mode": "reference_free_design",
-      "non_clone_label": "无参考音色设计",
-      "non_clone_checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
-      "non_clone_note": "MOSS-TTS Local v1.5 已证实纯文本模式无隐藏参考音（processing_moss_tts.py L126-127, L280-301），GPU3 首次 smoke 因参数报错失败（rc=1，base25 跳过，记录保留），GPU2 修正后生成 25/25；但 Model Judge 实听与原 WAV 核验发现 runner 将模型输出的 (2, N) 双声道张量 reshape(-1) 首尾拼接导致 2× 重复（非模型自身重复生成），故整批隔离、不公开音频、不计资源排名。声道均值下混修复已完成离线回归测试（待真实 GPU 验证）。同家族 MOSS-VoiceGenerator 模型权重 15/15 匹配，但宿主机共享 codec 缓存与官方固定 revision 3cd226ba 不一致（1/7），按门禁未执行。",
       "quarantine_record": {
         "status": "quarantined_runner_bug_stereo_channel_flatten",
         "batch_id": "moss-tts-local-v1.5-native-base25-gpu2",
         "checkpoint": "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
         "generated_count": "25/25 (GPU2 retry；另保留 GPU3 首次 smoke rc=1 / base25 skipped_dependency_failed)",
         "root_cause": "runner 错误将 48 kHz 双声道 (2, N) 输出调用 arr.reshape(-1) 首尾拼接成 2 倍时长单声道（clarity-01 6.72s = 3.36s×2，两半 max PCM16 差 128、RMS 6.446），使标称 RTF 0.7543× 人为减半；并非模型自身重复生成。",
-        "fix_status": "runner 已修复为声道均值下混并补充 6 项离线回归测试（覆盖 (2,N)/(N,2)/mono/歧义 shape 拒绝与 raw_audio_channels 保留），状态为「离线回归测试通过，待真实 GPU 验证」。",
+        "fix_status": "旧批次双声道首尾拼接，已隔离。修复后按声道均值下混，重新生成 25 题。",
         "audio_public": false,
-        "ranking_eligible": false,
-        "secondary_model_note": "另：MOSS-VoiceGenerator (revision 702ec467) 模型权重 15/15 SHA256 精确匹配，因宿主机旧缓存共享 codec 与官方 OpenMOSS-Team/MOSS-Audio-Tokenizer @ 3cd226ba 仅 1/7 匹配而被门禁阻断，未执行。"
+        "ranking_eligible": false
       },
+      "name": "MOSS-TTS Local v1.5",
+      "summary": "旧批次双声道首尾拼接，已隔离。修复后按声道均值下混，重新生成 25 题。",
+      "tier": "wave2",
+      "tier_label": "无克隆实测",
+      "status_tag": "可试听",
+      "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+      "licenses": {
+        "code": "Apache-2.0",
+        "code_url": "https://github.com/OpenMOSS/MOSS-TTS",
+        "weights": "Apache-2.0 · OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+        "output": "仅提供评测试听，其他用途请核对上游条款。"
+      },
+      "variants": [
+        {
+          "id": "moss-tts-local-transformer-v1.5-nonclone",
+          "label": "MOSS-TTS Local v1.5",
+          "full_name": "MOSS-TTS Local v1.5",
+          "mode": "reference_free_random",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_random",
+      "non_clone_label": "无参考随机声线",
+      "non_clone_checkpoint": "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+      "non_clone_note": "旧批次双声道首尾拼接，已隔离。修复后按声道均值下混，重新生成 25 题。",
       "provenance": {
         "code_repo": "https://github.com/OpenMOSS/MOSS-TTS",
-        "code_license": "Apache-2.0",
         "weights_checkpoints": [
-          "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5 (model.safetensors 608f1ff64bc6...)",
-          "OpenMOSS-Team/MOSS-VoiceGenerator @ 702ec467e43d4eb8c1ab48acc1de2f4c6455305c (未运行)"
-        ],
-        "weights_license": "Apache-2.0",
-        "codec_license": "OpenMOSS-Team/MOSS-Audio-Tokenizer @ 3cd226ba (Apache-2.0；本地缓存版本不一致已阻断 VoiceGenerator)",
-        "derived_audio_note": "Local v1.5 批次已隔离，零公开音频；待后续授权在真实 GPU 重跑验收。"
+          "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5"
+        ]
       }
     },
     {
@@ -887,16 +874,11 @@
     },
     {
       "slug": "m5-tts",
-      "name": "M5-TTS 50M CustomVoice",
       "monogram": "M",
       "kind": "open_weight_model",
       "kind_label": "开放权重模型（待测）",
-      "tier": "catalog",
-      "tier_label": "待测队列",
-      "status_tag": "待测",
       "repo": "ASLP-lab/M5-TTS",
       "repo_url": "https://github.com/ASLP-lab/M5-TTS",
-      "weights_url": "https://huggingface.co/ASLP-lab/M5-TTS-50M-CustomVoice",
       "stars": null,
       "pushed_at": null,
       "fetched_at": "2026-12-16",
@@ -907,43 +889,45 @@
         "50M 轻量",
         "独立 CustomVoice 权重"
       ],
-      "summary": "ASLP-lab 开源超轻量语音合成项目，显式分离 VoiceClone 与 CustomVoice 权重；当前 CustomVoice 与配套 codec 权重已校验完备，因夜间断网窗口未及执行。",
+      "name": "M5-TTS 50M CustomVoice",
+      "summary": "使用官方 speaker_id 1。长文仅生成约 40 秒，AI 抽检提示大段遗漏。",
+      "tier": "wave2",
+      "tier_label": "无克隆实测",
+      "status_tag": "可试听",
+      "weights_url": "https://huggingface.co/ASLP-lab/M5-TTS-50M-CustomVoice",
       "licenses": {
-        "code": "Apache-2.0（ASLP-lab/M5-TTS @ 7b82cece1421）",
+        "code": "Apache-2.0",
         "code_url": "https://github.com/ASLP-lab/M5-TTS",
-        "weights": "Apache-2.0（ASLP-lab/M5-TTS-50M-CustomVoice @ e871c4f8 + M5-TTS-Audio-Tokenizer @ 14668603）",
-        "output": "待实跑后遵循上游 Apache-2.0 条款；不混用 VoiceClone 权重"
-      },
-      "pending_record": {
-        "status": "pending_not_run_vpn_outage",
-        "reason": "CustomVoice（6/6 文件）与 Audio-Tokenizer（3/3 文件）均已通过官方固定 HF SHA256 精确核验且运行环境导入通过，因 01:49 VPN 断连未能在 08:00 截止前入队执行。"
+        "weights": "Apache-2.0 · ASLP-lab/M5-TTS-50M-CustomVoice",
+        "output": "仅提供评测试听，其他用途请核对上游条款。"
       },
       "variants": [
         {
-          "id": "m5-tts-50m-customvoice",
-          "label": "50M CustomVoice (待测)",
-          "full_name": "M5-TTS 50M CustomVoice（待测）",
+          "id": "m5-tts-50m-customvoice-nonclone",
+          "label": "M5-TTS 50M CustomVoice",
+          "full_name": "M5-TTS 50M CustomVoice",
           "mode": "official_preset",
           "streaming": false
         }
       ],
       "non_clone_mode": "official_preset",
-      "non_clone_label": "官方预设音色（待测）",
+      "non_clone_label": "官方预设音色",
       "non_clone_checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
-      "non_clone_note": "权重与 codec 均已校验就绪，因夜间 VPN 中断尚未启动实跑（待下一轮授权执行）。"
+      "non_clone_note": "使用官方 speaker_id 1。长文仅生成约 40 秒，AI 抽检提示大段遗漏。",
+      "provenance": {
+        "code_repo": "https://github.com/ASLP-lab/M5-TTS",
+        "weights_checkpoints": [
+          "https://huggingface.co/ASLP-lab/M5-TTS-50M-CustomVoice/tree/e871c4f80156efcd698fc22d4e6f55cd3e6c00d9"
+        ]
+      }
     },
     {
       "slug": "ming-3.0-tts",
-      "name": "Ming-3.0-tts 0.5B",
       "monogram": "M",
       "kind": "open_weight_model",
       "kind_label": "开放权重模型（环境阻断）",
-      "tier": "catalog",
-      "tier_label": "待测队列",
-      "status_tag": "环境阻断",
       "repo": "inclusionAI/Ming-3.0-tts",
       "repo_url": "https://github.com/inclusionAI/Ming-3.0-tts",
-      "weights_url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5b",
       "stars": null,
       "pushed_at": null,
       "fetched_at": "2026-12-16",
@@ -955,30 +939,37 @@
         "MIT 许可",
         "隔离环境待配"
       ],
-      "summary": "inclusionAI 开源语音合成模型（0.5B 规格，内置中英文 IP 音色与 VoiceDesign）；权重已通过 9/9 SHA256 核验，因隔离环境依赖拉取超时未运行。",
+      "name": "Ming-3.0-tts 0.5B",
+      "summary": "灵小柔完成 25 题，另有 89 个官方中文音色各提供两句试听。",
+      "tier": "wave2",
+      "tier_label": "无克隆实测",
+      "status_tag": "可试听",
+      "weights_url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5b",
       "licenses": {
-        "code": "MIT（inclusionAI/Ming-3.0-tts @ c88c023ea6cc）",
+        "code": "MIT",
         "code_url": "https://github.com/inclusionAI/Ming-3.0-tts",
-        "weights": "MIT（inclusionAI/Ming-3.0-tts-0.5b @ ffd36ab5764c39c7e5565dfed66a3aeeced58ab9）",
-        "output": "待环境就绪实跑后遵循上游 MIT 条款"
-      },
-      "pending_record": {
-        "status": "blocked_env_pytorch_cu124_timeout",
-        "reason": "9/9 权重文件已通过官方固定 HF SHA256 精确核验，但隔离环境安装依赖时访问 PyTorch cu124 源超时失败，尚未运行。"
+        "weights": "MIT · inclusionAI/Ming-3.0-tts-0.5b",
+        "output": "仅提供评测试听，其他用途请核对上游条款。"
       },
       "variants": [
         {
-          "id": "ming-3.0-tts-0.5b",
-          "label": "0.5B IP 预设 (环境阻断)",
-          "full_name": "Ming-3.0-tts 0.5B（内置 IP 音色 · 待测）",
+          "id": "ming-3.0-tts-0.5b-nonclone",
+          "label": "Ming-3.0-tts 0.5B",
+          "full_name": "Ming-3.0-tts 0.5B",
           "mode": "official_preset",
           "streaming": false
         }
       ],
       "non_clone_mode": "official_preset",
-      "non_clone_label": "官方内置 IP 音色（环境阻断）",
+      "non_clone_label": "官方预设音色",
       "non_clone_checkpoint": "inclusionAI/Ming-3.0-tts-0.5b",
-      "non_clone_note": "权重 9/9 校验匹配，因隔离 venv 安装 PyTorch cu124 依赖超时尚未实跑。"
+      "non_clone_note": "灵小柔完成 25 题，另有 89 个官方中文音色各提供两句试听。",
+      "provenance": {
+        "code_repo": "https://github.com/inclusionAI/Ming-3.0-tts",
+        "weights_checkpoints": [
+          "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5b/tree/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9"
+        ]
+      }
     },
     {
       "slug": "bluemagpie-tts-v2",
@@ -1162,6 +1153,150 @@
       "non_clone_label": "在线接口（非开放权重）",
       "non_clone_checkpoint": null,
       "non_clone_note": "闭源在线朗读接口客户端封装，不进入开放权重模型质量榜。"
+    },
+    {
+      "slug": "qwen3-voicedesign",
+      "monogram": "Q",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "repo": "QwenLM/Qwen3-TTS",
+      "repo_url": "https://github.com/QwenLM/Qwen3-TTS",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "中英混合"
+      ],
+      "name": "Qwen3-TTS 1.7B VoiceDesign",
+      "summary": "以文字描述设计声音，默认女声完成 25 题，另有两种描述各提供两句试听。",
+      "tier": "wave2",
+      "tier_label": "无克隆实测",
+      "status_tag": "可试听",
+      "weights_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "licenses": {
+        "code": "Apache-2.0",
+        "code_url": "https://github.com/QwenLM/Qwen3-TTS",
+        "weights": "Apache-2.0 · Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "output": "仅提供评测试听，其他用途请核对上游条款。"
+      },
+      "variants": [
+        {
+          "id": "qwen3-tts-12hz-1.7b-voicedesign-nonclone",
+          "label": "Qwen3-TTS 1.7B VoiceDesign",
+          "full_name": "Qwen3-TTS 1.7B VoiceDesign",
+          "mode": "reference_free_design",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_design",
+      "non_clone_label": "无参考音色设计",
+      "non_clone_checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "non_clone_note": "以文字描述设计声音，默认女声完成 25 题，另有两种描述各提供两句试听。",
+      "provenance": {
+        "code_repo": "https://github.com/QwenLM/Qwen3-TTS",
+        "weights_checkpoints": [
+          "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/5ecdb67327fd37bb2e042aab12ff7391903235d3"
+        ]
+      }
+    },
+    {
+      "slug": "moss-voicegenerator",
+      "monogram": "M",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "repo": "OpenMOSS/MOSS-TTS",
+      "repo_url": "https://github.com/OpenMOSS/MOSS-TTS",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "中英混合"
+      ],
+      "name": "MOSS-VoiceGenerator",
+      "summary": "使用固定版音频编码器。首轮 22 题成功，prosody-02、math-01 和 narration-03 首次失败，修复多段解码后在 GPU0 补齐。长文仍有异常。",
+      "tier": "wave2",
+      "tier_label": "无克隆实测",
+      "status_tag": "可试听",
+      "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator",
+      "licenses": {
+        "code": "Apache-2.0",
+        "code_url": "https://github.com/OpenMOSS/MOSS-TTS",
+        "weights": "Apache-2.0 · OpenMOSS-Team/MOSS-VoiceGenerator",
+        "output": "仅提供评测试听，其他用途请核对上游条款。"
+      },
+      "variants": [
+        {
+          "id": "moss-voicegenerator-nonclone",
+          "label": "MOSS-VoiceGenerator",
+          "full_name": "MOSS-VoiceGenerator",
+          "mode": "reference_free_design",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_design",
+      "non_clone_label": "无参考音色设计",
+      "non_clone_checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "non_clone_note": "使用固定版音频编码器。首轮 22 题成功，prosody-02、math-01 和 narration-03 首次失败，修复多段解码后在 GPU0 补齐。长文仍有异常。",
+      "provenance": {
+        "code_repo": "https://github.com/OpenMOSS/MOSS-TTS",
+        "weights_checkpoints": [
+          "https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator/tree/702ec467e43d4eb8c1ab48acc1de2f4c6455305c"
+        ]
+      }
+    },
+    {
+      "slug": "longcat-audiodit",
+      "monogram": "L",
+      "kind": "open_weight_model",
+      "kind_label": "开放权重模型",
+      "repo": "meituan-longcat/LongCat-AudioDiT",
+      "repo_url": "https://github.com/meituan-longcat/LongCat-AudioDiT",
+      "stars": null,
+      "pushed_at": null,
+      "fetched_at": "2026-12-16",
+      "capabilities": [
+        "mixed"
+      ],
+      "capability_labels": [
+        "中英混合"
+      ],
+      "name": "LongCat-AudioDiT 1B",
+      "summary": "不提供参考音。长文按时长预算分成 10 段合成后拼接，耗时含各段生成。数字和公式为重点复听项。",
+      "tier": "wave2",
+      "tier_label": "无克隆实测",
+      "status_tag": "可试听",
+      "weights_url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT-1B",
+      "licenses": {
+        "code": "见上游代码仓库",
+        "code_url": "https://github.com/meituan-longcat/LongCat-AudioDiT",
+        "weights": "MIT · meituan-longcat/LongCat-AudioDiT-1B",
+        "output": "仅提供评测试听，其他用途请核对上游条款。"
+      },
+      "variants": [
+        {
+          "id": "longcat-audiodit-1b-nonclone",
+          "label": "LongCat-AudioDiT 1B",
+          "full_name": "LongCat-AudioDiT 1B",
+          "mode": "reference_free_random",
+          "streaming": false
+        }
+      ],
+      "non_clone_mode": "reference_free_random",
+      "non_clone_label": "无参考随机声线",
+      "non_clone_checkpoint": "meituan-longcat/LongCat-AudioDiT-1B",
+      "non_clone_note": "不提供参考音。长文按时长预算分成 10 段合成后拼接，耗时含各段生成。数字和公式为重点复听项。",
+      "provenance": {
+        "code_repo": "https://github.com/meituan-longcat/LongCat-AudioDiT",
+        "weights_checkpoints": [
+          "https://huggingface.co/meituan-longcat/LongCat-AudioDiT-1B/tree/4f4c19434f2e3b991998d0ead6ab2cd056d947b7"
+        ]
+      }
     }
   ]
 }

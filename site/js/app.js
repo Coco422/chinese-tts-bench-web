@@ -343,6 +343,7 @@ function parseRoute() {
   if (parts[0] === 'models' && parts[1]) return { name: 'model-detail', param: decodeURIComponent(parts[1]) };
   if (parts[0] === 'models') return { name: 'models', param: null };
   if (parts[0] === 'leaderboard') return { name: 'leaderboard', param: null };
+  if (parts[0] === 'blind') return { name: 'blind', param: null };
   if (parts[0] === 'methodology') return { name: 'methodology', param: null };
   return { name: 'home', param: null };
 }
@@ -400,7 +401,7 @@ function getPlayableConfigs() {
 function getMultiVoiceBatches() {
   return (state.runs ? state.runs.batches : []).filter((b) => {
     const vset = state.runs.voicesByConfigId.get(b.config_id);
-    return b.voice_mode === 'official_preset' && vset && vset.size >= 2;
+    return vset && vset.size >= 2;
   });
 }
 
@@ -467,7 +468,7 @@ function renderCompletenessAlert(sample) {
   return `
     <div class="truncation-alert truncation-alert--info" role="note">
       <strong>ⓘ 前端转音待核：</strong>
-      ${escapeHtml(sample.completeness_detail || '部分拉丁或数学符号未转中文音素，待后续自动转写与人工复核。')}
+      ${escapeHtml(sample.completeness_detail || '部分拉丁或数学符号未转中文音素，待人工复核。')}
     </div>
   `;
 }
@@ -490,7 +491,7 @@ function renderAiAuditCard(batch) {
         <span class="tag-chip tag-chip--warn">AI 模型听审 · 非人工盲听</span>
       </div>
       <p style="margin:0 0 12px;font-size:13px;color:var(--ink-secondary);">
-        仅展示 5 条抽检样本的关键观察，不可外推至全 25 题，不替代自动转写评分或人工盲听。展开单条可看完整听写与原句对照。
+        定向抽检仅用于定位疑点。展开查看原句和听审记录，结论不外推到整批。
       </p>
       <div class="judge-list">
         ${audit.items
@@ -537,7 +538,7 @@ function renderAiAuditCard(batch) {
                   <summary>听审记录与原句差异</summary>
                   <div class="audit-diff-box">
                     <div class="audit-diff-block">
-                      <strong>AI 听写（${escapeHtml(modelId)}）：</strong>${escapeHtml(item.blind_heard_transcript)}
+                      <strong>AI 记录（${escapeHtml(modelId)}）</strong> ${escapeHtml(item.blind_heard_transcript || primaryObs)}
                     </div>
                     ${
                       caseObj
@@ -704,9 +705,10 @@ function renderCompareBar({ idPrefix = 'ab' } = {}) {
                 <div class="ab-prompt-box">
                   <div class="ab-prompt-head">
                     <span><strong>当前朗读原句</strong> · ${escapeHtml(catMeta ? catMeta.label : activeCase.category)}</span>
-                    <span>仅列出本句实际已生成的 ${voices.length} 个官方音色 · 具名试听（非盲听）</span>
+                    <span>仅列出本句实际已生成的 ${voices.length} 种声线 · 具名试听（非盲听）</span>
                   </div>
                   <p class="ab-prompt-text">${escapeHtml(activeCase.text)}</p>
+                  ${renderAsr(sampleA, 'A')}${renderAsr(sampleB, 'B')}
                   <div class="ab-prompt-meta">
                     <span>同题对比：${escapeHtml(activeBatch.model_label)}（音色 A ${escapeHtml(state.compareVoiceA || '—')} vs 音色 B ${escapeHtml(state.compareVoiceB || '—')}）</span>
                     <span>证据编号：<code>${escapeHtml(activeCase.id)}</code></span>
@@ -836,8 +838,9 @@ function renderCompareBar({ idPrefix = 'ab' } = {}) {
                 </div>
                 <p class="ab-prompt-text">${escapeHtml(activeCase.text)}</p>
                 ${truncSample ? renderCompletenessAlert(truncSample) : ''}
+                ${renderAsr(sampleA, 'A')}${renderAsr(sampleB, 'B')}
                 <div class="ab-prompt-meta">
-                  <span>同句对比（具名试听，非人工盲听；当前均未自动评分与排名）</span>
+                  <span>同句对比（具名试听，非人工盲听；双 ASR 仅作诊断）</span>
                   <span>证据编号：<code>${escapeHtml(activeCase.id)}</code></span>
                 </div>
               </div>
@@ -882,7 +885,7 @@ function renderHome() {
         <div class="hero-cta-row">
           <a href="#/leaderboard" class="btn-primary-pill">
             ${PLAY_SVG}
-            浏览横评与 78 个官方音色
+            浏览横评与 169 个官方音色
           </a>
           <a href="#/methodology" class="btn-text-link">了解评测方法 <span aria-hidden="true">›</span></a>
         </div>
@@ -903,7 +906,7 @@ function renderHome() {
       <div class="container">
         <div class="section-header-row">
           <h2 id="home-scene-heading" class="section-title">选一个场景，直接听。</h2>
-          <a href="#/models" class="btn-text-link">全部 ${getCatalogModels().length || 23} 个项目 <span aria-hidden="true">↗</span></a>
+          <a href="#/models" class="btn-text-link">全部 ${getCatalogModels().length || 26} 个项目 <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="scene-tablist" role="tablist" aria-label="无克隆评测场景切换" data-roving-tabs>
@@ -946,7 +949,7 @@ function renderHome() {
                         <p>${escapeHtml(modeMeta.shortLabel)} · ${escapeHtml(cfg.defaultVoice)}</p>
                         <p class="home-model-sub">${
                           sample
-                            ? `${formatDurationShort(sample.audio_seconds)} · RTF ${sample.rtf}× · 详情看 AI 抽检`
+                            ? `${formatDurationShort(sample.audio_seconds)} · RTF ${sample.rtf}× · 查看双 ASR 对照`
                             : escapeHtml(cfg.generatedLabel)
                         }</p>
                       </div>
@@ -1010,7 +1013,7 @@ function renderCatalog() {
   const designRandomCount = allModels.filter(
     (m) => m.non_clone_mode === 'reference_free_design' || m.non_clone_mode === 'reference_free_random'
   ).length;
-  const holdPendingCount = allModels.filter((m) => m.quarantine_record || m.hold_record || m.pending_record).length;
+  const holdPendingCount = allModels.filter((m) => m.hold_record || m.pending_record).length;
   const cloneToolCount = allModels.filter(
     (m) => m.non_clone_mode === 'clone_only' || m.non_clone_mode === 'tool_excluded'
   ).length;
@@ -1027,7 +1030,7 @@ function renderCatalog() {
         model.non_clone_mode === 'reference_free_design' ||
         model.non_clone_mode === 'reference_free_random';
     } else if (state.catalogFilter === 'hold_pending') {
-      matchFilter = Boolean(model.quarantine_record || model.hold_record || model.pending_record);
+      matchFilter = Boolean(model.hold_record || model.pending_record);
     } else if (state.catalogFilter === 'clone_tool') {
       matchFilter = model.non_clone_mode === 'clone_only' || model.non_clone_mode === 'tool_excluded';
     }
@@ -1124,7 +1127,7 @@ function renderCatalog() {
                     let statusText = '待测';
                     let statusCls = '';
                     if (totalMp3s > 0) {
-                      statusText = `可试听（${totalMp3s} 条 · 未评分）`;
+                      statusText = `可试听（${totalMp3s} 条 · 已转写）`;
                       statusCls = 'tag-chip--green';
                     } else if (model.quarantine_record) {
                       statusText = '当前不可用（缺陷隔离）';
@@ -1143,7 +1146,7 @@ function renderCatalog() {
 
                     let rowStatusHtml = '';
                     if (totalMp3s > 0) {
-                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${batches.length} 批共 ${totalMp3s} 条样本（含 AI 抽检）</a>`;
+                      rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ ${batches.length} 批共 ${totalMp3s} 条样本（含转写）</a>`;
                     } else if (model.quarantine_record) {
                       rowStatusHtml = `<a href="#/models/${escapeHtml(model.slug)}" class="catalog-row-val catalog-row-val--link">→ 缺陷隔离（零公开音频）</a>`;
                     } else if (model.hold_record) {
@@ -1209,7 +1212,7 @@ function renderCatalog() {
               <rect x="15.2" y="7" width="2.4" height="10" rx="1.2" fill="#0066FF" opacity="0.82" />
               <rect x="19.6" y="10" width="2.4" height="4" rx="1.2" fill="#0066FF" opacity="0.55" />
             </svg>
-            <span><strong>目录收录与实测榜严格分开。</strong> 所有开放试听批次均未完成自动转写评分与人工盲听，暂不排名。</span>
+            <span><strong>目录收录与实测榜严格分开。</strong> 已完成双 ASR 转写，待人工复核，暂不排名。</span>
           </div>
           <a href="#/leaderboard" class="btn-text-link">前往横评榜 <span aria-hidden="true">›</span></a>
         </div>
@@ -1293,8 +1296,8 @@ function renderModelDetail(slug) {
   if (model.quarantine_record) {
     statusNoticeHtml += `
       <div class="quarantine-banner" role="alert">
-        <h3>当前不可用：测试脚本声道拼接缺陷隔离（零公开音频）</h3>
-        <p>本地评测脚本将双声道输出拼接导致音频重复，并非模型自身重复生成；本批音频与速度指标不予公开。声道修复已通过离线回归测试，待真实 GPU 验证后重测。</p>
+        <h3>已修复声道拼接问题，旧批次仍隔离</h3>
+        <p>旧脚本把左右声道首尾相接，造成重复。下方 25 题均为声道均值下混后重新生成的样本。</p>
       </div>
     `;
   } else if (model.hold_record) {
@@ -1335,9 +1338,9 @@ function renderModelDetail(slug) {
         ? 'CPU（无显存占用）'
         : '—';
   const currentOneLineStatus = activeBatch
-    ? `25/25 样本可试听 · 已完成 5 条 AI 抽检（gemini-4-neon）· 待自动转写与人工盲听`
+    ? `25/25 题可试听 · 双 ASR 已完成 · 待人工听审`
     : model.quarantine_record
-      ? '缺陷隔离（零公开音频）· 修复待真实 GPU 验证'
+      ? '旧批次已隔离，重测数据未载入'
       : model.hold_record
         ? '内置 Codec 许可待核 · 暂缓公开音频'
         : model.pending_record
@@ -1413,7 +1416,7 @@ function renderModelDetail(slug) {
             <div class="section-header-row" style="margin-bottom:14px;">
               <h2 style="margin:0;">25 题文本试听</h2>
               <span class="tag-chip ${activeBatch ? 'tag-chip--green' : ''} tabular">
-                ${activeBatch ? '25/25 可试听 · 未评分不排名' : '暂无公开音频'}
+                ${activeBatch ? '25/25 可试听 · 待人工听审' : '暂无公开音频'}
               </span>
             </div>
 
@@ -1511,6 +1514,7 @@ function renderModelDetail(slug) {
                       <span>${activeCase ? `证据编号：<code>${escapeHtml(activeCase.id)}</code>` : ''}</span>
                     </div>
 
+                    ${renderAsr(activeSample)}
                     ${
                       activeSample
                         ? `<details class="audit-secondary-details">
@@ -1617,6 +1621,7 @@ function renderModelDetail(slug) {
               `
           }
 
+          ${renderControls(activeBatch)}
           ${activeBatch ? renderAiAuditCard(activeBatch) : ''}
         </div>
 
@@ -1627,7 +1632,7 @@ function renderModelDetail(slug) {
             <li class="kv-row"><span class="kv-key">默认声线</span><span class="kv-val"><code>${escapeHtml(activeBatch ? activeBatch.default_voice : allModelVoices[0] ? allModelVoices[0].voice_id : '—')}</code></span></li>
             <li class="kv-row"><span class="kv-key">中位速度 (RTF)</span><span class="kv-val">${escapeHtml(rtfShort)}</span></li>
             <li class="kv-row"><span class="kv-key">峰值显存</span><span class="kv-val">${escapeHtml(vramShort)}</span></li>
-            <li class="kv-row"><span class="kv-key">自动评分 / 盲听</span><span class="kv-val">待运行 / 未开展</span></li>
+            <li class="kv-row"><span class="kv-key">双 ASR / 人工盲听</span><span class="kv-val">${activeBatch ? "已完成 / 待听审" : "—"}</span></li>
           </ul>
 
           <div class="info-callout" style="margin-top:14px;">
@@ -1737,10 +1742,10 @@ function renderOfficialVoicesSection() {
 
   const modelGroups = [
     { slug: 'all', label: `全部模型 (${allVoices.length})` },
-    { slug: 'qwen3-tts', label: `Qwen3-TTS (${allVoices.filter((v) => v.model_slug === 'qwen3-tts').length})` },
-    { slug: 'kokoro', label: `Kokoro-82M (${allVoices.filter((v) => v.model_slug === 'kokoro').length})` },
-    { slug: 'cosyvoice', label: `CosyVoice-300M-SFT (${allVoices.filter((v) => v.model_slug === 'cosyvoice').length})` },
-    { slug: 'libra-tts', label: `Libra-TTS 0.3B (${allVoices.filter((v) => v.model_slug === 'libra-tts').length})` },
+    ...Array.from(new Set(allVoices.map((v) => v.model_slug)), (slug) => ({
+      slug,
+      label: `${getCatalogModelBySlug(slug)?.name || slug} (${allVoices.filter((v) => v.model_slug === slug).length})`,
+    })),
   ];
 
   const filtered = allVoices.filter((v) => {
@@ -1906,7 +1911,7 @@ function renderLeaderboard() {
         <div class="lb-hero">
           <div>
             <h1 class="page-title">按你的标准，比较。</h1>
-            <p class="page-subtitle" style="margin-inline:0;">已接入 <strong>7 个 RTX 3090 GPU 配置</strong>（非 7 个独立模型家族）与 <strong>Kokoro CPU 批</strong>；官方预设、无参考设计与随机声线严格分列，暂不排名。</p>
+            <p class="page-subtitle" style="margin-inline:0;">已接入 <strong>13 个 RTX 3090 GPU 配置</strong>与 <strong>Kokoro CPU 批</strong>；官方预设、无参考设计与随机声线严格分列，暂不排名。</p>
           </div>
           <div class="lb-accent-wrap">
             <canvas id="lb-wave-canvas" class="wave-canvas" aria-hidden="true"></canvas>
@@ -1921,7 +1926,7 @@ function renderLeaderboard() {
       <div class="container">
         <div class="lb-controls-header">
           <div>
-            <h2 class="section-title">无克隆基础横评榜（8 批可听 · 未评分不排名）</h2>
+            <h2 class="section-title">无克隆基础横评榜（14 个配置 · 暂不排名）</h2>
           </div>
 
           <div class="view-segment" role="tablist" aria-label="指标来源维度切换" data-roving-tabs>
@@ -2015,7 +2020,8 @@ function renderLeaderboard() {
                   } else if (cfg.status === 'held_license') {
                     metricCellHtml = '暂缓公开<span class="rtf-caveat-inline">Codec 条款待核</span>';
                   } else if (val !== null && val !== undefined) {
-                    let caveat = '';
+                    const counts = cfg.batch?.diagnostics?.counts?.[activeMetric.id];
+                    let caveat = counts ? `<span class="rtf-caveat-inline">${counts.join(' / ')}</span>` : '';
                     if (viewObj.id === 'resources' && activeMetric.id === 'rtf_median') {
                       if (cfg.modelSlug === 'kokoro') {
                         caveat = `<span class="rtf-caveat-inline">${cfg.device === 'cpu' ? 'CPU 8 线程' : 'RTX 3090'} · 受 510 音素硬截断影响</span>`;
@@ -2031,7 +2037,7 @@ function renderLeaderboard() {
                   } else if (cfg.hasAudio && viewObj.id === 'resources' && activeMetric.id === 'ttfa_median') {
                     metricCellHtml = '不支持<span class="rtf-caveat-inline">非流式</span>';
                   } else if (cfg.hasAudio) {
-                    metricCellHtml = '—<span class="rtf-caveat-inline">待运行 / 未开展</span>';
+                    metricCellHtml = '—<span class="rtf-caveat-inline">待人工复核</span>';
                   }
 
                   return `
@@ -2118,7 +2124,7 @@ function renderLeaderboard() {
         <div class="lb-bottom-gate">
           <div class="lb-gate-copy">
             <h3>完成自动转写与人工盲听复核后，才开放同条件正式排名与单维海报。</h3>
-            <p>当前 8 批已开放具名试听（非人工盲听），仅有每批 5 条 AI 抽检（<code>gemini-4-neon</code>）诊断；自动转写评分（待运行：SenseVoice / Qwen3-ASR 对照，Whisper 备选）与正式人工盲听均未完成。</p>
+            <p>594 条原始 WAV 已分别由 SenseVoiceSmall 和 Qwen3-ASR 转写。AI 抽检与自动诊断各自展示。<a href="#/blind">参加本地盲听</a></p>
           </div>
           <div class="poster-btn-stack">
             <button
@@ -2238,27 +2244,28 @@ function renderMethodology() {
           <article class="method-card">
             <h2>1. 评测三轨道实际进度</h2>
             <ul>
-              <li><strong>AI 抽检（已完成 5 条/批）</strong>：由 AI 模型 <code>gemini-4-neon</code> 对每个可听批次的 5 条代表句直接听审，用于尽早发现漏字、公式错读、截断或配乐幻觉；不可外推至全 25 题，不替代 ASR 或人工盲听。</li>
-              <li><strong>自动转写评分（待运行）</strong>：<strong>待运行：SenseVoice / Qwen3-ASR 对照，Whisper 备选</strong>；尚未启动跑分，后续评分将仅使用原始无损 WAV（不用发布用 MP3）。</li>
-              <li><strong>人工盲听（未开展）</strong>：当前未开展正式人工盲听；站内现有的具名 A/B 试听<strong>不算人工盲听</strong>，独立匿名盲听模式列入下一阶段计划。</li>
+              <li><strong>自动转写</strong> 对 594 条原始 WAV 各跑一次 SenseVoiceSmall 和 Qwen3-ASR-1.7B。默认声线每配置 25 题，共 350 条。其余 244 条仅供音色比较。</li>
+              <li><strong>自动诊断</strong> 两套转写单列。按类别汇总编辑数除以参考字词数。CER 只看汉字，WER 只看英文，合并 API、SLA、CDN、LLM、AI 的逐字母写法和 TypeScript、GitHub、ChatGPT 的分词变体。数字和公式仅按有序候选读法筛查，书写差异和识别纠错都会影响命中。</li>
+              <li><strong>AI 抽检</strong> gemini-4-neon 直接听取部分录音。抽检数量与范围见各配置，不据此推算整体错误率。</li>
+              <li><strong>人工复核待完成</strong> 人工核听多音字、韵律、漏读、公式、转写分歧和部分匹配项。<a href="#/blind">匿名 A/B 试听</a> 仅保存在本机，导出后可供汇总，目前没有公开人工评分。</li>
             </ul>
           </article>
 
           <article class="method-card">
             <h2>2. 三种无克隆模式与硬件分列</h2>
             <ul>
-              <li><strong>官方预设音色（<code>official_preset</code>）</strong>：使用官方固定命名 speaker（Qwen3-TTS 0.6B/1.7B、CosyVoice-300M-SFT、Kokoro-82M、Libra-TTS 0.3B）；CosyVoice <code>粤语女</code>单标 <code>zh-yue</code>，不纳入普通话横排。</li>
-              <li><strong>无参考音色设计（<code>reference_free_design</code>）</strong>：如 VoxCPM2 VoiceDesign，使用固定文本描述 + 冻结 <code>seed=20261215</code>，不编造官方音色名。</li>
-              <li><strong>无参考随机声线（<code>reference_free_random</code>）</strong>：如 VibeVoice-1.5B（实测为社区 Transformers 转换版 <code>vibevoice/VibeVoice-1.5B-hf</code>），源码核实无隐藏参考音，冻结 seed 单列。</li>
+              <li><strong>官方预设音色（<code>official_preset</code>）</strong>：使用官方固定命名 speaker（Ming、M5、Qwen3-TTS 0.6B/1.7B、CosyVoice-300M-SFT、Kokoro-82M、Libra-TTS 0.3B）；CosyVoice <code>粤语女</code>单标 <code>zh-yue</code>，不纳入普通话横排。</li>
+              <li><strong>无参考音色设计（<code>reference_free_design</code>）</strong>：如 MOSS-VoiceGenerator、Qwen3 VoiceDesign 和 VoxCPM2 VoiceDesign，使用固定文本描述 + 冻结 <code>seed=20261215</code>，不编造官方音色名。</li>
+              <li><strong>无参考随机声线（<code>reference_free_random</code>）</strong>：如 LongCat、MOSS Local 和 VibeVoice-1.5B（实测为社区 Transformers 转换版 <code>vibevoice/VibeVoice-1.5B-hf</code>），源码核实无隐藏参考音，冻结 seed 单列。</li>
             </ul>
           </article>
 
           <article class="method-card">
             <h2>3. 缺陷隔离、许可暂缓与待测透明</h2>
             <ul>
-              <li><strong>MOSS-TTS Local v1.5（缺陷隔离）</strong>：测试脚本将双声道输出拼接导致音频重复（非模型自身重复），整批隔离、零公开音频、不计排名；修复已通过离线测试，待真实 GPU 验证。</li>
+              <li><strong>MOSS-TTS Local v1.5</strong> 旧批次因声道首尾拼接隔离，修复后已在 GPU 重跑。VoiceGenerator 首次失败 3 题，修复多段解码后补齐，保留首轮失败记录。</li>
               <li><strong>OmniVoice（许可暂缓）</strong>：主干 Apache-2.0，但内置声学编解码器采用 Boson Higgs Audio 2 Community License（Meta Llama 3 衍生），条款复核完成前暂缓公开音频。</li>
-              <li><strong>待测与阻断如实记录</strong>：M5-TTS、Ming-3.0-tts、MOSS-VoiceGenerator、BlueMagpie-TTS-v2（HF 受限）、Step-Audio-TTS-3B（内置参考条件预设独立协议）均如实标注未运行原因。</li>
+              <li><strong>待测与阻断如实记录</strong>：BlueMagpie-TTS-v2（HF 受限）、Step-Audio-TTS-3B（内置参考条件预设独立协议）均如实标注未运行原因。</li>
             </ul>
           </article>
 
@@ -2449,7 +2456,193 @@ function mountWaveEngine(canvasId, mode, modelSlug = null) {
   });
 }
 
+function renderControls(batch) {
+  if (!batch?.contrast) return '';
+  const rows = batch.diagnostics.long_text_control;
+  return `<article class="surface-card transcription">
+    <h2>补测对照 · 不计入横评</h2>
+    ${rows ? `<p>同一篇长文，单次生成。分段合成后，两套转写都更接近原文。分段识别的边界也有变化，衔接和音色一致性仍待听辨。</p>
+      <div class="lb-table-shell"><table class="lb-table">
+        <caption>长文汉字 CER · 850 字</caption>
+        <thead><tr><th>条件</th><th>音频秒数</th><th>SenseVoiceSmall</th><th>Qwen3-ASR</th></tr></thead>
+        <tbody>${rows.map((row) => `<tr><th>${escapeHtml(row.condition)}</th>
+          <td>${row.seconds.toFixed(2)}</td><td>${row.cer[0]}%</td><td>${row.cer[1]}%</td></tr>`).join('')}</tbody>
+      </table></div>
+      <p>固定种子 20261215，BF16。切换注意力实现后，公式题和长文的 WAV 哈希均与原始结果相同。</p>` : ''}
+    <details class="audit-secondary-details"><summary>数字和数学 · 8 题口语化输入对照</summary>
+      <p>把数值、单位和符号改写为读法，再重新生成。下列转写仅用于定位问题，不能证明发音正确。</p>
+      ${Object.entries(batch.contrast).map(([id, x]) => `<div class="audit-diff-block">
+        <strong>${escapeHtml(getNonCloneCaseById(id)?.text)}</strong>
+        <p>改写 · ${escapeHtml(x.input)}</p>
+        <p>SenseVoiceSmall · ${escapeHtml(x.asr['sensevoice-small'])}</p>
+        <p>Qwen3-ASR · ${escapeHtml(x.asr['qwen3-asr-1.7b'])}</p>
+        <small>WAV SHA256 · ${escapeHtml(x.wav_sha256.slice(0, 16))}</small>
+      </div>`).join('')}
+    </details>
+  </article>`;
+}
+
+function renderAsr(sample, side = '') {
+  if (!sample?.asr) return '';
+  const transcript = (label, result) => {
+    const matches = Object.entries(result.slots || {}).map(([k, hit]) =>
+      escapeHtml(k) + (hit ? ' 命中' : ' 待核'));
+    const ratios = result.slots ? matches : [
+      '汉字编辑数 / 参考字数 ' + result.han.join(' / '),
+      ...(result.en ? ['英文编辑数 / 参考词数 ' + result.en.join(' / ')] : []),
+    ];
+    return `<div class="audit-diff-block"><strong>${label}</strong>
+      <p>${escapeHtml(result.text || '（空转写）')}</p>
+      <small>${ratios.join(' · ')}</small></div>`;
+  };
+  return `<details class="audit-secondary-details transcription">
+    <summary>${side} 双 ASR 对照 · 仅作诊断</summary>
+    ${sample.voice_design_descriptor ? `<p>声音描述 · ${escapeHtml(sample.voice_design_descriptor)}</p>` : ''}
+    <div class="audit-diff-box">
+      ${transcript('SenseVoiceSmall', sample.asr.sv)}
+      ${transcript('Qwen3-ASR-1.7B', sample.asr.qw)}
+    </div>
+    <small>转写可能自动纠错，数字和公式的候选读法仍需人工核对。</small>
+  </details>`;
+}
+
+const blindKey = 'tts-bench:blind:v1';
+let blindSession;
+let blindCleanup;
+
+function renderBlind() {
+  document.title = '匿名盲听 | Chinese TTS Bench';
+  stopActiveAudio();
+  destroyActiveWave();
+  let local = true;
+  if (!blindSession) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(blindKey));
+      if (saved?.version === 1 && Array.isArray(saved.votes)) blindSession = saved;
+    } catch { local = false; }
+    blindSession ||= { version: 1, session: crypto.randomUUID(), votes: [] };
+  }
+  const { votes } = blindSession;
+  const question = '对照原句，哪一段的停顿和语气更自然？';
+  const configs = getPlayableConfigs().filter((cfg) => cfg.device !== 'cpu');
+  const used = new Set(votes.map((vote) => vote.pair));
+  const pool = [];
+  // Compare like modes on the same hardware. Keep one vote per unordered pair and text.
+  for (const prompt of state.nonCloneCases.filter((c) => c.category === 'prosody')) {
+    for (const [i, first] of configs.entries()) {
+      for (const second of configs.slice(i + 1)) {
+        if (first.voiceMode !== second.voiceMode || first.conditionId !== second.conditionId) continue;
+        const samples = [first, second].map((cfg) => getConfigDefaultSample(cfg.id, prompt.id));
+        if (!samples.every((s) => s?.wav_sha256)) continue;
+        const pair = [prompt.id, ...samples.map((s) => s.wav_sha256).sort()].join('|');
+        if (!used.has(pair)) pool.push({ prompt, samples, pair });
+      }
+    }
+  }
+  const trial = pool[Math.floor(Math.random() * pool.length)];
+  if (trial && Math.random() < 0.5) trial.samples.reverse();
+  appRoot.innerHTML = `<section class="page-hero-band"><div class="container blind-shell">
+    <p class="eyebrow">A / B · 匿名试听</p>
+    <h1 class="page-title">听一听，哪段更自然？</h1>
+    <p class="page-subtitle">同一句话、同类生成方式。请完整听完两段再选，可以重播。提交后揭晓模型。</p>
+    <article class="surface-card">
+      ${trial ? `<p class="blind-prompt">${escapeHtml(trial.prompt.text)}</p>
+        <div class="blind-players">${['A', 'B'].map((side) =>
+          `<div><strong>${side}</strong><audio aria-label="片段 ${side}" controls controlslist="nodownload" preload="auto"></audio></div>`
+        ).join('')}</div>
+        <h2>${question}</h2><div class="blind-actions">
+        ${['A', 'B', '相近', '无法判断'].map((v) =>
+          `<button class="cat-pill" data-vote="${v}" disabled>${v}</button>`).join('')}</div>` :
+        '<p>当前没有待听配对。</p>'}
+      <p role="status" id="blind-status"></p>
+      <button class="cat-pill" id="blind-next" ${trial ? 'hidden' : ''}>下一组</button>
+    </article>
+    <div class="blind-actions"><span id="blind-count"></span>
+      <button class="cat-pill" id="blind-export">导出 JSON</button></div>
+    <p id="blind-storage">记录仅存在本浏览器，不上传。清理浏览器数据前请先导出。</p>
+  </div></section>`;
+  const get = (id) => document.getElementById('blind-' + id);
+  const save = () => {
+    try { localStorage.setItem(blindKey, JSON.stringify(blindSession)); }
+    catch { local = false; }
+    if (!local) get('storage').textContent = '浏览器存储不可用，请在关闭页面前导出结果。';
+    get('count').textContent = '本机已记录 ' + votes.length + ' 组';
+    get('export').disabled = !votes.length;
+  };
+  save();
+  get('export').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(blindSession, null, 2)], { type: 'application/json' }));
+    a.download = 'tts-blind-' + votes.length + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  get('next').onclick = () => renderCurrentRoute();
+  if (!trial) return;
+  const players = [...appRoot.querySelectorAll('audio')];
+  const buttons = [...appRoot.querySelectorAll('[data-vote]')];
+  const finished = new Set();
+  const urls = [];
+  const controller = new AbortController();
+  const { signal } = controller;
+  blindCleanup = () => {
+    controller.abort();
+    players.forEach((el) => el.pause());
+    urls.forEach((url) => URL.revokeObjectURL(url));
+  };
+  const failed = () => {
+    if (signal.aborted) return;
+    get('status').textContent = '音频无法加载，可切换下一组。本组不计入结果。';
+    get('next').hidden = false;
+  };
+  players.forEach(async (audio, i) => {
+    audio.onplay = () => players.forEach((el) => { if (audio !== el) el.pause(); });
+    audio.onerror = failed;
+    audio.onended = () => {
+      if (used.has(trial.pair) || signal.aborted) return;
+      let heard = 0;
+      for (let j = 0; j < audio.played.length; j++) {
+        heard += audio.played.end(j) - audio.played.start(j);
+      }
+      if (heard + 0.15 < audio.duration) {
+        get('status').textContent = '有一段未完整播放，请从头重听。';
+        return;
+      }
+      finished.add(i);
+      get('status').textContent = finished.size === 2 ? '两段均已听完，请选择。' : '还需听完另一段。';
+      if (finished.size === 2) buttons.forEach((b) => { b.disabled = false; });
+    };
+    try {
+      const resp = await fetch(trial.samples[i].mp3_rel_path, { signal });
+      if (!resp.ok) throw new Error('audio unavailable');
+      const blob = await resp.blob();
+      if (signal.aborted) return;
+      audio.src = URL.createObjectURL(blob);
+      urls.push(audio.src);
+    } catch { failed(); }
+  });
+  buttons.forEach((btn) => {
+    btn.onclick = () => {
+      if (finished.size !== 2 || used.has(trial.pair)) return;
+      used.add(trial.pair);
+      buttons.forEach((b) => { b.disabled = true; });
+      const order = trial.samples.map((s) => ({
+        config_id: s.config_id, voice_id: s.voice_id, wav_sha256: s.wav_sha256, mp3_sha256: s.mp3_sha256,
+      }));
+      votes.push({ pair: trial.pair, case_id: trial.prompt.id, question, order,
+        choice: btn.dataset.vote, time: new Date().toISOString() });
+      save();
+      get('status').textContent = '已选 ' + btn.dataset.vote + '。' +
+        trial.samples.map((s, i) => (i ? 'B · ' : 'A · ') + getBatchByConfigId(s.config_id).model_label).join(' / ');
+      get('next').hidden = false;
+    };
+  });
+}
+
+
 function renderCurrentRoute({ keepScroll = false } = {}) {
+  blindCleanup?.();
+  blindCleanup = null;
   const route = parseRoute();
   state.route = route;
   updateNavActive(route.name);
@@ -2465,6 +2658,8 @@ function renderCurrentRoute({ keepScroll = false } = {}) {
     renderModelDetail(route.param);
   } else if (route.name === 'leaderboard') {
     renderLeaderboard();
+  } else if (route.name === 'blind') {
+    renderBlind();
   } else if (route.name === 'methodology') {
     renderMethodology();
   } else {

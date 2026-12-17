@@ -587,7 +587,7 @@ def build_dist(repo_root: Path, output_dir: Path, verify_only: bool = False) -> 
 
     # Import BLAKE3 hasher from sibling script for Cloudflare Pages manifest parity
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from cf_pages_deploy import cf_pages_asset_hash  # noqa: PLC0415
+    from cf_pages_deploy import _asset_hashes, cf_pages_asset_hash  # noqa: PLC0415
 
     manifest_files: list[dict[str, Any]] = []
     sha_lines: list[str] = []
@@ -615,17 +615,20 @@ def build_dist(repo_root: Path, output_dir: Path, verify_only: bool = False) -> 
         shutil.copy2(src_abs, dst_abs)
         raw = dst_abs.read_bytes()
         digest = sha256_bytes(raw)
-        b3 = cf_pages_asset_hash(raw, dst_abs.suffix)
         total_bytes += len(raw)
         manifest_files.append({
             "deploy_path": dst_rel,
             "source_rel_path": src_rel,
             "bytes": len(raw),
             "sha256": digest,
-            "cf_pages_hash": b3,
             "purpose": desc,
         })
         sha_lines.append(f"{digest}  public/{dst_rel}")
+
+    copied = manifest_files[1:]  # root portal already hashed above
+    hashes = _asset_hashes([public_dir / entry["deploy_path"] for entry in copied])
+    for entry, digest in zip(copied, hashes, strict=True):
+        entry["cf_pages_hash"] = digest
 
     scan_issues = scan_built_public_dir(public_dir)
     if scan_issues:

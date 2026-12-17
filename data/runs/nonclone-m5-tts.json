@@ -1,0 +1,1640 @@
+{
+  "schema_version": 2,
+  "batch_id": "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone",
+  "config_id": "m5-tts-50m-customvoice-nonclone",
+  "generated_at": "2026-12-16",
+  "non_clone_verified": true,
+  "reference_audio": null,
+  "clone_mode": false,
+  "model_slug": "m5-tts",
+  "model_id": "m5-tts-50m-customvoice-nonclone",
+  "model_label": "M5-TTS 50M CustomVoice",
+  "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+  "voice_mode": "official_preset",
+  "default_voice": "1",
+  "license": "Apache-2.0",
+  "provenance": {
+    "weights_url": "https://huggingface.co/ASLP-lab/M5-TTS-50M-CustomVoice/tree/e871c4f80156efcd698fc22d4e6f55cd3e6c00d9",
+    "weights_revision": "ASLP-lab/M5-TTS-50M-CustomVoice @ e871c4f80156efcd698fc22d4e6f55cd3e6c00d9"
+  },
+  "weights_sha256": {
+    "config.json": "64f852f810aa3b5bda65e561a0db6597bd51191fcc066c3178f5a9a6474a3e6e",
+    "conditioning.json": "123a46c323c0fe0ae2907bd2b014facf50f8ba5359a64631055f01996c373701",
+    "model.safetensors": "faf964d33ff0e02f5a319914980b00abd1eed56c79bc27df56b543a38eab0b90"
+  },
+  "cases_jsonl_sha256": "59b49e5b8262d6b2f097026e5629835dc6b6283b742fdace62db98e894330421",
+  "seed": 20261215,
+  "device": "cuda:0",
+  "hardware_label": "RTX 3090 24GB (GPU2)",
+  "condition_id": "rtx3090-gpu-nonclone",
+  "gpu0_contended": false,
+  "scored": false,
+  "ranked": false,
+  "resource_caveat": "使用官方 speaker_id 1。长文仅生成约 40 秒，AI 抽检提示大段遗漏。",
+  "samples": [
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-clarity-01-b055060be968",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "clarity-01",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/clarity-01-b055060be968.mp3",
+      "mp3_bytes": 82989,
+      "mp3_sha256": "b055060be96842ab0af397c30f1e05b9412911f6bafe246f152cc27796c21531",
+      "wav_sha256": "77757f979b54bfbe110ed12244ab4931068f4ad32a5c715faddebb72d486641c",
+      "sample_rate": 24000,
+      "audio_seconds": 5.1,
+      "generation_seconds": 10.163,
+      "rtf": 1.9928,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-clarity-02-fc5430a8c61c",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "clarity-02",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/clarity-02-fc5430a8c61c.mp3",
+      "mp3_bytes": 122541,
+      "mp3_sha256": "fc5430a8c61cce7bc4f37cb1f6cd7916c1b4ed40cd207cf95b82136d5bda9fda",
+      "wav_sha256": "5d8806d1ae8e55efedf017495ebd398a06f03a5f09f19752d1f9a4df7f3a3e0f",
+      "sample_rate": 24000,
+      "audio_seconds": 7.58,
+      "generation_seconds": 15.351,
+      "rtf": 2.0252,
+      "asr": {
+        "sv": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把它钉进去，但力道不够，钉了好几下，还是没钉住。",
+          "han": [
+            0,
+            34
+          ]
+        },
+        "qw": {
+          "text": "桌上有颗钉子，他顺手拿起锤子想把它钉进去，但力道不够，钉了好几下还是没钉住。",
+          "han": [
+            0,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-clarity-03-bb297c01bb39",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "clarity-03",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/clarity-03-bb297c01bb39.mp3",
+      "mp3_bytes": 134061,
+      "mp3_sha256": "bb297c01bb39db2136beffb5109aa6e73195c7522c0d4264828cbe00160effc7",
+      "wav_sha256": "5926e3d1bad70dd21227d3145d3498dea5afc208966ade250e181a1cab800916",
+      "sample_rate": 24000,
+      "audio_seconds": 8.3,
+      "generation_seconds": 16.701,
+      "rtf": 2.0122,
+      "asr": {
+        "sv": {
+          "text": "她从小就长得高，大学毕业后身高已经接近1.7米，穿上那条长裙显得格外修长。",
+          "han": [
+            2,
+            33
+          ]
+        },
+        "qw": {
+          "text": "她从小就长得高，大学毕业后身高已经接近一米七，穿上那条长裙，显得格外修长。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-clarity-04-9954c990124c",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "clarity-04",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/clarity-04-9954c990124c.mp3",
+      "mp3_bytes": 72621,
+      "mp3_sha256": "9954c990124cf28b5f884860bc3a4c99c1fe76fb570f4f058362b7e21242656d",
+      "wav_sha256": "2ff94f39af17f8ec28358c7e1ed7d6c150c7086eee41e4b57dd50a0c43a9703d",
+      "sample_rate": 24000,
+      "audio_seconds": 4.46,
+      "generation_seconds": 9.144,
+      "rtf": 2.0502,
+      "asr": {
+        "sv": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        },
+        "qw": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-clarity-05-87bd19a4ba8a",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "clarity-05",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/clarity-05-87bd19a4ba8a.mp3",
+      "mp3_bytes": 102189,
+      "mp3_sha256": "87bd19a4ba8aa30b0f39be7cd23c3f17263cffbd1bb2a38954d950a8c2e322da",
+      "wav_sha256": "d809c4debb2b527c57b11a7975dda4fbf8cfb5236820f8fea0c2d90302dee1a5",
+      "sample_rate": 24000,
+      "audio_seconds": 6.3,
+      "generation_seconds": 12.732,
+      "rtf": 2.0209,
+      "asr": {
+        "sv": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        },
+        "qw": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-prosody-01-c4468dcdebc8",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "prosody-01",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/prosody-01-c4468dcdebc8.mp3",
+      "mp3_bytes": 57261,
+      "mp3_sha256": "c4468dcdebc8d33d7bbe4d83132361a97b8f93db0b897ff459ab6a682112bc32",
+      "wav_sha256": "4f9588b1ee96bdfc6ce5053dd3fb30a762c55c7f31b2470a3c51ccf26e8a4ef5",
+      "sample_rate": 24000,
+      "audio_seconds": 3.5,
+      "generation_seconds": 6.878,
+      "rtf": 1.9651,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-prosody-02-7ce720ab6021",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "prosody-02",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/prosody-02-7ce720ab6021.mp3",
+      "mp3_bytes": 52269,
+      "mp3_sha256": "7ce720ab60213fe65df45073270cfb817235cf788584b53adf811535d246f1c4",
+      "wav_sha256": "d6b4100d4c96d3451b94a86f0f3c68a2c53c96f00caf8bf78007996deff0fae8",
+      "sample_rate": 24000,
+      "audio_seconds": 3.18,
+      "generation_seconds": 6.407,
+      "rtf": 2.0147,
+      "asr": {
+        "sv": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        },
+        "qw": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-prosody-03-7561d63ad4e2",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "prosody-03",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/prosody-03-7561d63ad4e2.mp3",
+      "mp3_bytes": 82989,
+      "mp3_sha256": "7561d63ad4e29798b6aafa645b4938a042236872c736fe62f7bc61bef2a00f39",
+      "wav_sha256": "14b5c285820fd80a23a2b86e53d6219942fe7edb2a7271b6c010d4c2e492428d",
+      "sample_rate": 24000,
+      "audio_seconds": 5.1,
+      "generation_seconds": 10.247,
+      "rtf": 2.0092,
+      "asr": {
+        "sv": {
+          "text": "所以说，这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        },
+        "qw": {
+          "text": "所以说，这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-prosody-04-fda62cebe127",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "prosody-04",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/prosody-04-fda62cebe127.mp3",
+      "mp3_bytes": 71469,
+      "mp3_sha256": "fda62cebe127231f2e74b6e7b604ef11d0a032a29e352233479e75a4c5f90571",
+      "wav_sha256": "afcdab358a5abe3831e842cd78fe10c38a33013bcba0456cb31a769e1da2a7a8",
+      "sample_rate": 24000,
+      "audio_seconds": 4.38,
+      "generation_seconds": 9.259,
+      "rtf": 2.114,
+      "asr": {
+        "sv": {
+          "text": "他这个人啊说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        },
+        "qw": {
+          "text": "他这个人啊，说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-prosody-05-67090d9d5cb2",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "prosody-05",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/prosody-05-67090d9d5cb2.mp3",
+      "mp3_bytes": 71469,
+      "mp3_sha256": "67090d9d5cb2ec3520ee3aa7cf0d6b3d46fcf79a5726dbcf46a54ca975d23974",
+      "wav_sha256": "dc148725f5819834502c264ffd082a2aaeca156387961d5d5c1e41b4269fdf6f",
+      "sample_rate": 24000,
+      "audio_seconds": 4.38,
+      "generation_seconds": 8.69,
+      "rtf": 1.9841,
+      "asr": {
+        "sv": {
+          "text": "真的假的？你竟然没去，那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        },
+        "qw": {
+          "text": "真的假的？你竟然没去？那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-narration-01-9b472c3cc739",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "narration-01",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/narration-01-9b472c3cc739.mp3",
+      "mp3_bytes": 593709,
+      "mp3_sha256": "9b472c3cc739f744d65b0267ec8af33b71c38ee1e18ff0724aa0158557c103f1",
+      "wav_sha256": "4a9876928fe500110f3645cc9475caf42839dda5c779ae94f22f20e4a7acb904",
+      "sample_rate": 24000,
+      "audio_seconds": 37.02,
+      "generation_seconds": 69.49,
+      "rtf": 1.8771,
+      "asr": {
+        "sv": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前，他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动，他想起来公司楼下有家面馆之前，路过几次，一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃碗面。别的回头再说，面馆不大，靠窗有几张空桌，他随便找了一张坐下来，把手机翻了个面，放在桌上，等面上来。",
+          "han": [
+            0,
+            177
+          ]
+        },
+        "qw": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃完面，别的回头再说。面馆不大，靠窗有几张空桌，他随便找了一张坐下来，把手机翻了个面放在桌上，等面上来。",
+          "han": [
+            1,
+            177
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-narration-02-b140cbff5e73",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "narration-02",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/narration-02-b140cbff5e73.mp3",
+      "mp3_bytes": 539949,
+      "mp3_sha256": "b140cbff5e732b9bb46a1fac8c7d9031b571f5f76df2662f09a85638ad59aec5",
+      "wav_sha256": "a00a84ca90e4d4e96bef110aa919965617bef962031581111fa22cf119e909c5",
+      "sample_rate": 24000,
+      "audio_seconds": 33.66,
+      "generation_seconds": 63.834,
+      "rtf": 1.8964,
+      "asr": {
+        "sv": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入90年代，统计方法开始被引入系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累。主流系统在日常句子上的清晰度，已经接近真人朗读的水平。但在长段口播。情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可感。",
+          "han": [
+            2,
+            176
+          ]
+        },
+        "qw": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入九十年代，统计方法开始被引入，系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累，主流系统在日常句子上的清晰度已经接近真人朗读的水平，但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可感。",
+          "han": [
+            0,
+            176
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-narration-03-1280e180952a",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "narration-03",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/narration-03-1280e180952a.mp3",
+      "mp3_bytes": 639789,
+      "mp3_sha256": "1280e180952a3473869a372d4b705692235c6ce32419c54d8caa5b50e4539805",
+      "wav_sha256": "eb4a3093297140496e9346cf22019e5a7c420c72b79150bfb33ac8a4bac65de5",
+      "sample_rate": 24000,
+      "audio_seconds": 39.9,
+      "generation_seconds": 93.786,
+      "rtf": 2.3505,
+      "asr": {
+        "sv": {
+          "text": "团队立刻开始讨论要不要把导航栏改成折叠的，或者把功能入口减少一半，两周之后做出来。临测试上线，效果一般再去访谈用户才发现他们说的复杂，不是指功能多，而是指他们不知道从哪里找到最常用的那个功能，这是一个定位问题，不是数量问题，所以问题定义这件事，核心是要分清楚。用户描述的是症状还是原因用户说系统太慢。可能是因为加载慢，也可能是因为他们要点击5次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应又点来一次这三种情况对应的解法完全不同，缺失。",
+          "han": [
+            641,
+            850
+          ]
+        },
+        "qw": {
+          "text": "团队立刻开始讨论，要不要把导航栏改成折叠的，或者把功能入口减少一半。两周之后做出来，零测试上线，效果一般。再去访谈用户，才发现他们说的复杂，不是指功能多，而是指他们不知道从哪里找到最常用的那个功能。这是一个定位问题，不是数量问题。所以问题定义这件事，核心是要分清楚，用户描述的是症状还是原因。用户说系统太慢，可能是因为加载慢，也可能因为他们要点击五次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应又点了一次。这三种情况对应的解法完全不同，缺失。",
+          "han": [
+            640,
+            850
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-number-01-ad4e0670e692",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "number-01",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/number-01-ad4e0670e692.mp3",
+      "mp3_bytes": 136749,
+      "mp3_sha256": "ad4e0670e6927b01858d636d688c326fadd627676f97a03622a8183af6e1e974",
+      "wav_sha256": "2701be4232ccb1824b55dad1da4851f776628ecd3cf740547f8a96a3357e8972",
+      "sample_rate": 24000,
+      "audio_seconds": 8.46,
+      "generation_seconds": 15.941,
+      "rtf": 1.8843,
+      "asr": {
+        "sv": {
+          "text": "本次活动的截止日期是2026年3月15日，报名费用为人民币1280元整。",
+          "han": [
+            0,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": true
+          }
+        },
+        "qw": {
+          "text": "本次活动的截止日期是二零二六年三月十五日，报名费用为人民币一千二百八十元整。",
+          "han": [
+            13,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-number-02-2fffabc5f6ff",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "number-02",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/number-02-2fffabc5f6ff.mp3",
+      "mp3_bytes": 145581,
+      "mp3_sha256": "2fffabc5f6ff8e85e7d33ac84ac2335568dfb5b8bfb7339448eb1175c4479e7c",
+      "wav_sha256": "a98550358db8c952270593b37426aba8a8d6d1b54c795f073c782af30d87081d",
+      "sample_rate": 24000,
+      "audio_seconds": 9.02,
+      "generation_seconds": 17.443,
+      "rtf": 1.9338,
+      "asr": {
+        "sv": {
+          "text": "文件版本号为V3.14.2，接口延迟约为0.038秒，准确率达到98.7%。",
+          "han": [
+            0,
+            18
+          ],
+          "slots": {
+            "版本": true,
+            "延迟": true,
+            "准确率": true
+          }
+        },
+        "qw": {
+          "text": "文件版本号为 v 3.14.2，接口延迟约为零点零三八秒，准确率达到百分之九十八点七。",
+          "han": [
+            13,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": true,
+            "准确率": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-number-03-c2a006bc9535",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "number-03",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/number-03-c2a006bc9535.mp3",
+      "mp3_bytes": 132909,
+      "mp3_sha256": "c2a006bc953518409cac117cb6e57ac37fd90e886562b902767fc33273a83d57",
+      "wav_sha256": "6e113c0bd79120e7de621afd49ed82d976c8017e43d0fb9d6c25c482a9482bfb",
+      "sample_rate": 24000,
+      "audio_seconds": 8.22,
+      "generation_seconds": 15.467,
+      "rtf": 1.8817,
+      "asr": {
+        "sv": {
+          "text": "请拨打我们的客服热线，4008001234，工作时间为周一至周五上午9点到下午6点。",
+          "han": [
+            2,
+            29
+          ],
+          "slots": {
+            "电话": true,
+            "工作时间": true
+          }
+        },
+        "qw": {
+          "text": "请拨打我们的客服热线四零零八零零一二三四，工作时间为周一至周五上午九点到下午六点。",
+          "han": [
+            10,
+            29
+          ],
+          "slots": {
+            "电话": true,
+            "工作时间": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-number-04-1a4e60f3eff6",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "number-04",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/number-04-1a4e60f3eff6.mp3",
+      "mp3_bytes": 132909,
+      "mp3_sha256": "1a4e60f3eff63960ad663ba49ec6cf3310067ebffbbf4ae5b25801e6d5531b1e",
+      "wav_sha256": "a5ed3f397c051633c481c25288607a7154fc338ba8e08302ce9cc2119803310a",
+      "sample_rate": 24000,
+      "audio_seconds": 8.22,
+      "generation_seconds": 15.949,
+      "rtf": 1.9402,
+      "asr": {
+        "sv": {
+          "text": "这台服务器配备了512GB内存，当前已使用约384GB，剩余128GB可用。",
+          "han": [
+            0,
+            20
+          ],
+          "slots": {
+            "总容量": true,
+            "已使用": true,
+            "剩余": true
+          }
+        },
+        "qw": {
+          "text": "这台服务器配备了五百一十二GB内存，当前已使用约三百八十四GB，剩余一百二十八GB可用。",
+          "han": [
+            15,
+            20
+          ],
+          "slots": {
+            "总容量": true,
+            "已使用": true,
+            "剩余": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-math-01-7e65e126b132",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "math-01",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/math-01-7e65e126b132.mp3",
+      "mp3_bytes": 82989,
+      "mp3_sha256": "7e65e126b1328c9253e0a4d1b4a7895fcaabb475686b52800a3a167c12cbc53e",
+      "wav_sha256": "b922f555848ec27b30c17d89df6af223fafc1a16a996944e4d78e5e3584c52f1",
+      "sample_rate": 24000,
+      "audio_seconds": 5.1,
+      "generation_seconds": 10.195,
+      "rtf": 1.9991,
+      "asr": {
+        "sv": {
+          "text": "Exiscard Iniv encaitist, enter E Lian Suryx today.",
+          "han": [
+            3,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": false
+          }
+        },
+        "qw": {
+          "text": "Accesscard Industries Incamatest Enter Ulin Series Today.",
+          "han": [
+            3,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-math-02-9b55980da53e",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "math-02",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/math-02-9b55980da53e.mp3",
+      "mp3_bytes": 61101,
+      "mp3_sha256": "9b55980da53e9a466f955f81cb9ed9efc87f360cf1f81c57b4ba1a4ba08c11a8",
+      "wav_sha256": "77feda3a93115c10a9b9e79238e65359e5cff7ee23dfc7a39fb9ad95b49f783c",
+      "sample_rate": 24000,
+      "audio_seconds": 3.74,
+      "generation_seconds": 7.44,
+      "rtf": 1.9894,
+      "asr": {
+        "sv": {
+          "text": "23加14等于是2分之1。",
+          "han": [
+            6,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        },
+        "qw": {
+          "text": "二三加一四等于一是二分之一。",
+          "han": [
+            13,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-math-03-6bbae62daab1",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "math-03",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/math-03-6bbae62daab1.mp3",
+      "mp3_bytes": 95661,
+      "mp3_sha256": "6bbae62daab1796e97c002833b9fe6a94cbad41741ce4f0e091f2b327e59dbff",
+      "wav_sha256": "1e2d4de3019334c55079debad9c7d58757d7ac3d2209d240f0a292cd281b7fe3",
+      "sample_rate": 24000,
+      "audio_seconds": 5.9,
+      "generation_seconds": 11.644,
+      "rtf": 1.9735,
+      "asr": {
+        "sv": {
+          "text": "算法的时间复杂度为 all longs else in e间复杂度为O.",
+          "han": [
+            1,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": false
+          }
+        },
+        "qw": {
+          "text": "算法的时间复杂度为 O(log n)，空间复杂度为 O。",
+          "han": [
+            0,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-math-04-8baccfde0202",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "math-04",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/math-04-8baccfde0202.mp3",
+      "mp3_bytes": 94509,
+      "mp3_sha256": "8baccfde0202908aee348213080f75a96abfbdbd23233a48d67b662f94db2f83",
+      "wav_sha256": "2dd0c89ded57559572f4e54aae7dd33b82db03eb79039444991d9ce2bd529ee8",
+      "sample_rate": 24000,
+      "audio_seconds": 5.82,
+      "generation_seconds": 11.566,
+      "rtf": 1.9872,
+      "asr": {
+        "sv": {
+          "text": "显著性水平阿法系为0.05，当P值小于 alpha法时，拒绝原假设。",
+          "han": [
+            4,
+            17
+          ],
+          "slots": {
+            "显著性水平": true,
+            "数值": false,
+            "比较": false
+          }
+        },
+        "qw": {
+          "text": "显著性水平 alpha 为零点零五，当 p 值小于 alpha 时，拒绝原假设。",
+          "han": [
+            5,
+            17
+          ],
+          "slots": {
+            "显著性水平": true,
+            "数值": true,
+            "比较": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-mixed-01-6d516a5cd8a4",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "mixed-01",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/mixed-01-6d516a5cd8a4.mp3",
+      "mp3_bytes": 93357,
+      "mp3_sha256": "6d516a5cd8a4758f9a63d59b00e0cafc65ad8443058402cb48081d584a1949a1",
+      "wav_sha256": "eb8b8dc04b1fd37ecba2ae2be4094488564e69a30e2f57fe98f8e91773cad278",
+      "sample_rate": 24000,
+      "audio_seconds": 5.74,
+      "generation_seconds": 11.883,
+      "rtf": 2.0702,
+      "asr": {
+        "sv": {
+          "text": "这个项目用到了派ython和typepescript APII文档托管在gith page上。",
+          "han": [
+            1,
+            14
+          ],
+          "en": [
+            5,
+            5
+          ]
+        },
+        "qw": {
+          "text": "这个项目用到了 Python 和 TypeScript API 文档托管在 GitHub Pages 上。",
+          "han": [
+            0,
+            14
+          ],
+          "en": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-mixed-02-4436aec74f69",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "mixed-02",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/mixed-02-4436aec74f69.mp3",
+      "mp3_bytes": 166317,
+      "mp3_sha256": "4436aec74f694ee2f4be5ae08372ef431bd348c3a8fea20951f5fabc40c1b421",
+      "wav_sha256": "6ec18b08a30022f336622b219a829b133713094a58a48d4b238a29e70db3da8d",
+      "sample_rate": 24000,
+      "audio_seconds": 10.3,
+      "generation_seconds": 25.642,
+      "rtf": 2.4895,
+      "asr": {
+        "sv": {
+          "text": "我们的SLA是99.9%P99验展尺要控制在200毫秒以内，否则需要升级CDN差略。",
+          "han": [
+            6,
+            20
+          ],
+          "en": [
+            1,
+            4
+          ]
+        },
+        "qw": {
+          "text": "我们的SLA是百分之九十九点九，P九十九验展时要控制在两百毫秒以内，否则需要升级CDN产率。",
+          "han": [
+            20,
+            20
+          ],
+          "en": [
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-mixed-03-afbc6693c979",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "mixed-03",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/mixed-03-afbc6693c979.mp3",
+      "mp3_bytes": 111021,
+      "mp3_sha256": "afbc6693c979b1df0ba9e03fcd13b8ef5b371e2e565b79ec4f6a7f665d04d120",
+      "wav_sha256": "318f246eb2676cc10555be48bfa9858f609343bda10b4345aa31e961b99e8cb6",
+      "sample_rate": 24000,
+      "audio_seconds": 6.86,
+      "generation_seconds": 13.52,
+      "rtf": 1.9709,
+      "asr": {
+        "sv": {
+          "text": "这次code review的重点在于H case的处理，尤其是涉及到no pointer的情况。",
+          "han": [
+            0,
+            19
+          ],
+          "en": [
+            2,
+            6
+          ]
+        },
+        "qw": {
+          "text": "这次 code review 的重点在于 edge case 的处理，尤其是涉及到 null pointer 的情况。",
+          "han": [
+            0,
+            19
+          ],
+          "en": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "m5-tts-50m-customvoice-nonclone",
+      "model_slug": "m5-tts",
+      "model_id": "m5-tts-50m-customvoice-nonclone",
+      "model_label": "M5-TTS 50M CustomVoice",
+      "checkpoint": "ASLP-lab/M5-TTS-50M-CustomVoice",
+      "voice_mode": "official_preset",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "m5-tts-50m-customvoice-nonclone-mixed-04-918ae60422e4",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-m5-tts-50m-customvoice-nonclone"
+      ],
+      "voice_id": "1",
+      "language_tag": "zh",
+      "case_id": "mixed-04",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU2)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/m5-tts/mixed-04-918ae60422e4.mp3",
+      "mp3_bytes": 131757,
+      "mp3_sha256": "918ae60422e481f2432fd0a288ce1380b980e5de033de6d01acaf93845caedff",
+      "wav_sha256": "afb99cdd576e0244ae873eb3f83be532e145cc47a77dd17028504bdb7308f697",
+      "sample_rate": 24000,
+      "audio_seconds": 8.14,
+      "generation_seconds": 15.756,
+      "rtf": 1.9356,
+      "asr": {
+        "sv": {
+          "text": "chatedGPT发布之后，大家对LM的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            0,
+            26
+          ],
+          "en": [
+            2,
+            3
+          ]
+        },
+        "qw": {
+          "text": "ChatGPT发布之后，大家对LM的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            0,
+            26
+          ],
+          "en": [
+            1,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "base25_completed": 25,
+    "base25_expected": 25,
+    "base25_rtf_median": 1.9894,
+    "peak_allocated_gb": 2.1,
+    "voice_matrix_completed": 0,
+    "voice_matrix_expected": 0,
+    "logical_batch_samples": 25,
+    "unique_mp3_count": 25,
+    "initial_failures": 0,
+    "contended_count": 0
+  },
+  "model_judge_audit": {
+    "auditor_type": "model",
+    "auditor_model_id": "gemini-4-neon",
+    "audited_date": "2026-12-16",
+    "sampled_count": 3,
+    "total_base_cases": 25,
+    "items": [
+      {
+        "case_id": "narration-03",
+        "category": "narration",
+        "observations": [
+          "全长约 39.9 秒，长文出现大段遗漏，请对照原文复听。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "1280e180952a",
+        "wav_sha256": "eb4a3093297140496e9346cf22019e5a7c420c72b79150bfb33ac8a4bac65de5"
+      },
+      {
+        "case_id": "math-01",
+        "category": "math",
+        "observations": [
+          "前半公式听起来像无法辨认的英语音节。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "7e65e126b132",
+        "wav_sha256": "b922f555848ec27b30c17d89df6af223fafc1a16a996944e4d78e5e3584c52f1"
+      },
+      {
+        "case_id": "mixed-02",
+        "category": "mixed",
+        "observations": [
+          "SLA 和 CDN 可辨，「延迟」和「策略」附近有错音。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "4436aec74f69",
+        "wav_sha256": "6ec18b08a30022f336622b219a829b133713094a58a48d4b238a29e70db3da8d"
+      }
+    ]
+  },
+  "scoring_note": "双 ASR 已完成。自动诊断仅基于默认声线 25 题，人工听审和读法裁决待完成，暂不排名。",
+  "diagnostics": {
+    "protocol": "nonclone-asr-1",
+    "metrics": {
+      "sv_clarity_han": 2.08,
+      "sv_mixed_en": 55.56,
+      "sv_mixed_han": 8.86,
+      "sv_narration_han": 53.45,
+      "sv_prosody_han": 0.0,
+      "sv_number_slots": 100.0,
+      "sv_math_slots": 12.5,
+      "qw_clarity_han": 0.0,
+      "qw_mixed_en": 16.67,
+      "qw_mixed_han": 25.32,
+      "qw_narration_han": 53.28,
+      "qw_prosody_han": 0.0,
+      "qw_number_slots": 90.0,
+      "qw_math_slots": 25.0
+    },
+    "counts": {
+      "sv_clarity_han": [
+        3,
+        144
+      ],
+      "sv_mixed_en": [
+        10,
+        18
+      ],
+      "sv_mixed_han": [
+        7,
+        79
+      ],
+      "sv_narration_han": [
+        643,
+        1203
+      ],
+      "sv_prosody_han": [
+        0,
+        87
+      ],
+      "sv_number_slots": [
+        10,
+        10
+      ],
+      "sv_math_slots": [
+        1,
+        8
+      ],
+      "qw_clarity_han": [
+        0,
+        144
+      ],
+      "qw_mixed_en": [
+        3,
+        18
+      ],
+      "qw_mixed_han": [
+        20,
+        79
+      ],
+      "qw_narration_han": [
+        641,
+        1203
+      ],
+      "qw_prosody_han": [
+        0,
+        87
+      ],
+      "qw_number_slots": [
+        9,
+        10
+      ],
+      "qw_math_slots": [
+        2,
+        8
+      ]
+    },
+    "engines": {
+      "sv": {
+        "asr_repo_id": "FunAudioLLM/SenseVoiceSmall",
+        "asr_revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+      },
+      "qw": {
+        "asr_repo_id": "Qwen/Qwen3-ASR-1.7B",
+        "asr_revision": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+      }
+    },
+    "candidate_readings": {
+      "number-01": {
+        "日期": [
+          "2026年3月15日",
+          "二零二六年三月十五日",
+          "二〇二六年三月十五日"
+        ],
+        "金额": [
+          "1280元",
+          "1,280元",
+          "一千二百八十元",
+          "一千两百八十元",
+          "1280元整",
+          "1,280元整",
+          "一千二百八十元整",
+          "一千两百八十元整"
+        ]
+      },
+      "number-02": {
+        "版本": [
+          "v3.14.2",
+          "v三点一四点二"
+        ],
+        "延迟": [
+          "0.038秒",
+          "零点零三八秒"
+        ],
+        "准确率": [
+          "98.7%",
+          "百分之九十八点七",
+          "九十八点七percent"
+        ]
+      },
+      "number-03": {
+        "电话": [
+          "4008001234",
+          "400-800-1234",
+          "四零零八零零一二三四",
+          "四零零八零零幺二三四"
+        ],
+        "工作时间": [
+          "周一至周五上午九点到下午六点",
+          "周一至周五上午9点到下午6点"
+        ]
+      },
+      "number-04": {
+        "总容量": [
+          "512gb",
+          "512吉字节",
+          "五百一十二gb",
+          "五百一十二吉字节"
+        ],
+        "已使用": [
+          "384gb",
+          "384吉字节",
+          "三百八十四gb",
+          "三百八十四吉字节"
+        ],
+        "剩余": [
+          "128gb",
+          "128吉字节",
+          "一百二十八gb",
+          "一百二十八吉字节"
+        ]
+      },
+      "math-01": {
+        "二次方程": [
+          "x²+2x-3=0",
+          "x的平方加二x减三等于零",
+          "x平方加二x减三等于零",
+          "x的平方加2x减3等于0",
+          "x平方加2x减3等于0"
+        ],
+        "问题": [
+          "求x的值"
+        ]
+      },
+      "math-02": {
+        "分数等式": [
+          "三分之二加四分之一等于十二分之十一",
+          "2/3+1/4=11/12"
+        ]
+      },
+      "math-03": {
+        "时间复杂度": [
+          "o(nlogn)",
+          "大onlogn",
+          "大o括号nlogn括号"
+        ],
+        "空间复杂度": [
+          "o(n)",
+          "大on",
+          "大o括号n括号"
+        ]
+      },
+      "math-04": {
+        "显著性水平": [
+          "α",
+          "阿尔法",
+          "alpha"
+        ],
+        "数值": [
+          "0.05",
+          "零点零五"
+        ],
+        "比较": [
+          "p值小于阿尔法",
+          "p值小于α",
+          "p值小于alpha"
+        ]
+      }
+    }
+  }
+}

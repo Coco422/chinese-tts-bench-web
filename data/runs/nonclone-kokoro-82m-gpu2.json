@@ -38,7 +38,7 @@
   "gpu0_contended": false,
   "scored": false,
   "ranked": false,
-  "scoring_note": "本批为 RTX 3090 (GPU2) 速度与硬件对照批次（25/25 base25 + 16/16 zh8voices），独立于已上线的 CPU 批次。沿用默认中文前端，narration-02/03 存在 510 音素硬截断；未 ASR / 人工盲听评分，不参与排名。",
+  "scoring_note": "双 ASR 已完成。自动诊断仅基于默认声线 25 题，人工听审和读法裁决待完成，暂不排名。",
   "resource_caveat": "RTX 3090 24GB (GPU2) 中位 RTF 0.0221×（峰值显存分配 0.93 GB）；注意 narration-02/03 受默认中文前端 510 音素硬截断导致输出偏短，速度数字仅作含截断条件的工程参考。",
   "completeness_findings": [
     "与 CPU 批次同款 kokoro==0.9.4 默认前端（kokoro/pipeline.py L427–429）：narration-02（764→510 音素）与 narration-03（第 2 段 598→510、第 4 段 569→510）发生输入硬截断；",
@@ -175,7 +175,23 @@
       "wav_sha256": "8ec44dae198d9cdbe591fd7bbad209b7091bdba05d3f9cf8751b2ee29e626eb7",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-clarity-02",
@@ -212,7 +228,23 @@
       "wav_sha256": "51e0afe7f7e15e6fcb713e8234e5e11c8aaf11ea7701c1726426959e587abfc7",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "桌上有颗钉子，他顺手拿起锤子想把他钉进去，但力道不够，钉了好几下，还是没钉住。",
+          "han": [
+            1,
+            34
+          ]
+        },
+        "qw": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把它钉进去，但力道不够，钉了好几下还是没钉住。",
+          "han": [
+            0,
+            34
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-clarity-03",
@@ -249,7 +281,23 @@
       "wav_sha256": "a3163b09b39987a306082356714df812b05e6d68112da365233ed2b7798023cc",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "他从小就长得高，大学毕业后身高已经接近1.7米，穿上那条长裙显得格外修长。",
+          "han": [
+            3,
+            33
+          ]
+        },
+        "qw": {
+          "text": "她从小就长得高，大学毕业后身高已经接近一米七，穿上那条长裙显得格外修长。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-clarity-04",
@@ -286,7 +334,23 @@
       "wav_sha256": "850d7c9052c4ebf52da869111fd917bfabd782a89e2adaedece2953c5cf1b027",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        },
+        "qw": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-clarity-05",
@@ -323,7 +387,23 @@
       "wav_sha256": "c6032c25c9de79c17d43ce6e73c7250a6695f9caed1a64c4d22dfd8bda1d1e74",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        },
+        "qw": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-prosody-01",
@@ -362,7 +442,23 @@
       "wav_sha256": "6f86dfe2a6a194f1e84d8d38b6c58fdb2feb2954406047745daac8ecb91740d0",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-prosody-02",
@@ -399,7 +495,23 @@
       "wav_sha256": "dcd4df88f9112656716f7d42d789d66612b317ad5d78b14f5d588f04c6867375",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "别急，慢慢来，我等你没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        },
+        "qw": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-prosody-03",
@@ -436,7 +548,23 @@
       "wav_sha256": "090114d73c305b63c06489c9467e4511b09fa2905d582056727183c8e295883a",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "所以说这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        },
+        "qw": {
+          "text": "所以说，这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-prosody-04",
@@ -473,7 +601,23 @@
       "wav_sha256": "e3b57164907f5127d35f9fcb9f777e67197553632d322dfbfaf36ed0a90cac8a",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "他这个人啊说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        },
+        "qw": {
+          "text": "他这个人啊，说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-prosody-05",
@@ -510,7 +654,23 @@
       "wav_sha256": "d7d18a632b7acac6de0610a57f5fe10dcc90666f47ea2117d7f60cc2ab8dbab3",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "真的假的，你竟然没去，那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        },
+        "qw": {
+          "text": "真的假的？你竟然没去？那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-narration-01",
@@ -547,7 +707,23 @@
       "wav_sha256": "b17e2b7e01b8e5b27b623650e4e46c48d73bd968c7c20350d51a227387a1e385",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前，他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不响动。他想起来公司楼下有家面馆之前路过几次，一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃碗面，别的回头再说。面馆不大，靠窗有几张空桌，他随便找了一张坐下来，把手机翻了个面，放在桌上等面上来。",
+          "han": [
+            1,
+            177
+          ]
+        },
+        "qw": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次，一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃碗面，别的回头再说。面馆不大，靠窗有几张空桌，他随便找了一张坐下来，把手机翻了各面放在桌上，等面上来。",
+          "han": [
+            1,
+            177
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-narration-02",
@@ -584,7 +760,23 @@
       "wav_sha256": "0f68ac777e359b5914b9bf9005c51917d21eefe609c21ae4bc5eab31f938859d",
       "scored": false,
       "completeness_flag": "hard_truncated_510_phonemes",
-      "completeness_detail": "默认中文前端单段超 510 音素上限（kokoro/pipeline.py L427–429：764→510 音素硬截断）。"
+      "completeness_detail": "默认中文前端单段超 510 音素上限（kokoro/pipeline.py L427–429：764→510 音素硬截断）。",
+      "asr": {
+        "sv": {
+          "text": "合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段听起来机械而不连贯。进入90年代，统计方法开始被引入系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累主流系统。",
+          "han": [
+            61,
+            176
+          ]
+        },
+        "qw": {
+          "text": "合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入九十年代，统计方法开始被引入，系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累，主流系。",
+          "han": [
+            60,
+            176
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-narration-03",
@@ -621,7 +813,23 @@
       "wav_sha256": "ad35b4d375df62465c8393eb137aadc10466e58ed2298294ccb6407dd896d468",
       "scored": false,
       "completeness_flag": "hard_truncated_510_phonemes",
-      "completeness_detail": "默认中文前端第 2 段（598→510）与第 4 段（569→510）发生 510 音素硬截断。"
+      "completeness_detail": "默认中文前端第 2 段（598→510）与第 4 段（569→510）发生 510 音素硬截断。",
+      "asr": {
+        "sv": {
+          "text": "在开始做一件事之前，先把问题本身看清楚，往往比把方案设计得完美更重要。这听起来像废话，但在实际工作中，很多团队确实跳过了这一步。过一种很常见的情况，产品经理拿到用户反馈说用户觉得页面太复杂。团队立刻开始讨论要不要把导航栏改成折叠的，或者把功能入口减少一半，两周之后做出来，以测试上线，效果一般。再去访谈用户才发现他们说的复杂，不是指功能多，而是指他们不知道从哪里找到字。所以问题定义这件事核心是要分清楚用户描述的是症状还是原因。用户说系统太慢，可能是因为加载慢，也可能是因为他们要点击5次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应，又点了一次。这三种情况对应的谢法完全不同。一类问题表面上是功能缺失，实际上是流程设计的问题。比如用户说我们需要一个批量导出功能，但真正的场景是他们每个月末要把数据整理成报表发给管理层，而这件事的瓶颈不在于导出，而在于数据本身不干净，每次导出之后还要手动处理很久。如果只做了导出功能用。那怎么把问题看清楚，有几个我觉得比较实用的做法。第一，直接观察用户怎么操作，而不是听他们描述。用户在描述问题的时候，会不自觉地加入他们自己对解决方案的预设。观察操作过程，可以看到他们在哪里停下来，想了很久，在哪里做了多次重视，在哪里绕开了系统提供的路径，自己想办法。这些地方往往就是真正的问题所在。第二，把问题陈述里的解决方案拨掉。我们需要一个搜索功能，把搜索功能拨掉，剩下的是什么是用户找不到他们想要的内容，这才是问题。搜索是一种可能的卸法，但不是唯一的泄法，说不定更好的做法是改进分类结构，或者在合适的位置加一个推荐入口。第三问，然后呢，用户完成这个操作之后会做什么？他们真正的目标是什么？有时候一个功能的使用，只是整条工作流理的一个环节。如果只优化这个环节，而前后两端还是段的用户体验的改善会非常有限。这些方法不复杂，难的是在已经有了一个看起来合理的方案之后，还愿意停下来问一句，我们解决的是不是正确的问题。尤其是在有时间压力的时候，这一步很容易被跳过，但跳过这一步的代价通常比多花一两天弄清楚问题要高得多。",
+          "han": [
+            53,
+            850
+          ]
+        },
+        "qw": {
+          "text": "在开始做一件事之前，先把问题本身看清楚，往往比把方案设计得完美更重要。这听起来像废话，但在实际工作中，很多团队确实跳过了这一步。过一种很常见的情况，产品经理拿到用户反馈，说用户觉得页面太复杂，团队立刻开始讨论要不要把导航栏改成折叠的，或者把功能入口减少一半。两周之后做出来一测试上线，效果一般。再去访谈用户，才发现他们说的复杂不是指功能多，而是指他们不知道从哪里找到字。所以问题定义这件事和心事要分清楚，用户描述的是症状还是原因？用户说系统太慢，可能是因为加载慢，也可能是因为他们要点击五次才能完成一个操作，或者是因为每次操作完都没有及时反馈，导致他们以为没响应又点了一次。这三种情况对应的解法完全不同。一类问题表面上是功能缺失，实际上是流程设计的问题。比如用户说我们需要一个批量导出功能，但真正的场景是他们每个月末要把数据整理成报表发给管理层，而这件事的瓶颈不在于导出，而在于数据本身不干净，每次导出之后还要手动处理很久。如果只做了导出功能，那怎么把问题看清楚？有几个我觉得比较实用的做法。第一，直接观察用户怎么操作，而不是听他们描述。用户在描述问题的时候，会不自觉地加入他们自己对解决方案的预设。观察操作过程，可以看到他们在哪里停下来想了很久，在哪里做了多次重试，在哪里绕开了系统提供的路径自己想办法，这些地方往往就是真正的问题所在。第二，把问题陈述里的解决方案剥掉。我们需要一个搜索功能，把搜索功能剥掉，剩下的是什么？是用户找不到他们想要的内容，这才是问题。搜索是一种可能的解法，但不是唯一的解法。说不定更好的做法是改进分类结构，或者在合适的位置加一个推荐入口。第三，问然后呢？用户完成这个操作之后会做什么？他们真正的目标是什么？有时候一个功能的使用只是整条工作流里的一个环节，如果只优化这个环节，而前后两端还是断的，用户体验的改善会非常有限。这些方法不复杂，难的是在已经有了一个看起来合理的方案之后，还愿意停下来问一句，我们解决的是不是正确的问题？尤其是在有时间压力的时候，这一步很容易被跳过。但跳过这一步的代价，通常比多花一两天弄清楚问题要高得多。",
+          "han": [
+            47,
+            850
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-number-01",
@@ -658,7 +866,31 @@
       "wav_sha256": "ef2ce2d90ca1575b3aca5bf5f666cbad11b4396b5c7ca72484560a36cf17e135",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "本次活动的截止日期是2026年3月15日，报名费用为人民币1280元整。",
+          "han": [
+            0,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": true
+          }
+        },
+        "qw": {
+          "text": "本次活动的截止日期是二零二六年三月十五日，报名费用为人民币一二百八十元整。",
+          "han": [
+            12,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": false
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-number-02",
@@ -695,7 +927,33 @@
       "wav_sha256": "02a638cd96e2de4cc01f8a0431beb85165d24a9e500be6bf4cdbc5bbd85c0f7f",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "文件版本号为3.142，接口延迟约为0.038秒，准确率达到98.7%。",
+          "han": [
+            0,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": true,
+            "准确率": true
+          }
+        },
+        "qw": {
+          "text": "文件版本号为三点一四二，接口延迟约为零点零三八秒，准确率达到百分之九十八点七。",
+          "han": [
+            18,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": true,
+            "准确率": true
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-number-03",
@@ -732,7 +990,31 @@
       "wav_sha256": "00629833558199f3cb7ccdfd9ec6c024484a2d49afac01e2f8853c55b86ec834",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "请拨打我们的客服热线，400-800-1234，工作时间为周一至周五上午9点到下午6点。",
+          "han": [
+            2,
+            29
+          ],
+          "slots": {
+            "电话": true,
+            "工作时间": true
+          }
+        },
+        "qw": {
+          "text": "请拨打我们的客服热线四百负八百负一千二百三十四，工作时间为周一至周五上午九点到下午六点。",
+          "han": [
+            13,
+            29
+          ],
+          "slots": {
+            "电话": false,
+            "工作时间": true
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-number-04",
@@ -769,7 +1051,33 @@
       "wav_sha256": "0a52e0d74fa5bc8c3a3b18d4594e87bbdbddff42628ce35460b87e456fd35a7f",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这台服务器配备了512内存，当前已使用约384，剩余128可用。",
+          "han": [
+            0,
+            20
+          ],
+          "slots": {
+            "总容量": false,
+            "已使用": false,
+            "剩余": false
+          }
+        },
+        "qw": {
+          "text": "这台服务器配备了五百一十二内存，当前已使用约三百八十四，剩余一百二十八可用。",
+          "han": [
+            15,
+            20
+          ],
+          "slots": {
+            "总容量": false,
+            "已使用": false,
+            "剩余": false
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-math-01",
@@ -806,7 +1114,31 @@
       "wav_sha256": "603e22fe8456552139221f5058a405b9c8a43f06a2f8de7f790fabb5793db30b",
       "scored": false,
       "completeness_flag": "g2p_non_han_passthrough_unscored",
-      "completeness_detail": "misaki[zh] 默认 lang_code='z' 下拉丁/数学符号未转中文音素（需 ASR 与人工核验）。"
+      "completeness_detail": "misaki[zh] 默认 lang_code='z' 下拉丁/数学符号未转中文音素（需 ASR 与人工核验）。",
+      "asr": {
+        "sv": {
+          "text": "哈尔30球的值。",
+          "han": [
+            3,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": false
+          }
+        },
+        "qw": {
+          "text": "二三零求的值。",
+          "han": [
+            3,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": false
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-math-02",
@@ -843,7 +1175,29 @@
       "wav_sha256": "cb94d718de3e3bb89c856dd3a7b9447145eb0473b0620eb784a7cc6c62e09e5f",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "3分之24分之1、12分之10亿。",
+          "han": [
+            7,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        },
+        "qw": {
+          "text": "三分之二，四分之一，十二分之十一。",
+          "han": [
+            14,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-math-03",
@@ -880,7 +1234,31 @@
       "wav_sha256": "1b46c22a55845835791fabfc64426c8f76bb8e5a39eb6e536f6584daa9fe7faf",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "算法的时间复杂度为N冷泥空间复杂度为N。",
+          "han": [
+            2,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": false
+          }
+        },
+        "qw": {
+          "text": "算法的时间复杂度为n，空间复杂度为n。",
+          "han": [
+            0,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": false
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-math-04",
@@ -917,7 +1295,33 @@
       "wav_sha256": "1df1fedef1d15e5758060cccf4bf6e2d55b667faaaa94125c0fb82994651e759",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "显著性水平设为0.05，当值小于10拒绝原假设。",
+          "han": [
+            1,
+            17
+          ],
+          "slots": {
+            "显著性水平": false,
+            "数值": true,
+            "比较": false
+          }
+        },
+        "qw": {
+          "text": "显著性水平设为零点零五，当值小于时，拒绝原假设。",
+          "han": [
+            4,
+            17
+          ],
+          "slots": {
+            "显著性水平": false,
+            "数值": true,
+            "比较": false
+          }
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-mixed-01",
@@ -954,7 +1358,31 @@
       "wav_sha256": "21e669732f6779e5e2c2f6358b8bb6d98ab8885577463aecca8a2885a47063c0",
       "scored": false,
       "completeness_flag": "g2p_non_han_passthrough_unscored",
-      "completeness_detail": "misaki[zh] 默认 lang_code='z' 下拉丁/数学符号未转中文音素（需 ASR 与人工核验）。"
+      "completeness_detail": "misaki[zh] 默认 lang_code='z' 下拉丁/数学符号未转中文音素（需 ASR 与人工核验）。",
+      "asr": {
+        "sv": {
+          "text": "这个项目用到了宇通和聚bI文档托管在一度b上。",
+          "han": [
+            5,
+            14
+          ],
+          "en": [
+            5,
+            5
+          ]
+        },
+        "qw": {
+          "text": "这个项目用到了宇通和巨贝奇埃文档托管在易都BI上。",
+          "han": [
+            8,
+            14
+          ],
+          "en": [
+            5,
+            5
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-mixed-02",
@@ -991,7 +1419,31 @@
       "wav_sha256": "095e57b9102729433e00840fbf65c4e04868ab41d38a98d1136a8a8a658acf43",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "我们的C是99.9%，99延迟要控制在2版级内，否则需要升级策略。",
+          "han": [
+            2,
+            20
+          ],
+          "en": [
+            4,
+            4
+          ]
+        },
+        "qw": {
+          "text": "我们的C是百分之九十九点九九十九，延迟要控制在二板以内，否则需要升级策略。",
+          "han": [
+            13,
+            20
+          ],
+          "en": [
+            4,
+            4
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-mixed-03",
@@ -1028,7 +1480,31 @@
       "wav_sha256": "79df8f1e53eb0f3f378d64e28915b5545aea6968e0a0bca990ef47fc14ebddb6",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "这次old day的重点在于ada加斯的处理，尤其是涉及到努的情况。",
+          "han": [
+            3,
+            19
+          ],
+          "en": [
+            6,
+            6
+          ]
+        },
+        "qw": {
+          "text": "这次奥迪A6的重点在于Adidas的处理，尤其是涉及到努尔本德的情况。",
+          "han": [
+            6,
+            19
+          ],
+          "en": [
+            6,
+            6
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoxiao-mixed-04",
@@ -1065,7 +1541,31 @@
       "wav_sha256": "09a554e24e95e1ee9ce260c80ba2e3b8f2e5f3fffff72b7eb0c114c55072b2c1",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "他的发布之后，大家队的兴趣明显上升，各种而应用也开始井喷式出现。",
+          "han": [
+            4,
+            26
+          ],
+          "en": [
+            3,
+            3
+          ]
+        },
+        "qw": {
+          "text": "它的发布之后，大家对的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            2,
+            26
+          ],
+          "en": [
+            2,
+            3
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaobei-clarity-01",
@@ -1102,7 +1602,23 @@
       "wav_sha256": "d987d8c36090a79323dec7f96949e033e85bce9150d3d55463aa16ffbdbe7d16",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaobei-prosody-01",
@@ -1139,7 +1655,23 @@
       "wav_sha256": "ef8405abc443761954ab9d8ae63f6edeb2a4469607029819b60e10bb609af02d",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoni-clarity-01",
@@ -1176,7 +1708,23 @@
       "wav_sha256": "e950c1f32a627da5b0f54bda13a4332ca8cf9c3604aae41173a3d5bdab8ff047",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，背景地铁已号先延长运营至次日凌晨亮点。",
+          "han": [
+            5,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoni-prosody-01",
@@ -1213,7 +1761,23 @@
       "wav_sha256": "bb4c9f9572437daaca58dee673f9e8f0f007e008f75666ec7564e6bd57b65f43",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoyi-clarity-01",
@@ -1250,7 +1814,23 @@
       "wav_sha256": "2c5e101fc33d02e83650a87fb1acd38909493c6f6653212d0e42e41ba45aaeaa",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zf_xiaoyi-prosody-01",
@@ -1287,7 +1867,23 @@
       "wav_sha256": "d1d27ac8f13ad915abf0fe59f96b543f38bad4c66c0338553d7f735c07339074",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunjian-clarity-01",
@@ -1324,7 +1920,23 @@
       "wav_sha256": "276656e17bac6b286618fb4f2baee434e3b04b916e4362b95ae2e8493ea299b5",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunjian-prosody-01",
@@ -1361,7 +1973,23 @@
       "wav_sha256": "487677fec94970538436325b8c748e8c29303793b541cd1fcd5853aa7fea3cd0",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunxi-clarity-01",
@@ -1398,7 +2026,23 @@
       "wav_sha256": "ff8c580e7a442209949a6dcb1b9a20d78c5c1c2dde6e22fd922eb3b267eb6ab3",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunxi-prosody-01",
@@ -1435,7 +2079,23 @@
       "wav_sha256": "c4aa01976799685bfa240d17d29f8eade042d174c6fd6ae8469bdaced5eacec4",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunxia-clarity-01",
@@ -1472,7 +2132,23 @@
       "wav_sha256": "ee453ea15c15b939a0dddcddf93d0343e41cb6433294aea36ab27d1caaf786e2",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunxia-prosody-01",
@@ -1509,7 +2185,23 @@
       "wav_sha256": "c74d66b36dcc7e3011b23d383c45c4ef6fedb3264cac700309d1357aeba99433",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunyang-clarity-01",
@@ -1546,7 +2238,23 @@
       "wav_sha256": "808695754c1fffc3ff11ec61df0e708bd3b4ec32ead6dfc918bfbbe7560f7259",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "kokoro-82m-gpu2-zm_yunyang-prosody-01",
@@ -1583,7 +2291,222 @@
       "wav_sha256": "a0e256718e475cd74aa714e70881d630ef71f040eb00413425a9cf64552282bc",
       "scored": false,
       "completeness_flag": null,
-      "completeness_detail": null
+      "completeness_detail": null,
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "diagnostics": {
+    "protocol": "nonclone-asr-1",
+    "metrics": {
+      "sv_clarity_han": 3.47,
+      "sv_mixed_en": 100.0,
+      "sv_mixed_han": 17.72,
+      "sv_narration_han": 9.56,
+      "sv_prosody_han": 0.0,
+      "sv_number_slots": 60.0,
+      "sv_math_slots": 12.5,
+      "qw_clarity_han": 0.0,
+      "qw_mixed_en": 94.44,
+      "qw_mixed_han": 36.71,
+      "qw_narration_han": 8.98,
+      "qw_prosody_han": 0.0,
+      "qw_number_slots": 40.0,
+      "qw_math_slots": 12.5
+    },
+    "counts": {
+      "sv_clarity_han": [
+        5,
+        144
+      ],
+      "sv_mixed_en": [
+        18,
+        18
+      ],
+      "sv_mixed_han": [
+        14,
+        79
+      ],
+      "sv_narration_han": [
+        115,
+        1203
+      ],
+      "sv_prosody_han": [
+        0,
+        87
+      ],
+      "sv_number_slots": [
+        6,
+        10
+      ],
+      "sv_math_slots": [
+        1,
+        8
+      ],
+      "qw_clarity_han": [
+        0,
+        144
+      ],
+      "qw_mixed_en": [
+        17,
+        18
+      ],
+      "qw_mixed_han": [
+        29,
+        79
+      ],
+      "qw_narration_han": [
+        108,
+        1203
+      ],
+      "qw_prosody_han": [
+        0,
+        87
+      ],
+      "qw_number_slots": [
+        4,
+        10
+      ],
+      "qw_math_slots": [
+        1,
+        8
+      ]
+    },
+    "engines": {
+      "sv": {
+        "asr_repo_id": "FunAudioLLM/SenseVoiceSmall",
+        "asr_revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+      },
+      "qw": {
+        "asr_repo_id": "Qwen/Qwen3-ASR-1.7B",
+        "asr_revision": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+      }
+    },
+    "candidate_readings": {
+      "number-01": {
+        "日期": [
+          "2026年3月15日",
+          "二零二六年三月十五日",
+          "二〇二六年三月十五日"
+        ],
+        "金额": [
+          "1280元",
+          "1,280元",
+          "一千二百八十元",
+          "一千两百八十元",
+          "1280元整",
+          "1,280元整",
+          "一千二百八十元整",
+          "一千两百八十元整"
+        ]
+      },
+      "number-02": {
+        "版本": [
+          "v3.14.2",
+          "v三点一四点二"
+        ],
+        "延迟": [
+          "0.038秒",
+          "零点零三八秒"
+        ],
+        "准确率": [
+          "98.7%",
+          "百分之九十八点七",
+          "九十八点七percent"
+        ]
+      },
+      "number-03": {
+        "电话": [
+          "4008001234",
+          "400-800-1234",
+          "四零零八零零一二三四",
+          "四零零八零零幺二三四"
+        ],
+        "工作时间": [
+          "周一至周五上午九点到下午六点",
+          "周一至周五上午9点到下午6点"
+        ]
+      },
+      "number-04": {
+        "总容量": [
+          "512gb",
+          "512吉字节",
+          "五百一十二gb",
+          "五百一十二吉字节"
+        ],
+        "已使用": [
+          "384gb",
+          "384吉字节",
+          "三百八十四gb",
+          "三百八十四吉字节"
+        ],
+        "剩余": [
+          "128gb",
+          "128吉字节",
+          "一百二十八gb",
+          "一百二十八吉字节"
+        ]
+      },
+      "math-01": {
+        "二次方程": [
+          "x²+2x-3=0",
+          "x的平方加二x减三等于零",
+          "x平方加二x减三等于零",
+          "x的平方加2x减3等于0",
+          "x平方加2x减3等于0"
+        ],
+        "问题": [
+          "求x的值"
+        ]
+      },
+      "math-02": {
+        "分数等式": [
+          "三分之二加四分之一等于十二分之十一",
+          "2/3+1/4=11/12"
+        ]
+      },
+      "math-03": {
+        "时间复杂度": [
+          "o(nlogn)",
+          "大onlogn",
+          "大o括号nlogn括号"
+        ],
+        "空间复杂度": [
+          "o(n)",
+          "大on",
+          "大o括号n括号"
+        ]
+      },
+      "math-04": {
+        "显著性水平": [
+          "α",
+          "阿尔法",
+          "alpha"
+        ],
+        "数值": [
+          "0.05",
+          "零点零五"
+        ],
+        "比较": [
+          "p值小于阿尔法",
+          "p值小于α",
+          "p值小于alpha"
+        ]
+      }
+    }
+  }
 }

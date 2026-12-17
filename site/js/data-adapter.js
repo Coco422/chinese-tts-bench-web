@@ -4,15 +4,15 @@
  * Single source of truth for:
  *  - Loading the frozen public v1-mini prompt bank (`benchmarks/v1-mini/cases.jsonl`)
  *  - Loading the audited catalog (`data/catalog/models.json`)
- *  - Loading the official preset voice directory (`data/catalog/official-voices.json`, 78 verified voices)
- *  - Loading all authorized non-clone public run manifests (`data/runs/nonclone-*.json`, 8 playable batches:
- *    7 RTX 3090 GPU configs + 1 preserved Kokoro-82M CPU batch)
+ *  - Loading the official preset voice directory (`data/catalog/official-voices.json`, 169 verified voices)
+ *  - Loading all authorized non-clone public run manifests (`data/runs/nonclone-*.json`, 14 playable batches:
+ *    13 RTX 3090 GPU configs + 1 preserved Kokoro-82M CPU batch)
  *  - Enforcing strict separation across:
- *      * 7 GPU configs (not 7 independent model families; Qwen3 has 0.6B/1.7B, Kokoro has CPU+GPU2)
+ *      * 13 GPU configs across multiple model families
  *      * 3 non-clone voice modes (`official_preset` | `reference_free_design` | `reference_free_random`)
  *      * Hardware conditions (`rtx3090-gpu-nonclone` vs `cpu-x86-8t-official-preset-nonstream`)
  *      * Generated file counts (e.g. 25/25) vs quality evaluation (unscored; zero composite score / ranking)
- *      * Model Judge 5-case diagnostic findings vs ASR / human blind listening
+ *      * Model Judge targeted diagnostic findings vs ASR / human blind listening
  *      * Quarantined (MOSS-TTS Local v1.5 runner stereo-flatten bug), Held (OmniVoice codec license),
  *        Preserved CPU timeout (CosyVoice CPU 23/25 + 2 timeouts), and Pending/Blocked candidates
  */
@@ -119,13 +119,25 @@ export const VOICE_MODE_FILTERS = Object.freeze([
 export const BENCHMARK_VIEWS = Object.freeze({
   objective: {
     id: 'objective',
-    label: '读字准确',
-    sourceTag: '自动转写（待运行：SenseVoice / Qwen3-ASR 对照，Whisper 备选）',
+    label: '双 ASR 诊断',
+    sourceTag: '原始 WAV · 默认声线 · 单次生成',
     metrics: [
-      { id: 'han_cer', label: '中文 CER（待运行：SenseVoice / Qwen3-ASR）', unit: '%', lowerBetter: true, note: '待运行：SenseVoice / Qwen3-ASR 对照，Whisper 备选；后续使用原始 WAV 评分，不以文件生成代替读对。' },
-      { id: 'en_wer', label: '英文 WER（待运行：Qwen3-ASR / Whisper 备选）', unit: '%', lowerBetter: true, note: '仅在中英混合英文词分母上计算；尚未执行。' },
-      { id: 'slot_acc', label: '数字/数学槽位准确率（待运行）', unit: '%', lowerBetter: false, note: '当前仅有 gemini-4-neon 5 条 AI 抽检作诊断参考，尚未执行自动评分。' },
-    ],
+      ['clarity_han', '清晰度 · 汉字 CER', '清晰度 5 题'],
+      ['mixed_en', '混读 · 英文 WER', '中英混合 4 题中的英文词'],
+      ['mixed_han', '混读 · 汉字 CER', '中英混合 4 题中的汉字'],
+      ['narration_han', '口播 · 汉字 CER', '口播 3 题，含长文'],
+      ['prosody_han', '韵律 · 汉字 CER', '断句和情绪 5 题，仅辅助发现漏读'],
+      ['number_slots', '数字 · 候选匹配率', '数字 4 题'],
+      ['math_slots', '数学 · 候选匹配率', '数学 4 题'],
+    ].flatMap(([key, label, scope]) => ['sv', 'qw'].map((engine) => ({
+      id: engine + '_' + key,
+      label: label + ' · ' + (engine === 'sv' ? 'SenseVoiceSmall' : 'Qwen3-ASR'),
+      unit: '%',
+      lowerBetter: !key.endsWith('slots'),
+      note: scope + (key.endsWith('slots')
+        ? '，按顺序匹配候选读法。命中仅供筛查，需人工听辨。'
+        : '，合计编辑数除以参考字词数。识别错误和书写差异也会影响数值。'),
+    }))),
   },
   subjective: {
     id: 'subjective',
@@ -133,7 +145,7 @@ export const BENCHMARK_VIEWS = Object.freeze({
     sourceTag: '人工盲听（未开展）',
     metrics: [
       { id: 'naturalness', label: '自然度与韵律（人工盲听 · 未开展）', unit: '', lowerBetter: false, note: '正式人工盲听当前未开展；具名 A/B 试听与 AI 抽检均不算人工盲听，不虚构 MOS。' },
-      { id: 'completeness', label: '长短口播完整性（待复核）', unit: '%', lowerBetter: false, note: '长文生成成功不等于读对；须经后续转写与人工复核确认无漏句或截断。' },
+      { id: 'completeness', label: '长短口播完整性（待复核）', unit: '%', lowerBetter: false, note: '长文生成成功不等于读对；须经人工复核确认无漏句或截断。' },
       { id: 'voice_stability', label: '声线稳定性（未开展）', unit: '', lowerBetter: false, note: '按官方命名音色与无参考设计/随机模式分别评估。' },
     ],
   },
@@ -142,9 +154,9 @@ export const BENCHMARK_VIEWS = Object.freeze({
     label: '速度与显存',
     sourceTag: '实机运行记录（单 seed 部分实测）',
     metrics: [
-      { id: 'rtf_median', label: '中位 Clean RTF（越低越快）', unit: '×', lowerBetter: true, note: '7 个 RTX 3090 配置与 Kokoro CPU 分列展示、绝不跨硬件混排；MOSS 缺陷批不入资源对比。' },
+      { id: 'rtf_median', label: '中位 Clean RTF（越低越快）', unit: '×', lowerBetter: true, note: '13 个 RTX 3090 配置与 Kokoro CPU 分列展示、绝不跨硬件混排；MOSS 缺陷批不入资源对比。' },
       { id: 'peak_vram_gb', label: 'PyTorch 峰值显存分配', unit: ' GB', lowerBetter: true, note: '仅记录 RTX 3090 CUDA 批次的 PyTorch max_memory_allocated；CPU 批次不占显存。' },
-      { id: 'ttfa_median', label: '首包延迟 TTFA', unit: ' ms', lowerBetter: true, note: '当前 8 批均为非流式离线批处理（non-streaming），均标「不支持」。' },
+      { id: 'ttfa_median', label: '首包延迟 TTFA', unit: ' ms', lowerBetter: true, note: '当前 14 批均为非流式离线批处理（non-streaming），均标「不支持」。' },
     ],
   },
 });
@@ -158,9 +170,9 @@ export const PROTOCOL_CONDITIONS = Object.freeze([
   },
   {
     id: 'rtx3090-gpu-nonclone',
-    label: 'RTX 3090 24GB（GPU0 / GPU2 / GPU3 · 7 配置可听）',
+    label: 'RTX 3090 24GB（GPU0 / GPU2 / GPU3 · 13 配置可听）',
     hardware: '单卡 RTX 3090 24GB（无外部进程争抢）',
-    mode: '无克隆单 seed 20261215 · 7 个可听配置 + 隔离/暂缓/待测记录',
+    mode: '无克隆单 seed 20261215 · 13 个可听配置 + 隔离/暂缓/待测记录',
   },
   {
     id: 'cpu-x86-8t-official-preset-nonstream',
@@ -172,9 +184,9 @@ export const PROTOCOL_CONDITIONS = Object.freeze([
 
 export const STATUS_META = Object.freeze({
   partial: {
-    label: '部分实测（未评分）',
+    label: '已转写 · 待听审',
     tone: 'partial',
-    description: '已完成无克隆单 seed 20261215 实跑与音频核验，尚未执行双 ASR 与人工盲听评分，不参与排名。',
+    description: '已完成无克隆单 seed 20261215 实跑与音频核验，双 ASR 已完成，人工盲听待开展，不参与排名。',
   },
   partial_timeout: {
     label: 'CPU 部分超时',
@@ -216,6 +228,12 @@ export const PUBLIC_NONCLONE_MANIFESTS = Object.freeze([
   'data/runs/nonclone-libra-tts-0.3b-gpu2.json',
   'data/runs/nonclone-voxcpm2-voicedesign-gpu3.json',
   'data/runs/nonclone-vibevoice-1.5b-native-gpu3.json',
+  'data/runs/nonclone-moss-tts.json',
+  'data/runs/nonclone-m5-tts.json',
+  'data/runs/nonclone-ming-3.0-tts.json',
+  'data/runs/nonclone-qwen3-voicedesign.json',
+  'data/runs/nonclone-moss-voicegenerator.json',
+  'data/runs/nonclone-longcat-audiodit.json',
   'data/runs/nonclone-kokoro-82m.json',
 ]);
 
@@ -480,57 +498,6 @@ export const LEADERBOARD_CONFIGS = Object.freeze([
     judgeShortAlert: '内置 bosonai/higgs-audio-v2-tokenizer 社区许可待核，暂缓音频公开',
     metrics: { objective: {}, subjective: {}, resources: {} },
   },
-  {
-    id: 'm5-tts-50m-customvoice',
-    modelSlug: 'm5-tts',
-    name: 'M5-TTS 50M CustomVoice',
-    monogram: 'M',
-    licenseShort: 'Apache-2.0',
-    voiceMode: 'official_preset',
-    defaultVoice: 'speaker_id=1（待测）',
-    voiceCountNote: '权重 6/6 + Codec 3/3 已校验，尚未执行',
-    device: 'cuda:0',
-    conditionId: 'rtx3090-gpu-nonclone',
-    conditionLabel: 'RTX 3090 24GB（待测）',
-    status: 'not_run',
-    generatedLabel: '未运行（夜间 VPN 断连）',
-    judgeShortAlert: '权重与导入已就绪，待下一轮授权实跑',
-    metrics: { objective: {}, subjective: {}, resources: {} },
-  },
-  {
-    id: 'ming-3.0-tts-0.5b',
-    modelSlug: 'ming-3.0-tts',
-    name: 'Ming-3.0-tts 0.5B',
-    monogram: 'M',
-    licenseShort: 'MIT',
-    voiceMode: 'official_preset',
-    defaultVoice: '灵小柔（待测）',
-    voiceCountNote: '权重 9/9 已校验，隔离环境未就绪',
-    device: 'cuda:0',
-    conditionId: 'rtx3090-gpu-nonclone',
-    conditionLabel: 'RTX 3090 24GB（阻断）',
-    status: 'blocked',
-    generatedLabel: '未运行（PyTorch cu124 安装超时）',
-    judgeShortAlert: '隔离 venv 安装超时，尚未执行实跑',
-    metrics: { objective: {}, subjective: {}, resources: {} },
-  },
-  {
-    id: 'moss-voicegenerator',
-    modelSlug: 'moss-tts',
-    name: 'MOSS-VoiceGenerator',
-    monogram: 'M',
-    licenseShort: 'Apache-2.0',
-    voiceMode: 'reference_free_design',
-    defaultVoice: 'design-zh-female-neutral（阻断）',
-    voiceCountNote: '模型权重 15/15 匹配，共享 Codec 1/7 不匹配',
-    device: 'cuda:0',
-    conditionId: 'rtx3090-gpu-nonclone',
-    conditionLabel: 'RTX 3090 24GB（门禁阻断）',
-    status: 'blocked',
-    generatedLabel: '未运行（共享 Codec 缓存版本不匹配）',
-    judgeShortAlert: '严格门禁拒用旧缓存 Codec（1/7 vs 3cd226ba），未绕过',
-    metrics: { objective: {}, subjective: {}, resources: {} },
-  },
 ]);
 
 function buildRelativeCandidates(relPath) {
@@ -694,7 +661,24 @@ export async function loadNonCloneRuns() {
 }
 
 export async function loadPublishedRunSnapshot(runsData) {
-  const configs = LEADERBOARD_CONFIGS.map((baseCfg) => {
+  const registered = new Set(LEADERBOARD_CONFIGS.map((cfg) => cfg.id));
+  const added = (runsData?.batches || []).filter((b) => !registered.has(b.config_id)).map((b) => ({
+    id: b.config_id,
+    modelSlug: b.model_slug,
+    name: b.model_label,
+    monogram: b.model_label[0],
+    licenseShort: b.license,
+    voiceMode: b.voice_mode,
+    defaultVoice: b.default_voice,
+    voiceCountNote: b.voice_mode === 'reference_free_random'
+      ? '固定种子，无命名音色'
+      : runsData.voicesByConfigId.get(b.config_id).size + (b.voice_mode === 'official_preset' ? ' 个预设音色' : ' 种设计描述'),
+    conditionLabel: b.hardware_label,
+    status: 'partial',
+    generatedLabel: '25/25 基础 · 共 ' + b.samples.length + ' 条',
+    judgeShortAlert: b.resource_caveat,
+  }));
+  const configs = [...added, ...LEADERBOARD_CONFIGS].map((baseCfg) => {
     const batch = runsData && runsData.batchByConfigId ? runsData.batchByConfigId.get(baseCfg.id) : null;
     if (!batch) {
       return {
@@ -740,7 +724,7 @@ export async function loadPublishedRunSnapshot(runsData) {
       scoringNote: batch.scoring_note,
       resourceCaveat: batch.resource_caveat,
       metrics: {
-        objective: { han_cer: null, en_wer: null, slot_acc: null },
+        objective: batch.diagnostics?.metrics || {},
         subjective: { naturalness: null, completeness: null, voice_stability: null },
         resources: {
           rtf_median: rtfVal,

@@ -1,0 +1,1766 @@
+{
+  "schema_version": 2,
+  "batch_id": "nonclone-2026-12-16-moss-voicegenerator-nonclone",
+  "config_id": "moss-voicegenerator-nonclone",
+  "generated_at": "2026-12-16",
+  "non_clone_verified": true,
+  "reference_audio": null,
+  "clone_mode": false,
+  "model_slug": "moss-voicegenerator",
+  "model_id": "moss-voicegenerator-nonclone",
+  "model_label": "MOSS-VoiceGenerator",
+  "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+  "voice_mode": "reference_free_design",
+  "default_voice": "design-zh-female-neutral",
+  "license": "Apache-2.0",
+  "provenance": {
+    "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator/tree/702ec467e43d4eb8c1ab48acc1de2f4c6455305c",
+    "weights_revision": "OpenMOSS-Team/MOSS-VoiceGenerator @ 702ec467e43d4eb8c1ab48acc1de2f4c6455305c",
+    "codec_source": "OpenMOSS-Team/MOSS-Audio-Tokenizer @ 3cd226ba"
+  },
+  "weights_sha256": {
+    "config.json": "5b6ccfbf309a5844c130d09c9b5fa8b9eef55db27f1b7072695483b6f5524685",
+    "model.safetensors": "dbe345257ff9f6cc84195bed830a268b39d5e0b728ff3ba90e715150a49b16d4"
+  },
+  "cases_jsonl_sha256": "59b49e5b8262d6b2f097026e5629835dc6b6283b742fdace62db98e894330421",
+  "seed": 20261215,
+  "device": "cuda:0",
+  "hardware_label": "RTX 3090 24GB (GPU3 / GPU0)",
+  "condition_id": "rtx3090-gpu-nonclone",
+  "gpu0_contended": false,
+  "scored": false,
+  "ranked": false,
+  "resource_caveat": "使用固定版音频编码器。首轮 22 题成功，prosody-02、math-01 和 narration-03 首次失败，修复多段解码后在 GPU0 补齐。长文仍有异常。",
+  "samples": [
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-clarity-01-7c8ee1380153",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-01",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/clarity-01-7c8ee1380153.mp3",
+      "mp3_bytes": 84525,
+      "mp3_sha256": "7c8ee13801530153419c5630bad632480a25c96375a85a8fa16d0cd7344ebffb",
+      "wav_sha256": "b5c8db42f7f101766e48a141da2a4651ea0c35652b75b5e13aa78325b2ad50fa",
+      "sample_rate": 24000,
+      "audio_seconds": 5.2,
+      "generation_seconds": 5.091,
+      "rtf": 0.979,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨2点。",
+          "han": [
+            1,
+            22
+          ]
+        },
+        "qw": {
+          "text": "春节期间，北京地铁一号线延长运营至次日凌晨两点。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-clarity-02-8dfaef210cdd",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-02",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/clarity-02-8dfaef210cdd.mp3",
+      "mp3_bytes": 119085,
+      "mp3_sha256": "8dfaef210cdd09f0ae23e049a183c9c08c16c4773ec203bde203537d4a4bd7f3",
+      "wav_sha256": "3c8759e6ca9dbdd994617cb383a910ee07268321841450d2454ce7b390f57c1c",
+      "sample_rate": 24000,
+      "audio_seconds": 7.36,
+      "generation_seconds": 6.57,
+      "rtf": 0.8927,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把他钉进去，但力道不够，钉了好几下，还是没钉住。",
+          "han": [
+            1,
+            34
+          ]
+        },
+        "qw": {
+          "text": "桌上有颗钉子，他顺手拿起锤子，想把它钉进去，但力道不够，钉了好几下还是没钉住。",
+          "han": [
+            0,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-clarity-03-87d512548173",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-03",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/clarity-03-87d512548173.mp3",
+      "mp3_bytes": 116397,
+      "mp3_sha256": "87d5125481738fb2fbce5bbee8fb4acd443ecad18072ab7db573957372cfc562",
+      "wav_sha256": "617e27c3a7f32e66a956f241378caf6b02b5eb9c83b78d319abc8a0c161b2a32",
+      "sample_rate": 24000,
+      "audio_seconds": 7.2,
+      "generation_seconds": 6.422,
+      "rtf": 0.8919,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "他从小就长得高，大学毕业后身高已经接近1.7米，穿上那条长裙显得格外修长。",
+          "han": [
+            3,
+            33
+          ]
+        },
+        "qw": {
+          "text": "他从小就长得高，大学毕业后身高已经接近一米七，穿上那条长裙，显得格外修长。",
+          "han": [
+            1,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-clarity-04-d242b17c3652",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-04",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/clarity-04-d242b17c3652.mp3",
+      "mp3_bytes": 70317,
+      "mp3_sha256": "d242b17c36529a923509d6f8c4a028758b53c30e8a0f5c596be47aecdd6c8cdc",
+      "wav_sha256": "52767a95acfe3600a66cc8efbb79081ceeed98c6e34b6342de0b433a441e84d6",
+      "sample_rate": 24000,
+      "audio_seconds": 4.32,
+      "generation_seconds": 4.305,
+      "rtf": 0.9966,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        },
+        "qw": {
+          "text": "我把那份报告重新整理了一遍，重点标注了关键数据。",
+          "han": [
+            0,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-clarity-05-7a51b0da91fd",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "clarity-05",
+      "category": "clarity",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/clarity-05-7a51b0da91fd.mp3",
+      "mp3_bytes": 103725,
+      "mp3_sha256": "7a51b0da91fd84059759d922b175c8b8cacf39301e784e4da5cf2fae2c3ca0c6",
+      "wav_sha256": "141e85d6e93977ea3fbb5d11cb7534eb404f4e0936751f1ebae7c151aa80749e",
+      "sample_rate": 24000,
+      "audio_seconds": 6.4,
+      "generation_seconds": 5.869,
+      "rtf": 0.917,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        },
+        "qw": {
+          "text": "这个问题的答案取决于你如何定义那个前提条件，而非表面上看起来那么简单。",
+          "han": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-prosody-01-df57fe1e1a84",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-01",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/prosody-01-df57fe1e1a84.mp3",
+      "mp3_bytes": 91053,
+      "mp3_sha256": "df57fe1e1a8485bf07a8c79596ba022adf5126957400e7b2aaf198d8bb518266",
+      "wav_sha256": "0c68ab7bef2340e4ad6110b6100bbc52adf5131d93a76f3196043c3ded31f319",
+      "sample_rate": 24000,
+      "audio_seconds": 5.6,
+      "generation_seconds": 5.188,
+      "rtf": 0.9264,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "等等你刚才说的那件事，你真的做了。",
+          "han": [
+            0,
+            15
+          ]
+        },
+        "qw": {
+          "text": "等等，你刚才说的那件事，你真的做了？",
+          "han": [
+            0,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-prosody-03-f21e41d7dd29",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-03",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/prosody-03-f21e41d7dd29.mp3",
+      "mp3_bytes": 124077,
+      "mp3_sha256": "f21e41d7dd29aa3de97e4b7217065347f58165b37db591704e1b2d8b29118edc",
+      "wav_sha256": "66e464aeff3b8204ffe780c2ba7d2751bc68683efa05f4306472575822fc37a7",
+      "sample_rate": 24000,
+      "audio_seconds": 7.68,
+      "generation_seconds": 6.914,
+      "rtf": 0.9003,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "所以说这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        },
+        "qw": {
+          "text": "所以说，这才是问题的关键，不是资源不够，是分配方式有问题。",
+          "han": [
+            0,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-prosody-04-b17ff4c9074d",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-04",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/prosody-04-b17ff4c9074d.mp3",
+      "mp3_bytes": 68013,
+      "mp3_sha256": "b17ff4c9074dd73ad1fc2aacbecbe18b4cba11c428b3cc4ead436ff19b6a3f35",
+      "wav_sha256": "c0eb67f5f7139c5f9ea903b498426d27f3ce34a03ebaa9fb2c760ace1a7bef29",
+      "sample_rate": 24000,
+      "audio_seconds": 4.16,
+      "generation_seconds": 4.267,
+      "rtf": 1.0257,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "他这个人啊说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        },
+        "qw": {
+          "text": "他这个人啊，说话总是拐弯抹角，从来不直说。",
+          "han": [
+            0,
+            18
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-prosody-05-59da8cd25d3a",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-05",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/prosody-05-59da8cd25d3a.mp3",
+      "mp3_bytes": 65325,
+      "mp3_sha256": "59da8cd25d3a42ffc04c7852a76e08840f0c6174d420716f5e1537c68264983a",
+      "wav_sha256": "c8e56114506aa551cbf007d62d97654238322ad4b28bba4ac8e2a9656231edc5",
+      "sample_rate": 24000,
+      "audio_seconds": 4.0,
+      "generation_seconds": 4.202,
+      "rtf": 1.0505,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "真的假的？你既然没去，那你昨晚干什么了？",
+          "han": [
+            1,
+            17
+          ]
+        },
+        "qw": {
+          "text": "真的假的？你竟然没去？那你昨晚干什么了？",
+          "han": [
+            0,
+            17
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-narration-01-87ed12b16d1d",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "narration-01",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/narration-01-87ed12b16d1d.mp3",
+      "mp3_bytes": 342957,
+      "mp3_sha256": "87ed12b16d1d8dbd47ad4ade5236b66957262f586f4ac8916ebecf346e8ce779",
+      "wav_sha256": "6390f89b58675688372772a509e423b5c23d8762b684a7607a9297e7b0654ce2",
+      "sample_rate": 24000,
+      "audio_seconds": 21.36,
+      "generation_seconds": 17.747,
+      "rtf": 0.8309,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前，他换了这份工作，觉得会更有意思，大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次，一直没进去。今天刚好没有什么要赶的事。他按了电梯，决定先去吃碗面。",
+          "han": [
+            42,
+            177
+          ]
+        },
+        "qw": {
+          "text": "那天下午，他从最后一个会议室走出来，窗外的光线已经变成了橙黄色。他在走廊里站了一会儿，不确定下一步该去哪里。两年前他换了这份工作，觉得会更有意思。大部分时候确实是，但今天这种会开完，他有点不想动。他想起来公司楼下有家面馆，之前路过几次，一直没进去。今天刚好没有什么要赶的事，他按了电梯，决定先去吃碗面。",
+          "han": [
+            42,
+            177
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-narration-02-832952d83af6",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "narration-02",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/narration-02-832952d83af6.mp3",
+      "mp3_bytes": 490413,
+      "mp3_sha256": "832952d83af6a6810fd44527f2de44d0a2e0292edaa41742eff4f8ff64e7eaac",
+      "wav_sha256": "515f80ef2596d700f44f237fd6d1674f56e0df7c6ec480611d0f7c39ddeff325",
+      "sample_rate": 24000,
+      "audio_seconds": 30.56,
+      "generation_seconds": 24.728,
+      "rtf": 0.8092,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入90年代，统计方法开始被引入，系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累。主流系统在日常句子上的清晰度已经接近真人朗读的水平。但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可改。",
+          "han": [
+            3,
+            176
+          ]
+        },
+        "qw": {
+          "text": "语音合成技术最早出现在上世纪五六十年代，当时的系统基于规则拼接录音片段，听起来机械而不连贯。进入九十年代，统计方法开始被引入，系统可以根据大量语料自动学习语音的分布规律，合成质量逐步提升。近年来，随着深度学习模型参数规模的快速增长和训练数据的积累，主流系统在日常句子上的清晰度已经接近真人朗读的水平，但在长段口播、情绪表达和多语种切换等场景中，模型和真人之间的差距仍然明显可感。",
+          "han": [
+            0,
+            176
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-number-01-23dfab86220f",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-01",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/number-01-23dfab86220f.mp3",
+      "mp3_bytes": 110253,
+      "mp3_sha256": "23dfab86220fe2debff25bfab4baf18bfeb56661c3f3dcb60aee46018fa10b27",
+      "wav_sha256": "7bd60d7e2948c61fd3cd145dacc3c748ecb1ed0dfcb0b61c996d167065e42157",
+      "sample_rate": 24000,
+      "audio_seconds": 6.8,
+      "generation_seconds": 6.147,
+      "rtf": 0.9039,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "本次活动的截止日期是2026年3月15日，报名费用为人民币一2百80元整。",
+          "han": [
+            2,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": false
+          }
+        },
+        "qw": {
+          "text": "本次活动的截止日期是二零二六年三月十五日，报名费用为人民币一二百八十元整。",
+          "han": [
+            12,
+            23
+          ],
+          "slots": {
+            "日期": true,
+            "金额": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-number-02-19f9fcd70740",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-02",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/number-02-19f9fcd70740.mp3",
+      "mp3_bytes": 131757,
+      "mp3_sha256": "19f9fcd7074015bcbcc5ae551da7c2825ae9d2abd01848787eaf38d803f5d8b1",
+      "wav_sha256": "a529e4e49c8794efa9d02fbe461184704841b77b17599537c28f8f2c7fe18646",
+      "sample_rate": 24000,
+      "audio_seconds": 8.16,
+      "generation_seconds": 7.448,
+      "rtf": 0.9127,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "文件版本号为V3.14.2，接口延迟约为0.038秒，准确率达到98.7%。",
+          "han": [
+            0,
+            18
+          ],
+          "slots": {
+            "版本": true,
+            "延迟": true,
+            "准确率": true
+          }
+        },
+        "qw": {
+          "text": "文件版本号为 V 三点一四点二，接口延迟约为零点零三八秒，准确率达到百分之九十八点七。",
+          "han": [
+            19,
+            18
+          ],
+          "slots": {
+            "版本": false,
+            "延迟": true,
+            "准确率": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-number-03-034b6ebae3dc",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-03",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/number-03-034b6ebae3dc.mp3",
+      "mp3_bytes": 169005,
+      "mp3_sha256": "034b6ebae3dcae604d5c1abbc1a16c68dcd02ff79109932f0355610ecdb9cb6d",
+      "wav_sha256": "d2f5dcf06a1432d140f67e980a26dfc82782353c6fa41f142ef05fc6cf5e8cd0",
+      "sample_rate": 24000,
+      "audio_seconds": 10.48,
+      "generation_seconds": 9.129,
+      "rtf": 0.8711,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "请拨打我们的客服热线，400-8001234，工作时间为周一至周五上午9点到下午6点。",
+          "han": [
+            2,
+            29
+          ],
+          "slots": {
+            "电话": false,
+            "工作时间": true
+          }
+        },
+        "qw": {
+          "text": "请拨打我们的客服热线四零零杠八零零幺二三四，工作时间为周一至周五上午九点到下午六点。",
+          "han": [
+            11,
+            29
+          ],
+          "slots": {
+            "电话": false,
+            "工作时间": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-number-04-8451d4cc53d1",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "number-04",
+      "category": "number",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/number-04-8451d4cc53d1.mp3",
+      "mp3_bytes": 149805,
+      "mp3_sha256": "8451d4cc53d1b21a94981ad6fdeee7c95b87f8eec264805563cb09afb54f4e18",
+      "wav_sha256": "7233f7e9f9f9b50c11f3a7c81486ff8b304e471b33188f53def772d168057628",
+      "sample_rate": 24000,
+      "audio_seconds": 9.28,
+      "generation_seconds": 8.384,
+      "rtf": 0.9035,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这台服务器配备了512GB内存，当前已使用约384GB，剩余128GB可用。",
+          "han": [
+            0,
+            20
+          ],
+          "slots": {
+            "总容量": true,
+            "已使用": true,
+            "剩余": true
+          }
+        },
+        "qw": {
+          "text": "这台服务器配备了五百一十二 GB 内存，当前已使用约三百八十四 GB，剩余一百二十八 GB 可用。",
+          "han": [
+            15,
+            20
+          ],
+          "slots": {
+            "总容量": false,
+            "已使用": false,
+            "剩余": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-math-02-ed265fdc0e1d",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-02",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/math-02-ed265fdc0e1d.mp3",
+      "mp3_bytes": 57645,
+      "mp3_sha256": "ed265fdc0e1d89e93186011499ae3813de85ebd4132ed8920962fa60748ae556",
+      "wav_sha256": "fad6a92ead5e6890596030d780335766571373d4db2d6f1e67c98796245d5385",
+      "sample_rate": 24000,
+      "audio_seconds": 3.52,
+      "generation_seconds": 3.882,
+      "rtf": 1.1027,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "3分之2呱呱5分之11112。",
+          "han": [
+            6,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        },
+        "qw": {
+          "text": "三分之八，八五分之一，十一，十二。",
+          "han": [
+            13,
+            0
+          ],
+          "slots": {
+            "分数等式": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-math-03-e7f85523ab82",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-03",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/math-03-e7f85523ab82.mp3",
+      "mp3_bytes": 96045,
+      "mp3_sha256": "e7f85523ab82d12bd985754708b2329edbbfec278f16272c1584688732070cfa",
+      "wav_sha256": "26797c345e79bb14156dff0655db00764bda775be6d9386cb550d0e6c630dbdc",
+      "sample_rate": 24000,
+      "audio_seconds": 5.92,
+      "generation_seconds": 5.69,
+      "rtf": 0.9612,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "算法的时间复杂度为ON logN空间复杂度为ON。",
+          "han": [
+            0,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": true
+          }
+        },
+        "qw": {
+          "text": "算法的时间复杂度为 O(n log n)，空间复杂度为 O(n)。",
+          "han": [
+            0,
+            15
+          ],
+          "slots": {
+            "时间复杂度": false,
+            "空间复杂度": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-math-04-e81b98cef348",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-04",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/math-04-e81b98cef348.mp3",
+      "mp3_bytes": 108717,
+      "mp3_sha256": "e81b98cef348a1203e4b57585611010a25b1e590c7009463fa6c5aec1fd8ee39",
+      "wav_sha256": "bc1c14ab9e047148ea9806dd9a01508c1bca463bb3bddee6f91b8ccc4c6d0e8d",
+      "sample_rate": 24000,
+      "audio_seconds": 6.72,
+      "generation_seconds": 6.315,
+      "rtf": 0.9397,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "显著性水平阿尔法设为0.05，当P值小于阿尔法时，拒绝原假设。",
+          "han": [
+            6,
+            17
+          ],
+          "slots": {
+            "显著性水平": true,
+            "数值": true,
+            "比较": false
+          }
+        },
+        "qw": {
+          "text": "显著性水平α设为零点零五，当p值小于α时，拒绝原假设。",
+          "han": [
+            4,
+            17
+          ],
+          "slots": {
+            "显著性水平": true,
+            "数值": true,
+            "比较": false
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-mixed-01-10513c900be6",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-01",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/mixed-01-10513c900be6.mp3",
+      "mp3_bytes": 111405,
+      "mp3_sha256": "10513c900be6d06aef0a0e6ce32242c177502f7dab5b2dfd5b2b04e56551894a",
+      "wav_sha256": "b0838bd0a1819ef349a22efeae77fbe60491ee39a8d5c23a8a654e7dd13bc748",
+      "sample_rate": 24000,
+      "audio_seconds": 6.88,
+      "generation_seconds": 6.408,
+      "rtf": 0.9314,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这个项目用到了python和typetri APII文档托管在get up page置上。",
+          "han": [
+            1,
+            14
+          ],
+          "en": [
+            5,
+            5
+          ]
+        },
+        "qw": {
+          "text": "这个项目用到了 Python 和 TypeScript API 文档，托管在 GitHub Pages 上。",
+          "han": [
+            0,
+            14
+          ],
+          "en": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-mixed-02-548879790525",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-02",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/mixed-02-548879790525.mp3",
+      "mp3_bytes": 135597,
+      "mp3_sha256": "548879790525b4f6a2ce71ec418c3b0d7ee23e17ac3101ebc8bce83666d6c257",
+      "wav_sha256": "0b2727b4fec00a21bec7dbce46a900116cc58b6a36629c09a77604d8209ad339",
+      "sample_rate": 24000,
+      "audio_seconds": 8.4,
+      "generation_seconds": 7.71,
+      "rtf": 0.9179,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "我们的SLA是99.9%，P99延迟要控制在200MS以内，否则需要升级CDN策略。",
+          "han": [
+            0,
+            20
+          ],
+          "en": [
+            0,
+            4
+          ]
+        },
+        "qw": {
+          "text": "我们的S L A是百分之九十九点九，P九十九延迟要控制在二百m s以内，否则需要升级C D N策略。",
+          "han": [
+            13,
+            20
+          ],
+          "en": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-mixed-03-2d73acaa920f",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-03",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/mixed-03-2d73acaa920f.mp3",
+      "mp3_bytes": 103725,
+      "mp3_sha256": "2d73acaa920f72cd3c39ef8c6d6b5e694abe3abe57e1dc16572147b21d3998d0",
+      "wav_sha256": "9230b2486d6bbc7d3074cbadb0703d1cd54ac440ee09cf78aa39d79e49bf68a8",
+      "sample_rate": 24000,
+      "audio_seconds": 6.4,
+      "generation_seconds": 5.931,
+      "rtf": 0.9267,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "这次考虑域的重点在于H case的处理，尤其是涉及到no pointer的情况。",
+          "han": [
+            3,
+            19
+          ],
+          "en": [
+            4,
+            6
+          ]
+        },
+        "qw": {
+          "text": "这次考虑域的重点在于 edge case 的处理，尤其是涉及到 null pointer 的情况。",
+          "han": [
+            3,
+            19
+          ],
+          "en": [
+            2,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-mixed-04-37005e97b454",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "mixed-04",
+      "category": "mixed",
+      "hardware_label": "RTX 3090 24GB (physical GPU3)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/mixed-04-37005e97b454.mp3",
+      "mp3_bytes": 106413,
+      "mp3_sha256": "37005e97b4543d629beb9cadfb09a73de3a0720a0a0e3856fd11c3818ee88f7f",
+      "wav_sha256": "43f67c1c4eed63c72c60c3267e34d37066bd1f275704150eff4b08a8953a162c",
+      "sample_rate": 24000,
+      "audio_seconds": 6.56,
+      "generation_seconds": 6.103,
+      "rtf": 0.9304,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "Chad的GBT发布之后，大家对LLM的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            1,
+            26
+          ],
+          "en": [
+            2,
+            3
+          ]
+        },
+        "qw": {
+          "text": "ChatGPT发布之后，大家对LLM的兴趣明显上升，各种AI应用也开始井喷式出现。",
+          "han": [
+            0,
+            26
+          ],
+          "en": [
+            0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-prosody-02-c40a99b74398",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "prosody-02",
+      "category": "prosody",
+      "hardware_label": "RTX 3090 24GB (physical GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/prosody-02-c40a99b74398.mp3",
+      "mp3_bytes": 60333,
+      "mp3_sha256": "c40a99b743982797849b3aa43d4fbae76ae555f1e48dffe43092e27eb08a3b04",
+      "wav_sha256": "27d23adc987e2512853de19f6c9b31c674532e133769c691ac3be3bde622e5f2",
+      "sample_rate": 24000,
+      "audio_seconds": 3.68,
+      "generation_seconds": 6.406,
+      "rtf": 1.7408,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        },
+        "qw": {
+          "text": "别急，慢慢来，我等你，没关系的。",
+          "han": [
+            0,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-math-01-3d3e17c39058",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "math-01",
+      "category": "math",
+      "hardware_label": "RTX 3090 24GB (physical GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/math-01-3d3e17c39058.mp3",
+      "mp3_bytes": 89517,
+      "mp3_sha256": "3d3e17c390588d2a63b4e2c523ab2dd667bf9c7287ac6408b2bc23d4057699b9",
+      "wav_sha256": "adb65ee720a01f4f0e219187037ea1a6ac07d32b6168662ed95da4f43eec7c57",
+      "sample_rate": 24000,
+      "audio_seconds": 5.52,
+      "generation_seconds": 8.862,
+      "rtf": 1.6055,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "X2漂浮硝酸肪磷，求X的值求X的值。",
+          "han": [
+            9,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": true
+          }
+        },
+        "qw": {
+          "text": "x二漂浮条三防零，求x的值，求x的值。",
+          "han": [
+            10,
+            3
+          ],
+          "slots": {
+            "二次方程": false,
+            "问题": true
+          }
+        }
+      }
+    },
+    {
+      "config_id": "moss-voicegenerator-nonclone",
+      "model_slug": "moss-voicegenerator",
+      "model_id": "moss-voicegenerator-nonclone",
+      "model_label": "MOSS-VoiceGenerator",
+      "checkpoint": "OpenMOSS-Team/MOSS-VoiceGenerator",
+      "voice_mode": "reference_free_design",
+      "seed": 20261215,
+      "device": "cuda:0",
+      "reference_audio": null,
+      "clone_mode": false,
+      "scored": false,
+      "id": "moss-voicegenerator-nonclone-narration-03-7e2e119752f1",
+      "suite_role": "base25_default_voice",
+      "suite_roles": [
+        "base25"
+      ],
+      "source_batches": [
+        "nonclone-2026-12-16-moss-voicegenerator-nonclone"
+      ],
+      "voice_id": "design-zh-female-neutral",
+      "language_tag": "zh",
+      "case_id": "narration-03",
+      "category": "narration",
+      "hardware_label": "RTX 3090 24GB (physical GPU0)",
+      "mp3_rel_path": "audio/nonclone-extended-20261216/moss-voicegenerator/narration-03-7e2e119752f1.mp3",
+      "mp3_bytes": 955053,
+      "mp3_sha256": "7e2e119752f14a312b4afa2a4978d98703faeba9422d93f964d5288d009c54cf",
+      "wav_sha256": "2f58730e469a681b006b368aa5f041622596104902fcc9bfb382dd73998204be",
+      "sample_rate": 24000,
+      "audio_seconds": 59.6,
+      "generation_seconds": 50.188,
+      "rtf": 0.8421,
+      "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+      "asr": {
+        "sv": {
+          "text": "精神静妖说屋强不强睡墙中的一个环节成为。你想不掉去消的情了。.",
+          "han": [
+            839,
+            850
+          ]
+        },
+        "qw": {
+          "text": "左手，肩腰，左手肩部斜上，肩腰不能斜上，肩部斜上，肩腰从腰里的一个环节，从上身的我从我那里一转，然后从前上前上前，然后从前上不能斜上，不能那里，也要那里也要。接下来从上从下也从下往上，微笑又从下渐渐微笑，微笑不笑，微笑微笑，I'm just a little bit crazy. I'm just a little bit crazy. I'm just a little bit crazy. I'm just a little bit crazy.",
+          "han": [
+            828,
+            850
+          ]
+        }
+      }
+    }
+  ],
+  "voice_design_descriptor": "清晰自然的年轻中国女性普通话播报声音，吐字清楚，语速适中平稳，无背景杂音。",
+  "summary": {
+    "base25_completed": 25,
+    "base25_expected": 25,
+    "base25_rtf_median": 0.9264,
+    "peak_allocated_gb": 11.03,
+    "voice_matrix_completed": 0,
+    "voice_matrix_expected": 0,
+    "logical_batch_samples": 25,
+    "unique_mp3_count": 25,
+    "initial_failures": 3,
+    "contended_count": 0
+  },
+  "model_judge_audit": {
+    "auditor_type": "model",
+    "auditor_model_id": "gemini-4-neon",
+    "audited_date": "2026-12-16",
+    "sampled_count": 3,
+    "total_base_cases": 25,
+    "items": [
+      {
+        "case_id": "prosody-02",
+        "category": "prosody",
+        "observations": [
+          "原句可辨，停顿自然。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "c40a99b74398",
+        "wav_sha256": "27d23adc987e2512853de19f6c9b31c674532e133769c691ac3be3bde622e5f2"
+      },
+      {
+        "case_id": "math-01",
+        "category": "math",
+        "observations": [
+          "公式难辨，尾句「求 x 的值」重复。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "3d3e17c39058",
+        "wav_sha256": "adb65ee720a01f4f0e219187037ea1a6ac07d32b6168662ed95da4f43eec7c57"
+      },
+      {
+        "case_id": "narration-03",
+        "category": "narration",
+        "observations": [
+          "约 34 至 54 秒出现哼鸣及难以辨认的语音。"
+        ],
+        "severity": "定向抽检",
+        "transcript_scope": "observations_only",
+        "mp3_sha256_prefix": "7e2e119752f1",
+        "wav_sha256": "2f58730e469a681b006b368aa5f041622596104902fcc9bfb382dd73998204be"
+      }
+    ]
+  },
+  "scoring_note": "双 ASR 已完成。自动诊断仅基于默认声线 25 题，人工听审和读法裁决待完成，暂不排名。",
+  "diagnostics": {
+    "protocol": "nonclone-asr-1",
+    "metrics": {
+      "sv_clarity_han": 3.47,
+      "sv_mixed_en": 61.11,
+      "sv_mixed_han": 6.33,
+      "sv_narration_han": 73.48,
+      "sv_prosody_han": 1.15,
+      "sv_number_slots": 80.0,
+      "sv_math_slots": 50.0,
+      "qw_clarity_han": 0.69,
+      "qw_mixed_en": 27.78,
+      "qw_mixed_han": 20.25,
+      "qw_narration_han": 72.32,
+      "qw_prosody_han": 0.0,
+      "qw_number_slots": 40.0,
+      "qw_math_slots": 50.0
+    },
+    "counts": {
+      "sv_clarity_han": [
+        5,
+        144
+      ],
+      "sv_mixed_en": [
+        11,
+        18
+      ],
+      "sv_mixed_han": [
+        5,
+        79
+      ],
+      "sv_narration_han": [
+        884,
+        1203
+      ],
+      "sv_prosody_han": [
+        1,
+        87
+      ],
+      "sv_number_slots": [
+        8,
+        10
+      ],
+      "sv_math_slots": [
+        4,
+        8
+      ],
+      "qw_clarity_han": [
+        1,
+        144
+      ],
+      "qw_mixed_en": [
+        5,
+        18
+      ],
+      "qw_mixed_han": [
+        16,
+        79
+      ],
+      "qw_narration_han": [
+        870,
+        1203
+      ],
+      "qw_prosody_han": [
+        0,
+        87
+      ],
+      "qw_number_slots": [
+        4,
+        10
+      ],
+      "qw_math_slots": [
+        4,
+        8
+      ]
+    },
+    "engines": {
+      "sv": {
+        "asr_repo_id": "FunAudioLLM/SenseVoiceSmall",
+        "asr_revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+      },
+      "qw": {
+        "asr_repo_id": "Qwen/Qwen3-ASR-1.7B",
+        "asr_revision": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+      }
+    },
+    "candidate_readings": {
+      "number-01": {
+        "日期": [
+          "2026年3月15日",
+          "二零二六年三月十五日",
+          "二〇二六年三月十五日"
+        ],
+        "金额": [
+          "1280元",
+          "1,280元",
+          "一千二百八十元",
+          "一千两百八十元",
+          "1280元整",
+          "1,280元整",
+          "一千二百八十元整",
+          "一千两百八十元整"
+        ]
+      },
+      "number-02": {
+        "版本": [
+          "v3.14.2",
+          "v三点一四点二"
+        ],
+        "延迟": [
+          "0.038秒",
+          "零点零三八秒"
+        ],
+        "准确率": [
+          "98.7%",
+          "百分之九十八点七",
+          "九十八点七percent"
+        ]
+      },
+      "number-03": {
+        "电话": [
+          "4008001234",
+          "400-800-1234",
+          "四零零八零零一二三四",
+          "四零零八零零幺二三四"
+        ],
+        "工作时间": [
+          "周一至周五上午九点到下午六点",
+          "周一至周五上午9点到下午6点"
+        ]
+      },
+      "number-04": {
+        "总容量": [
+          "512gb",
+          "512吉字节",
+          "五百一十二gb",
+          "五百一十二吉字节"
+        ],
+        "已使用": [
+          "384gb",
+          "384吉字节",
+          "三百八十四gb",
+          "三百八十四吉字节"
+        ],
+        "剩余": [
+          "128gb",
+          "128吉字节",
+          "一百二十八gb",
+          "一百二十八吉字节"
+        ]
+      },
+      "math-01": {
+        "二次方程": [
+          "x²+2x-3=0",
+          "x的平方加二x减三等于零",
+          "x平方加二x减三等于零",
+          "x的平方加2x减3等于0",
+          "x平方加2x减3等于0"
+        ],
+        "问题": [
+          "求x的值"
+        ]
+      },
+      "math-02": {
+        "分数等式": [
+          "三分之二加四分之一等于十二分之十一",
+          "2/3+1/4=11/12"
+        ]
+      },
+      "math-03": {
+        "时间复杂度": [
+          "o(nlogn)",
+          "大onlogn",
+          "大o括号nlogn括号"
+        ],
+        "空间复杂度": [
+          "o(n)",
+          "大on",
+          "大o括号n括号"
+        ]
+      },
+      "math-04": {
+        "显著性水平": [
+          "α",
+          "阿尔法",
+          "alpha"
+        ],
+        "数值": [
+          "0.05",
+          "零点零五"
+        ],
+        "比较": [
+          "p值小于阿尔法",
+          "p值小于α",
+          "p值小于alpha"
+        ]
+      }
+    },
+    "long_text_control": [
+      {
+        "condition": "原始整篇",
+        "seconds": 59.6,
+        "cer": [
+          98.71,
+          97.41
+        ]
+      },
+      {
+        "condition": "音频温度 1.5 → 1.0",
+        "seconds": 32.56,
+        "cer": [
+          99.29,
+          98.35
+        ]
+      },
+      {
+        "condition": "SDPA → Eager",
+        "seconds": 59.6,
+        "cer": [
+          98.71,
+          97.41
+        ]
+      },
+      {
+        "condition": "按句切成 8 段",
+        "seconds": 197.04,
+        "cer": [
+          2.94,
+          2.59
+        ]
+      }
+    ]
+  },
+  "contrast": {
+    "number-01": {
+      "input": "本次活动的截止日期是二零二六年三月十五日，报名费用为人民币一千二百八十元整。",
+      "wav_sha256": "4cbc7ba61a478304042af9937e7dd7d15c9679965c06f43d3d779d11d3751263",
+      "asr": {
+        "qwen3-asr-1.7b": "本次活动的截止日期是二零二六年三月十五日，报名费用为人民币一千二百八十元整。",
+        "sensevoice-small": "本次活动的截止日期是2026年3月15日，报名费用为人民币1280元整。"
+      }
+    },
+    "number-02": {
+      "input": "文件版本号为威三点一四点二，接口延迟约为零点零三八秒，准确率达到百分之九十八点七。",
+      "wav_sha256": "bf8090ffb81774a86abc720666fd3c7729efbb361d61e6c5046cbb614e2c2db8",
+      "asr": {
+        "qwen3-asr-1.7b": "文件版本号为 V 三点一四点二，接口延迟约为零点零三八秒，准确率达到百分之九十八点七。",
+        "sensevoice-small": "文件版本号为V3.14.2，接口延迟约为0.038秒，准确率达到98.7%。"
+      }
+    },
+    "number-03": {
+      "input": "请拨打我们的客服热线，四零零，八零零，一二三四，工作时间为周一至周五上午九点到下午六点。",
+      "wav_sha256": "0fb31bdc1168074240491a153c1c4f2b21f453b6379c10ef72c112c5de125eca",
+      "asr": {
+        "qwen3-asr-1.7b": "请拨打我们的客服热线四零零八零零一二三四，工作时间为周一至周五上午九点到下午六点。",
+        "sensevoice-small": "请拨打我们的客服热线，4008001234，工作时间为周一至周五上午9点到下午6点。"
+      }
+    },
+    "number-04": {
+      "input": "这台服务器配备了五百一十二吉字节内存，当前已使用约三百八十四吉字节，剩余一百二十八吉字节可用。",
+      "wav_sha256": "d29891595a10906ce3cfdc9ce00979610aa0f8974f3c5ac18568cb7bd8f3c8bf",
+      "asr": {
+        "qwen3-asr-1.7b": "这台服务器配备了五百一十二吉字节内存，当前已使用约三百八十四吉字节，剩余一百二十八吉字节可用。",
+        "sensevoice-small": "这台服务器配备了512G字节内存，当前已使用约384级字节，剩余128级字节可用。"
+      }
+    },
+    "math-02": {
+      "input": "三分之二加四分之一等于十二分之十一。",
+      "wav_sha256": "b20f52e5f235db613ee23100193aaeadbb8e58da3411244c237f4e6143b46a94",
+      "asr": {
+        "qwen3-asr-1.7b": "三分之二加四分之一等于十二分之十一。",
+        "sensevoice-small": "3分之2加4分之1等于12分之11。"
+      }
+    },
+    "math-03": {
+      "input": "算法的时间复杂度为大欧括号恩乘以洛格恩括号，空间复杂度为大欧括号恩括号。",
+      "wav_sha256": "dea654795df3e20d4db335bd48481a996873d0934375ccf37b89ea885a8ac4a7",
+      "asr": {
+        "qwen3-asr-1.7b": "算法的时间复杂度为大O括号n乘以对数n括号，空间复杂度为大O括号n括号。",
+        "sensevoice-small": "算法的时间复杂度为大O，括号N乘以洛格N括号，空间复杂度为大O括号N括号。"
+      }
+    },
+    "math-04": {
+      "input": "显著性水平阿尔法设为零点零五，当批值小于阿尔法时，拒绝原假设。",
+      "wav_sha256": "66784c323f39d1dac464afe9ae883ee76d20c0ca0c03fce9c50dc9fe469b9067",
+      "asr": {
+        "qwen3-asr-1.7b": "显著性水平阿尔法设为零点零五，当P值小于阿尔法时，拒绝原假设。",
+        "sensevoice-small": "显著性水平阿尔法设为0.05，当P值小于阿尔法时，拒绝原假设。"
+      }
+    },
+    "math-01": {
+      "input": "艾克斯的平方加二艾克斯减三等于零，求艾克斯的值。",
+      "wav_sha256": "e56e43a33128c47a8328d001b5e321d482c90e13b15d42a02a1a77be713a0127",
+      "asr": {
+        "qwen3-asr-1.7b": "x的平方加二，x减三等于零，求x的值。",
+        "sensevoice-small": "X的平方加2X减三等于0，求X的值。"
+      }
+    }
+  }
+}

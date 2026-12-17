@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from concurrent.futures import ProcessPoolExecutor
 import json
 import mimetypes
 import os
@@ -188,6 +189,19 @@ def cf_pages_asset_hash(raw_bytes: bytes, suffix: str) -> str:
     return blake3_digest((b64 + ext).encode("utf-8"), 32).hex()[:32]
 
 
+def _file_hash(path: Path) -> str:
+    return cf_pages_asset_hash(path.read_bytes(), path.suffix)
+
+
+def _asset_hashes(paths: list[Path]) -> list[str]:
+    """Preserve manifest order while hashing independent assets on up to four CPUs."""
+    workers = min(4, os.cpu_count() or 1)
+    if len(paths) < 32 or workers == 1:
+        return [_file_hash(path) for path in paths]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(_file_hash, paths))
+
+
 # =============================================================================
 # Secret Masking & Safe HTTPS Transport
 # =============================================================================
@@ -258,18 +272,14 @@ def collect_dist_assets(dist_dir: Path) -> list[dict[str, Any]]:
         rel = p.relative_to(dist_resolved).as_posix()
         if any(part.startswith(".") for part in Path(rel).parts):
             raise DeployError(f"Hidden file forbidden in deploy directory: {rel}")
-        raw = p.read_bytes()
-        if len(raw) > MAX_ASSET_SIZE_BYTES:
-            raise DeployError(f"Asset exceeds Cloudflare Pages 25 MiB per-file limit: {rel} ({len(raw)} bytes)")
-        b64 = base64.b64encode(raw).decode("ascii")
-        ext = p.suffix[1:] if p.suffix.startswith(".") else p.suffix
-        file_hash = blake3_digest((b64 + ext).encode("utf-8"), 32).hex()[:32]
+        size = p.stat().st_size
+        if size > MAX_ASSET_SIZE_BYTES:
+            raise DeployError(f"Asset exceeds Cloudflare Pages 25 MiB per-file limit: {rel} ({size} bytes)")
         assets.append({
             "rel_path": rel,
             "manifest_key": f"/{rel}",
-            "hash": file_hash,
-            "size": len(raw),
-            "b64_size": len(b64),
+            "size": size,
+            "b64_size": 4 * ((size + 2) // 3),
             "content_type": guess_content_type(p),
             "abs_path": p,
         })
@@ -277,6 +287,9 @@ def collect_dist_assets(dist_dir: Path) -> list[dict[str, Any]]:
         raise DeployError("Distribution directory contains no deployable files")
     if len(assets) > MAX_ASSET_COUNT:
         raise DeployError(f"Asset count {len(assets)} exceeds Cloudflare Pages limit {MAX_ASSET_COUNT}")
+    hashes = _asset_hashes([asset["abs_path"] for asset in assets])
+    for asset, digest in zip(assets, hashes, strict=True):
+        asset["hash"] = digest
     return assets
 
 
